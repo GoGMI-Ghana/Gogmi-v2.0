@@ -7,12 +7,30 @@
     "description": "Um programa de formação especializado que dota profissionais de segurança marítima, oficiais navais e decisores políticos das ferramentas estratégicas, dos quadros analíticos e das competências de coordenação interinstitucional necessárias para responder aos desafios de segurança complexos no Golfo da Guiné."
   },
   "quickFacts": [
-    { "label": "Duração", "value": "2 Meses" },
-    { "label": "Formato", "value": "Virtual / Online" },
-    { "label": "Nível", "value": "Todos os Níveis" },
-    { "label": "Admissão", "value": "6 out – 30 nov 2025" },
-    { "label": "Módulos", "value": "5 Módulos Centrais" },
-    { "label": "Estado", "value": "Concluído" }
+    {
+      "label": "Duração",
+      "value": "2 Meses"
+    },
+    {
+      "label": "Formato",
+      "value": "Virtual / Online"
+    },
+    {
+      "label": "Nível",
+      "value": "Todos os Níveis"
+    },
+    {
+      "label": "Admissão",
+      "value": "6 out – 30 nov 2025"
+    },
+    {
+      "label": "Módulos",
+      "value": "5 Módulos Centrais"
+    },
+    {
+      "label": "Estado",
+      "value": "Concluído"
+    }
   ],
   "about": {
     "eyebrow": "Sobre o Programa",
@@ -87,11 +105,12 @@
         "title": "Oficial Superior, Marinha do Gana",
         "bio": "O Tenente-Comandante Edem Komla Akati foi incorporado no Ramo Executivo da Marinha do Gana em setembro de 2011. Ao longo de mais de 12 anos de serviço como oficial, ocupou destacados cargos no mar, incluindo Oficial de Instrução, Oficial de Navegação, Imediato e Comandante a bordo dos navios GNS EHWOR, GNS YAA ASANTEWAA, GNS NAA GBEWAA e GNS PRA. Em terra, serviu como Tenente de Bandeira do Chefe do Estado-Maior Naval, Instrutor na Academia Militar do Gana e Diretor-Adjunto de Administração Naval no Quartel-General da Marinha. Concluiu o Curso de Jovens Oficiais da Royal Navy no Reino Unido (considerado o Melhor Estudante Internacional Global), o Curso de Especialização em Navegação na China, e frequentou o GAFCSC, onde se destacou como Melhor Estudante Global (Curso de Estado-Maior Júnior) e Segundo Melhor Estudante (Curso de Comando e Estado-Maior Sénior). É licenciado em Engenharia Aeroespacial pelo KNUST e detentor de um Mestrado em Defesa e Política Internacional pelo GAFCSC."
       }
-    ]
+    ],
+    "readMore": "Ler a biografia completa",
+    "showLess": "Mostrar menos"
   },
   "cta": {
-    "headingLine1": "Interessado na",
-    "headingLine2": "Próxima Edição do MaSSDI?",
+    "heading": "Interessado na Próxima Edição do MaSSDI?",
     "subtitle": "Contacte o GoGMI para manifestar o seu interesse nas próximas edições do MaSSDI ou para solicitar mais informações sobre o programa.",
     "button": "Contacte-nos"
   }

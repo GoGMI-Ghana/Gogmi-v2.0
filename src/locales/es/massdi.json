@@ -7,12 +7,30 @@
     "description": "Un programa de formación especializado que dota a los profesionales de la seguridad marítima, oficiales navales y responsables de políticas de las herramientas estratégicas, los marcos analíticos y las competencias de coordinación interinstitucional necesarias para abordar los complejos desafíos de seguridad del Golfo de Guinea."
   },
   "quickFacts": [
-    { "label": "Duración", "value": "2 meses" },
-    { "label": "Formato", "value": "Virtual / En línea" },
-    { "label": "Nivel", "value": "Todos los niveles" },
-    { "label": "Convocatoria", "value": "6 oct. – 30 nov. 2025" },
-    { "label": "Módulos", "value": "5 módulos principales" },
-    { "label": "Estado", "value": "Completado" }
+    {
+      "label": "Duración",
+      "value": "2 meses"
+    },
+    {
+      "label": "Formato",
+      "value": "Virtual / En línea"
+    },
+    {
+      "label": "Nivel",
+      "value": "Todos los niveles"
+    },
+    {
+      "label": "Convocatoria",
+      "value": "6 oct. – 30 nov. 2025"
+    },
+    {
+      "label": "Módulos",
+      "value": "5 módulos principales"
+    },
+    {
+      "label": "Estado",
+      "value": "Completado"
+    }
   ],
   "about": {
     "eyebrow": "Sobre el Programa",
@@ -87,11 +105,12 @@
         "title": "Oficial Superior, Armada de Ghana",
         "bio": "El teniente comandante Edem Komla Akati fue nombrado oficial en la Rama Ejecutiva de la Armada de Ghana en septiembre de 2011. A lo largo de más de 12 años de servicio, ha ocupado destacados cargos en el mar, incluyendo Oficial de Instrucción, Oficial de Navegación, Oficial Ejecutivo y Comandante a bordo de los buques GNS EHWOR, GNS YAA ASANTEWAA, GNS NAA GBEWAA y GNS PRA. En tierra, se ha desempeñado como Edecán del Jefe del Estado Mayor Naval, Instructor en la Academia Militar de Ghana y Subdirector de Administración Naval en el Cuartel General Naval. Completó el Royal Navy Young Officer Course en el Reino Unido (reconocido como Mejor Estudiante Internacional en general), el Curso de Especialización en Navegación en China, y asistió al GAFCSC, donde obtuvo el reconocimiento de Mejor Estudiante en general (Curso de Estado Mayor Junior) y Segundo Mejor Estudiante (Curso Superior de Mando y Estado Mayor). Es ingeniero en Ingeniería Aeroespacial por el KNUST y tiene un MSc en Defensa y Política Internacional del GAFCSC."
       }
-    ]
+    ],
+    "readMore": "Leer la biografía completa",
+    "showLess": "Mostrar menos"
   },
   "cta": {
-    "headingLine1": "¿Interesado en la",
-    "headingLine2": "Próxima Cohorte de MaSSDI?",
+    "heading": "¿Interesado en la Próxima Cohorte de MaSSDI?",
     "subtitle": "Póngase en contacto con GoGMI para expresar su interés en las próximas convocatorias de MaSSDI o para solicitar más información sobre el programa.",
     "button": "Contáctenos"
   }

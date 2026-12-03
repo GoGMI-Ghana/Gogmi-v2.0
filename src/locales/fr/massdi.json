@@ -7,12 +7,30 @@
     "description": "Un programme de formation spécialisé qui dote les professionnels de la sécurité maritime, les officiers de marine et les décideurs politiques des outils stratégiques, des cadres analytiques et des compétences de coordination interinstitutionnelle nécessaires pour relever les défis sécuritaires complexes du Golfe de Guinée."
   },
   "quickFacts": [
-    { "label": "Durée", "value": "2 mois" },
-    { "label": "Format", "value": "Virtuel / En ligne" },
-    { "label": "Niveau", "value": "Tous niveaux" },
-    { "label": "Session", "value": "6 oct. – 30 nov. 2025" },
-    { "label": "Modules", "value": "5 modules essentiels" },
-    { "label": "Statut", "value": "Terminé" }
+    {
+      "label": "Durée",
+      "value": "2 mois"
+    },
+    {
+      "label": "Format",
+      "value": "Virtuel / En ligne"
+    },
+    {
+      "label": "Niveau",
+      "value": "Tous niveaux"
+    },
+    {
+      "label": "Session",
+      "value": "6 oct. – 30 nov. 2025"
+    },
+    {
+      "label": "Modules",
+      "value": "5 modules essentiels"
+    },
+    {
+      "label": "Statut",
+      "value": "Terminé"
+    }
   ],
   "about": {
     "eyebrow": "À propos du programme",
@@ -87,11 +105,12 @@
         "title": "Officier supérieur, Marine ghanéenne",
         "bio": "Le capitaine de corvette Edem Komla Akati a été commissionné dans la branche exécutive de la Marine ghanéenne en septembre 2011. Au cours de ses 12 années de service, il a occupé des postes en mer notables, notamment officier de formation, officier de navigation, officier exécutif et commandant à bord des GNS EHWOR, GNS YAA ASANTEWAA, GNS NAA GBEWAA et GNS PRA. À terre, il a été aide de camp du chef d'état-major de la Marine, instructeur à l'Académie militaire du Ghana et directeur adjoint de l'Administration navale au Quartier général naval. Il a suivi le Royal Navy Young Officer Course au Royaume-Uni (désigné meilleur étudiant international dans l'ensemble), le cours de spécialisation en navigation en Chine, et a fréquenté le GAFCSC, où il a été désigné meilleur étudiant dans l'ensemble (cours d'état-major junior) et deuxième meilleur étudiant (cours supérieur de commandement et d'état-major). Il est titulaire d'un BEng en génie aérospatial du KNUST et d'un MSc en défense et politique internationale du GAFCSC."
       }
-    ]
+    ],
+    "readMore": "Lire la biographie complète",
+    "showLess": "Afficher moins"
   },
   "cta": {
-    "headingLine1": "Intéressé par la",
-    "headingLine2": "prochaine promotion MaSSDI ?",
+    "heading": "Intéressé par la prochaine promotion MaSSDI ?",
     "subtitle": "Contactez le GoGMI pour exprimer votre intérêt pour les prochaines sessions MaSSDI ou pour demander davantage d'informations sur le programme.",
     "button": "Contactez-nous"
   }

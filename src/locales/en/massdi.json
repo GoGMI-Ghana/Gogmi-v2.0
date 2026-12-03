@@ -7,12 +7,30 @@
     "description": "A specialised training programme equipping maritime security professionals, naval officers, and policymakers with the strategic tools, analytical frameworks, and interagency coordination skills needed to address complex security challenges in the Gulf of Guinea."
   },
   "quickFacts": [
-    { "label": "Duration", "value": "2 Months" },
-    { "label": "Format", "value": "Virtual / Online" },
-    { "label": "Level", "value": "All Levels" },
-    { "label": "Intake", "value": "6 Oct – 30 Nov 2025" },
-    { "label": "Modules", "value": "5 Core Modules" },
-    { "label": "Status", "value": "Completed" }
+    {
+      "label": "Duration",
+      "value": "2 Months"
+    },
+    {
+      "label": "Format",
+      "value": "Virtual / Online"
+    },
+    {
+      "label": "Level",
+      "value": "All Levels"
+    },
+    {
+      "label": "Intake",
+      "value": "6 Oct – 30 Nov 2025"
+    },
+    {
+      "label": "Modules",
+      "value": "5 Core Modules"
+    },
+    {
+      "label": "Status",
+      "value": "Completed"
+    }
   ],
   "about": {
     "eyebrow": "About the Programme",
@@ -87,11 +105,12 @@
         "title": "Senior Officer, Ghana Navy",
         "bio": "Lieutenant Commander Edem Komla Akati was commissioned into the Executive Branch of the Ghana Navy in September 2011. Over 12 years of commissioned service, he has held notable sea appointments including Training Officer, Navigation Officer, Executive Officer, and Commanding Officer onboard GNS EHWOR, GNS YAA ASANTEWAA, GNS NAA GBEWAA, and GNS PRA. Ashore, he has served as Flag Lieutenant to the Chief of the Naval Staff, Instructor at the Ghana Military Academy, and Assistant Director Naval Administration at Naval Headquarters. He completed the Royal Navy Young Officer Course in the UK (adjudged Overall Best International Student), Navigation Specialisation Course in China, and attended GAFCSC where he emerged Overall Best Student (Junior Staff Course) and Second Best Student (Senior Command and Staff Course). He holds a BEng in Aerospace Engineering from KNUST and an MSc in Defence and International Politics from GAFCSC."
       }
-    ]
+    ],
+    "readMore": "Read full biography",
+    "showLess": "Show less"
   },
   "cta": {
-    "headingLine1": "Interested in the",
-    "headingLine2": "Next MaSSDI Cohort?",
+    "heading": "Interested in the Next MaSSDI Cohort?",
     "subtitle": "Get in touch with GoGMI to express your interest in upcoming MaSSDI intakes or to request more information about the programme.",
     "button": "Contact Us"
   }
