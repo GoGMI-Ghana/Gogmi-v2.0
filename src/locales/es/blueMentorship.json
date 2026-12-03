@@ -2,8 +2,7 @@
   "hero": {
     "backLink": "Volver a Desarrollo de Capacidades",
     "badge": "Desarrollo de Capacidades · Mentoría",
-    "titleLine1": "El Programa de",
-    "titleLine2": "Mentoría Azul",
+    "title": "El Programa de Mentoría Azul",
     "subtitle": "Un acelerador marítimo africano que conecta a 30 jóvenes con líderes del sector, emprendedores y profesionales del océano para prepararlos para el éxito en la economía azul de África.",
     "statusBadge": "Programa finalizado"
   },
@@ -12,13 +11,7 @@
     "heading": "Nacido de la Expo de Carreras y Negocios Azules",
     "para1": "En noviembre de 2021, GoGMI celebró su evento insignia, el Blue Career and Business Expo (BCBE), creando plataformas de intercambio con múltiples oportunidades para que los jóvenes aprendieran de los líderes de la industria marítima y conocieran el abanico de oportunidades dentro de los sectores de la economía azul de Ghana. La Expo contó con la asistencia de más de 200 personas, entre ellas figuras destacadas, profesionales del sector marítimo, estudiantes y otras partes interesadas.",
     "para2": "El BCBE siempre estuvo concebido como el primero de una serie de eventos destinados a involucrar activamente a la juventud africana en el camino hacia la construcción de una economía azul resiliente. Tal como estaba previsto, sirvió para poner en marcha un Programa de Mentoría por el cual varios jóvenes participantes mostraron un gran interés.",
-    "para3": "GoGMI fue más allá al seleccionar a treinta jóvenes para el Programa de Mentoría Azul, una experiencia integral de mentoría y preparación diseñada para encaminarlos hacia el éxito azul.",
-    "stats": [
-      { "label": "Jóvenes mentoreados seleccionados" },
-      { "label": "Asistentes al BCBE" },
-      { "label": "Año del programa" },
-      { "label": "Componentes del programa" }
-    ]
+    "para3": "GoGMI fue más allá al seleccionar a treinta jóvenes para el Programa de Mentoría Azul, una experiencia integral de mentoría y preparación diseñada para encaminarlos hacia el éxito azul."
   },
   "impacts": {
     "eyebrow": "Sobre el programa",
@@ -73,16 +66,30 @@
     "para3": "La participación del sector privado ayudará a impulsar un espíritu innovador de cambio para los jóvenes emprendedores y para la comunidad empresarial de la economía azul del Golfo de Guinea en su conjunto.",
     "themesHeading": "Temáticas de la incubadora",
     "themes": [
-      { "label": "Emprendimiento", "desc": "Desarrollar nuevas empresas e iniciativas de la economía azul desde cero." },
-      { "label": "Mentoría", "desc": "Orientación individual y grupal por parte de profesionales marítimos con experiencia." },
-      { "label": "Networking e intercambio de conocimientos", "desc": "Conferencias, mesas redondas, charlas informales y reuniones de directorio que conectan a las mentes jóvenes." },
-      { "label": "Innovación marítima", "desc": "Desarrollo de tecnología, datos y aplicaciones digitales para la industria marítima." },
-      { "label": "Innovación del capital humano azul", "desc": "Formar a la próxima generación de profesionales del océano capacitados para el Golfo de Guinea." }
+      {
+        "label": "Emprendimiento",
+        "desc": "Desarrollar nuevas empresas e iniciativas de la economía azul desde cero."
+      },
+      {
+        "label": "Mentoría",
+        "desc": "Orientación individual y grupal por parte de profesionales marítimos con experiencia."
+      },
+      {
+        "label": "Networking e intercambio de conocimientos",
+        "desc": "Conferencias, mesas redondas, charlas informales y reuniones de directorio que conectan a las mentes jóvenes."
+      },
+      {
+        "label": "Innovación marítima",
+        "desc": "Desarrollo de tecnología, datos y aplicaciones digitales para la industria marítima."
+      },
+      {
+        "label": "Innovación del capital humano azul",
+        "desc": "Formar a la próxima generación de profesionales del océano capacitados para el Golfo de Guinea."
+      }
     ]
   },
   "cta": {
-    "headingLine1": "¿Interesado en futuras",
-    "headingLine2": "cohortes de mentoría?",
+    "heading": "¿Interesado en futuras cohortes de mentoría?",
     "subtitle": "Póngase en contacto con GoGMI para expresar su interés en la próxima cohorte del Programa de Mentoría Azul o en la Incubadora de Negocios Marítimos.",
     "button": "Contáctenos"
   }

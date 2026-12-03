@@ -2,8 +2,7 @@
   "hero": {
     "backLink": "Back to Capacity Building",
     "badge": "Capacity Building · Mentorship",
-    "titleLine1": "The Blue Mentorship",
-    "titleLine2": "Programme",
+    "title": "The Blue Mentorship Programme",
     "subtitle": "An African maritime accelerator connecting 30 young individuals with industry leaders, entrepreneurs, and ocean professionals to prime them for success in Africa's blue economy.",
     "statusBadge": "Programme Completed"
   },
@@ -12,13 +11,7 @@
     "heading": "Born from the Blue Career & Business Expo",
     "para1": "In November 2021, GoGMI held its flagship Blue Career and Business Expo (BCBE) — creating multi-opportunity exchange platforms for young people to learn from maritime industry leaders and gain an appreciation of the range of opportunities within Ghana's blue economy sectors. The Expo was attended by over 200 individuals, including high profile personalities, maritime industry practitioners, students, and other stakeholders.",
     "para2": "The BCBE was always intended as the first in a series of events aimed at actively engaging African youth on the path towards building a resilient blue economy. As intended, it was used to initiate a Mentorship Programme for which several participating youth showed strong interest.",
-    "para3": "GoGMI took it a step further by selecting thirty young individuals for the Blue Mentorship Programme — a full mentorship and grooming experience designed to prime them for blue success.",
-    "stats": [
-      { "label": "Young Mentees Selected" },
-      { "label": "BCBE Attendees" },
-      { "label": "Programme Year" },
-      { "label": "Programme Elements" }
-    ]
+    "para3": "GoGMI took it a step further by selecting thirty young individuals for the Blue Mentorship Programme — a full mentorship and grooming experience designed to prime them for blue success."
   },
   "impacts": {
     "eyebrow": "About the Programme",
@@ -73,16 +66,30 @@
     "para3": "Private sector involvement will help bring about an innovative spirit of change for young entrepreneurs and the broader Gulf of Guinea blue economy business community.",
     "themesHeading": "Themes of the Incubator",
     "themes": [
-      { "label": "Entrepreneurship", "desc": "Developing new blue economy businesses and ventures from the ground up." },
-      { "label": "Mentorship", "desc": "One-on-one and group guidance from experienced maritime professionals." },
-      { "label": "Networking & Knowledge-Sharing", "desc": "Conferences, roundtables, fireside chats and boardrooms connecting young minds." },
-      { "label": "Maritime Innovation", "desc": "Technology, data, and digital application development for the maritime industry." },
-      { "label": "Blue Human Capital Innovation", "desc": "Building the next generation of skilled ocean professionals for the Gulf of Guinea." }
+      {
+        "label": "Entrepreneurship",
+        "desc": "Developing new blue economy businesses and ventures from the ground up."
+      },
+      {
+        "label": "Mentorship",
+        "desc": "One-on-one and group guidance from experienced maritime professionals."
+      },
+      {
+        "label": "Networking & Knowledge-Sharing",
+        "desc": "Conferences, roundtables, fireside chats and boardrooms connecting young minds."
+      },
+      {
+        "label": "Maritime Innovation",
+        "desc": "Technology, data, and digital application development for the maritime industry."
+      },
+      {
+        "label": "Blue Human Capital Innovation",
+        "desc": "Building the next generation of skilled ocean professionals for the Gulf of Guinea."
+      }
     ]
   },
   "cta": {
-    "headingLine1": "Interested in Future",
-    "headingLine2": "Mentorship Cohorts?",
+    "heading": "Interested in Future Mentorship Cohorts?",
     "subtitle": "Get in touch with GoGMI to express your interest in the next Blue Mentorship Programme cohort or the Maritime Business Incubator.",
     "button": "Contact Us"
   }

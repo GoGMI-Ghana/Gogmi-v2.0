@@ -2,8 +2,7 @@
   "hero": {
     "backLink": "Retour au Renforcement des capacités",
     "badge": "Renforcement des capacités · Mentorat",
-    "titleLine1": "Le Programme de",
-    "titleLine2": "Mentorat Bleu",
+    "title": "Le Programme de Mentorat Bleu",
     "subtitle": "Un accélérateur maritime africain qui met en relation 30 jeunes avec des dirigeants du secteur, des entrepreneurs et des professionnels de l'océan afin de les préparer à réussir dans l'économie bleue de l'Afrique.",
     "statusBadge": "Programme achevé"
   },
@@ -12,13 +11,7 @@
     "heading": "Né du Salon des Carrières et des Affaires Bleues",
     "para1": "En novembre 2021, le GoGMI a organisé son événement phare, le Blue Career and Business Expo (BCBE), créant des plateformes d'échange à multiples opportunités permettant aux jeunes d'apprendre auprès des dirigeants de l'industrie maritime et de mieux appréhender l'éventail d'opportunités qu'offrent les secteurs de l'économie bleue du Ghana. Le salon a réuni plus de 200 personnes, dont des personnalités de premier plan, des praticiens de l'industrie maritime, des étudiants et d'autres parties prenantes.",
     "para2": "Le BCBE avait toujours été conçu comme le premier d'une série d'événements visant à mobiliser activement la jeunesse africaine sur la voie de la construction d'une économie bleue résiliente. Comme prévu, il a servi à lancer un programme de mentorat pour lequel plusieurs jeunes participants ont manifesté un vif intérêt.",
-    "para3": "Le GoGMI est allé plus loin en sélectionnant trente jeunes pour le Programme de Mentorat Bleu — une expérience complète de mentorat et de préparation conçue pour les mener vers la réussite bleue.",
-    "stats": [
-      { "label": "Jeunes mentorés sélectionnés" },
-      { "label": "Participants au BCBE" },
-      { "label": "Année du programme" },
-      { "label": "Composantes du programme" }
-    ]
+    "para3": "Le GoGMI est allé plus loin en sélectionnant trente jeunes pour le Programme de Mentorat Bleu — une expérience complète de mentorat et de préparation conçue pour les mener vers la réussite bleue."
   },
   "impacts": {
     "eyebrow": "À propos du programme",
@@ -73,16 +66,30 @@
     "para3": "L'implication du secteur privé contribuera à insuffler un esprit novateur de changement pour les jeunes entrepreneurs et pour l'ensemble de la communauté d'affaires de l'économie bleue du Golfe de Guinée.",
     "themesHeading": "Thématiques de l'incubateur",
     "themes": [
-      { "label": "Entrepreneuriat", "desc": "Développer de nouvelles entreprises et initiatives de l'économie bleue à partir de zéro." },
-      { "label": "Mentorat", "desc": "Un accompagnement individuel et collectif par des professionnels maritimes expérimentés." },
-      { "label": "Réseautage et partage des connaissances", "desc": "Conférences, tables rondes, discussions informelles et réunions de conseils connectant les jeunes esprits." },
-      { "label": "Innovation maritime", "desc": "Développement technologique, données et applications numériques pour l'industrie maritime." },
-      { "label": "Innovation du capital humain bleu", "desc": "Former la prochaine génération de professionnels de l'océan qualifiés pour le Golfe de Guinée." }
+      {
+        "label": "Entrepreneuriat",
+        "desc": "Développer de nouvelles entreprises et initiatives de l'économie bleue à partir de zéro."
+      },
+      {
+        "label": "Mentorat",
+        "desc": "Un accompagnement individuel et collectif par des professionnels maritimes expérimentés."
+      },
+      {
+        "label": "Réseautage et partage des connaissances",
+        "desc": "Conférences, tables rondes, discussions informelles et réunions de conseils connectant les jeunes esprits."
+      },
+      {
+        "label": "Innovation maritime",
+        "desc": "Développement technologique, données et applications numériques pour l'industrie maritime."
+      },
+      {
+        "label": "Innovation du capital humain bleu",
+        "desc": "Former la prochaine génération de professionnels de l'océan qualifiés pour le Golfe de Guinée."
+      }
     ]
   },
   "cta": {
-    "headingLine1": "Intéressé par les futures",
-    "headingLine2": "cohortes de mentorat ?",
+    "heading": "Intéressé par les futures cohortes de mentorat ?",
     "subtitle": "Contactez le GoGMI pour exprimer votre intérêt pour la prochaine cohorte du Programme de Mentorat Bleu ou pour l'Incubateur d'Entreprises Maritimes.",
     "button": "Contactez-nous"
   }

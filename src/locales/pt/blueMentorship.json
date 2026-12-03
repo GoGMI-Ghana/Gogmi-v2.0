@@ -2,8 +2,7 @@
   "hero": {
     "backLink": "Voltar à Capacitação",
     "badge": "Capacitação · Mentoria",
-    "titleLine1": "O Blue Mentorship",
-    "titleLine2": "Programme",
+    "title": "O Blue Mentorship Programme",
     "subtitle": "Um acelerador marítimo africano que liga 30 jovens a líderes do setor, empreendedores e profissionais do oceano, preparando-os para o sucesso na economia azul de África.",
     "statusBadge": "Programa Concluído"
   },
@@ -12,13 +11,7 @@
     "heading": "Nascido da Blue Career & Business Expo",
     "para1": "Em novembro de 2021, o GoGMI realizou o seu evento emblemático, a Blue Career and Business Expo (BCBE) — criando plataformas de intercâmbio de múltiplas oportunidades para que os jovens pudessem aprender com líderes do setor marítimo e conhecer melhor o leque de oportunidades nos setores da economia azul do Gana. A Expo contou com mais de 200 participantes, incluindo personalidades de destaque, profissionais do setor marítimo, estudantes e outras partes interessadas.",
     "para2": "A BCBE foi sempre concebida como a primeira de uma série de eventos destinados a envolver ativamente a juventude africana no caminho para a construção de uma economia azul resiliente. Como previsto, serviu para lançar um Programa de Mentoria pelo qual vários jovens participantes demonstraram grande interesse.",
-    "para3": "O GoGMI foi mais além, selecionando trinta jovens para o Blue Mentorship Programme — uma experiência completa de mentoria e preparação, concebida para os preparar para o sucesso na economia azul.",
-    "stats": [
-      { "label": "Jovens Mentorandos Selecionados" },
-      { "label": "Participantes na BCBE" },
-      { "label": "Ano do Programa" },
-      { "label": "Elementos do Programa" }
-    ]
+    "para3": "O GoGMI foi mais além, selecionando trinta jovens para o Blue Mentorship Programme — uma experiência completa de mentoria e preparação, concebida para os preparar para o sucesso na economia azul."
   },
   "impacts": {
     "eyebrow": "Sobre o Programa",
@@ -73,16 +66,30 @@
     "para3": "O envolvimento do setor privado ajudará a gerar um espírito inovador de mudança para os jovens empreendedores e para a comunidade empresarial da economia azul do Golfo da Guiné em geral.",
     "themesHeading": "Temas do Incubador",
     "themes": [
-      { "label": "Empreendedorismo", "desc": "Desenvolver novos negócios e iniciativas da economia azul a partir do zero." },
-      { "label": "Mentoria", "desc": "Orientação individual e em grupo por profissionais experientes do setor marítimo." },
-      { "label": "Networking e Partilha de Conhecimento", "desc": "Conferências, mesas-redondas, conversas informais e reuniões que ligam jovens talentos." },
-      { "label": "Inovação Marítima", "desc": "Tecnologia, dados e desenvolvimento de aplicações digitais para o setor marítimo." },
-      { "label": "Inovação em Capital Humano Azul", "desc": "Formar a próxima geração de profissionais qualificados do oceano para o Golfo da Guiné." }
+      {
+        "label": "Empreendedorismo",
+        "desc": "Desenvolver novos negócios e iniciativas da economia azul a partir do zero."
+      },
+      {
+        "label": "Mentoria",
+        "desc": "Orientação individual e em grupo por profissionais experientes do setor marítimo."
+      },
+      {
+        "label": "Networking e Partilha de Conhecimento",
+        "desc": "Conferências, mesas-redondas, conversas informais e reuniões que ligam jovens talentos."
+      },
+      {
+        "label": "Inovação Marítima",
+        "desc": "Tecnologia, dados e desenvolvimento de aplicações digitais para o setor marítimo."
+      },
+      {
+        "label": "Inovação em Capital Humano Azul",
+        "desc": "Formar a próxima geração de profissionais qualificados do oceano para o Golfo da Guiné."
+      }
     ]
   },
   "cta": {
-    "headingLine1": "Interessado nas Próximas",
-    "headingLine2": "Edições de Mentoria?",
+    "heading": "Interessado nas Próximas Edições de Mentoria?",
     "subtitle": "Contacte o GoGMI para manifestar o seu interesse na próxima edição do Blue Mentorship Programme ou no Incubador de Negócios Marítimos.",
     "button": "Contacte-nos"
   }
