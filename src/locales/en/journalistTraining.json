@@ -1,8 +1,17 @@
 {
   "keyDates": [
-    { "label": "Applications Open", "date": "August 2025" },
-    { "label": "Applications Close & Selected Applicants Notified", "date": "September 2025" },
-    { "label": "Application Deadline", "date": "2 September 2025" }
+    {
+      "label": "Applications Open",
+      "date": "August 2025"
+    },
+    {
+      "label": "Applications Close & Selected Applicants Notified",
+      "date": "September 2025"
+    },
+    {
+      "label": "Application Deadline",
+      "date": "2 September 2025"
+    }
   ],
   "whoShouldApply": [
     "Early to mid-career journalists and senior media professionals with an interest in maritime security and blue economy development.",
@@ -67,7 +76,6 @@
     "internationalBody": "For attendees not residing in Accra who are selected and choose to travel to Accra by their own means, it will be possible to attend online."
   },
   "sidebar": {
-    "statusBadge": "● COMPLETED",
     "statusMessage": "This training has concluded.",
     "statusSubtext": "Stay tuned for future editions.",
     "keyDatesHeading": "Key Dates",
@@ -76,10 +84,8 @@
     "locationSubtext": "Virtual attendance available for international participants",
     "flyerHeading": "Event Flyer",
     "flyerSubtext": "Official training course poster",
-    "flyerAlt": "Journalist Training 2025 Flyer",
+    "flyerAlt": "Call for participation flyer for the journalist training, Accra, 7–9 October 2025",
     "downloadFlyer": "Download Flyer",
-    "flyerNotUploadedTitle": "Flyer image not yet uploaded",
-    "flyerNotUploadedPath": "Place file at:",
     "documentHeading": "Programme Document",
     "documentBody": "Download the full call for participation PDF for detailed information.",
     "downloadPdf": "Download PDF Version",
@@ -91,5 +97,13 @@
     "body": "This training has concluded, but GoGMI regularly organises capacity building programmes for maritime professionals. Stay connected for upcoming opportunities.",
     "viewAll": "View All Programmes",
     "contact": "Contact GoGMI"
+  },
+  "facts": {
+    "dates": "Dates",
+    "location": "City",
+    "venue": "Venue",
+    "cost": "Cost",
+    "status": "Status",
+    "completed": "Completed"
   }
 }

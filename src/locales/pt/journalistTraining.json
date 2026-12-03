@@ -1,8 +1,17 @@
 {
   "keyDates": [
-    { "label": "Abertura das candidaturas", "date": "Agosto de 2025" },
-    { "label": "Encerramento das candidaturas e notificação dos selecionados", "date": "Setembro de 2025" },
-    { "label": "Prazo de candidatura", "date": "2 de setembro de 2025" }
+    {
+      "label": "Abertura das candidaturas",
+      "date": "Agosto de 2025"
+    },
+    {
+      "label": "Encerramento das candidaturas e notificação dos selecionados",
+      "date": "Setembro de 2025"
+    },
+    {
+      "label": "Prazo de candidatura",
+      "date": "2 de setembro de 2025"
+    }
   ],
   "whoShouldApply": [
     "Jornalistas em início ou meio de carreira e profissionais de comunicação social com experiência, interessados em segurança marítima e no desenvolvimento da economia azul.",
@@ -67,7 +76,6 @@
     "internationalBody": "Os participantes selecionados que não residam em Acra e optem por se deslocar por meios próprios poderão também assistir de forma virtual."
   },
   "sidebar": {
-    "statusBadge": "● CONCLUÍDO",
     "statusMessage": "Esta formação já terminou.",
     "statusSubtext": "Fique atento a futuras edições.",
     "keyDatesHeading": "Datas Importantes",
@@ -76,10 +84,8 @@
     "locationSubtext": "Participação virtual disponível para participantes internacionais",
     "flyerHeading": "Cartaz do Evento",
     "flyerSubtext": "Cartaz oficial do curso de formação",
-    "flyerAlt": "Cartaz da Formação de Jornalistas 2025",
+    "flyerAlt": "Cartaz do convite à participação na formação de jornalistas, Acra, 7–9 de outubro de 2025",
     "downloadFlyer": "Descarregar Cartaz",
-    "flyerNotUploadedTitle": "Imagem do cartaz ainda não carregada",
-    "flyerNotUploadedPath": "Colocar o ficheiro em:",
     "documentHeading": "Documento do Programa",
     "documentBody": "Descarregue o PDF completo do convite à participação para informação detalhada.",
     "downloadPdf": "Descarregar Versão PDF",
@@ -91,5 +97,13 @@
     "body": "Esta formação já terminou, mas o GoGMI organiza regularmente programas de capacitação para profissionais do setor marítimo. Mantenha-se ligado para futuras oportunidades.",
     "viewAll": "Ver Todos os Programas",
     "contact": "Contactar o GoGMI"
+  },
+  "facts": {
+    "dates": "Datas",
+    "location": "Cidade",
+    "venue": "Local",
+    "cost": "Custo",
+    "status": "Estado",
+    "completed": "Concluída"
   }
 }

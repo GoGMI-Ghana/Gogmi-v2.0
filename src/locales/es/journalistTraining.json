@@ -1,8 +1,17 @@
 {
   "keyDates": [
-    { "label": "Apertura de solicitudes", "date": "Agosto de 2025" },
-    { "label": "Cierre de solicitudes y notificación a los seleccionados", "date": "Septiembre de 2025" },
-    { "label": "Fecha límite de solicitud", "date": "2 de septiembre de 2025" }
+    {
+      "label": "Apertura de solicitudes",
+      "date": "Agosto de 2025"
+    },
+    {
+      "label": "Cierre de solicitudes y notificación a los seleccionados",
+      "date": "Septiembre de 2025"
+    },
+    {
+      "label": "Fecha límite de solicitud",
+      "date": "2 de septiembre de 2025"
+    }
   ],
   "whoShouldApply": [
     "Periodistas en las primeras y medias etapas de su carrera, así como profesionales de medios de comunicación con experiencia, interesados en la seguridad marítima y el desarrollo de la economía azul.",
@@ -67,7 +76,6 @@
     "internationalBody": "Los asistentes seleccionados que no residan en Accra y decidan viajar por sus propios medios también podrán participar en línea."
   },
   "sidebar": {
-    "statusBadge": "● FINALIZADO",
     "statusMessage": "Esta formación ha concluido.",
     "statusSubtext": "Manténgase atento a futuras ediciones.",
     "keyDatesHeading": "Fechas clave",
@@ -76,10 +84,8 @@
     "locationSubtext": "Asistencia virtual disponible para participantes internacionales",
     "flyerHeading": "Cartel del evento",
     "flyerSubtext": "Cartel oficial del curso de formación",
-    "flyerAlt": "Cartel de la Formación para Periodistas 2025",
+    "flyerAlt": "Cartel de la convocatoria para la formación de periodistas, Accra, 7–9 de octubre de 2025",
     "downloadFlyer": "Descargar cartel",
-    "flyerNotUploadedTitle": "Imagen del cartel aún no disponible",
-    "flyerNotUploadedPath": "Colocar el archivo en:",
     "documentHeading": "Documento del programa",
     "documentBody": "Descargue el PDF completo de la convocatoria de participación para más información.",
     "downloadPdf": "Descargar versión en PDF",
@@ -91,5 +97,13 @@
     "body": "Esta formación ha concluido, pero GoGMI organiza regularmente programas de fortalecimiento de capacidades para profesionales marítimos. Manténgase conectado para futuras oportunidades.",
     "viewAll": "Ver todos los programas",
     "contact": "Contactar con GoGMI"
+  },
+  "facts": {
+    "dates": "Fechas",
+    "location": "Ciudad",
+    "venue": "Sede",
+    "cost": "Coste",
+    "status": "Estado",
+    "completed": "Finalizada"
   }
 }

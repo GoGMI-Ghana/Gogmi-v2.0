@@ -1,350 +1,214 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Download, Calendar, MapPin, Users, CheckCircle, AlertCircle, FileText, Globe, BookOpen, Award, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { Container, Button } from '../ui/Editorial';
+
+/*
+  Journalist training (EnMAR / GoGMI, 2025) in the editorial style: a plain
+  header (the only artwork is the text-heavy flyer, which sits in the
+  sidebar), a ruled key-facts row, the programme write-up beside a sidebar
+  with the flyer, downloads and contact, and a closing band.
+*/
+
+const EMAIL = 'info@gogmi.org.gh';
+const PDF_URL = '/resources/pdfs/journalistdocument.pdf';
+const FLYER_URL = '/journalist.training.webp';
+
+const Marker = () => <span className="mt-[0.6rem] h-2 w-2 flex-shrink-0 bg-rust" aria-hidden="true"></span>;
+const label = (s) => s.replace(/:\s*$/, '');
 
 const JournalistTraining = () => {
   const { t } = useTranslation('journalistTraining');
-  const [showPDFModal, setShowPDFModal] = useState(false);
+  const list = (key) => t(key, { returnObjects: true });
 
-  const keyDates = t('keyDates', { returnObjects: true });
-  const whoShouldApply = t('whoShouldApply', { returnObjects: true });
-  const programHighlights = t('programHighlights', { returnObjects: true });
-  const applicationMaterials = t('applicationMaterials', { returnObjects: true });
+  const facts = [
+    ['dates', t('hero.dates')],
+    ['location', t('hero.location')],
+    ['venue', t('sidebar.locationValue')],
+    ['cost', t('hero.free')],
+    ['status', t('facts.completed')],
+  ];
+
+  const h2 = 'heading-display text-[1.75rem] md:text-[2rem]';
+  const download = (href, name, text, variant = 'primary') => (
+    <a
+      href={href}
+      download={name}
+      className={`focus-ring inline-flex w-full items-center justify-center gap-2 rounded-[2px] border px-5 py-3 text-[0.9375rem] font-semibold transition-colors ${variant === 'primary'
+        ? 'border-ink bg-ink text-white hover:border-rust hover:bg-rust'
+        : 'border-ink text-ink hover:bg-ink hover:text-white'}`}
+    >
+      <Download className="h-4 w-4" aria-hidden="true" />
+      {text}
+    </a>
+  );
 
   return (
-    <div className="w-full bg-white" style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-
-      {/* ── HERO ── */}
-      <section className="relative text-white overflow-hidden" style={{ minHeight: '480px' }}>
-        <div className="absolute inset-0">
-          <img
-            src="/journalist.training.webp"
-            alt={t('hero.imageAlt')}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(19,37,82,0.96) 0%, rgba(142,52,0,0.88) 100%)' }} />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-6 py-24 md:py-32">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 border-2"
-               style={{ borderColor: '#8E3400', backgroundColor: 'rgba(142,52,0,0.25)' }}>
-            <span className="text-white text-xs font-bold tracking-widest uppercase">{t('hero.badge')}</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight mb-4" style={{ letterSpacing: '-0.02em', maxWidth: '820px' }}>
-            {t('hero.title')}
-          </h1>
-
-          <p className="text-lg text-white/85 font-semibold mb-8">
-            {t('hero.dateLocation')}
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <p className="text-sm font-semibold text-rust">{t('hero.badge')}</p>
+          <h1 className="heading-display mt-3 max-w-4xl text-[2.25rem] md:text-[3rem]">{t('hero.title')}</h1>
+          <p className="mt-6 text-[0.9375rem] text-muted">
+            {t('partners.supportedBy')}{' '}
+            <span className="font-semibold text-ink">EU-funded EnMAR Project</span>
+            {' · '}
+            <span className="font-semibold text-ink">Expertise France</span>
+            {' · '}
+            <span className="font-semibold text-ink">Gulf of Guinea Maritime Institute (GoGMI)</span>
           </p>
+        </Container>
+      </header>
 
-          <div className="flex flex-wrap gap-4">
-            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
-              <MapPin className="w-4 h-4 text-white" />
-              <span className="text-sm font-semibold text-white">{t('hero.location')}</span>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
-              <Calendar className="w-4 h-4 text-white" />
-              <span className="text-sm font-semibold text-white">{t('hero.dates')}</span>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm">
-              <Globe className="w-4 h-4 text-white" />
-              <span className="text-sm font-semibold text-white">{t('hero.free')}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── PARTNER BADGE ── */}
-      <div className="bg-white border-b border-slate-100 py-4">
-        <div className="max-w-6xl mx-auto px-6 flex flex-wrap items-center gap-3">
-          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#6B7280' }}>{t('partners.supportedBy')}</span>
-          <span className="px-3 py-1 rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#132552' }}>EU-funded EnMAR Project</span>
-          <span className="px-3 py-1 rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#8E3400' }}>Expertise France</span>
-          <span className="px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: '#F5F7FA', color: '#132552' }}>Gulf of Guinea Maritime Institute (GoGMI)</span>
-        </div>
+      {/* Key facts */}
+      <div className="border-y border-line">
+        <Container>
+          <dl className="grid grid-cols-2 md:grid-cols-5">
+            {facts.map(([key, value]) => (
+              <div
+                key={key}
+                className="border-line px-5 py-5 max-md:odd:pl-0 max-md:even:border-l max-md:[&:nth-child(n+3)]:border-t md:border-l md:px-6 md:first:border-l-0 md:first:pl-0"
+              >
+                <dt className="text-sm text-muted">{t(`facts.${key}`)}</dt>
+                <dd className={`mt-1 font-display font-bold ${key === 'status' ? 'text-rust' : 'text-ink'}`}>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
       </div>
 
-      {/* ── MAIN CONTENT ── */}
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="grid lg:grid-cols-3 gap-12">
-
-          {/* ── LEFT: Main Content ── */}
-          <div className="lg:col-span-2 space-y-12">
-
-            {/* About the Programme */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 rounded-full" style={{ backgroundColor: '#8E3400' }} />
-                <h2 className="text-2xl font-black" style={{ color: '#132552' }}>{t('about.heading')}</h2>
-              </div>
-
-              <div className="space-y-4 text-base leading-relaxed" style={{ color: '#4B5563' }}>
+      <Container className="py-16 md:py-24">
+        <div className="grid gap-14 lg:grid-cols-12">
+          {/* Main column */}
+          <div className="space-y-16 lg:col-span-8">
+            <section aria-labelledby="jt-about">
+              <h2 id="jt-about" className={h2}>{t('about.heading')}</h2>
+              <div className="mt-6 space-y-5 text-lg leading-relaxed">
+                <p className="prose-lead">{t('about.para1')}</p>
                 <p>
-                  {t('about.para1')}
-                </p>
-                <p>
-                  {t('about.para2Prefix')} <strong style={{ color: '#132552' }}>{t('about.para2Strong')}</strong> {t('about.para2Suffix')}
+                  {t('about.para2Prefix')} <strong className="font-semibold text-ink">{t('about.para2Strong')}</strong> {t('about.para2Suffix')}
                 </p>
                 <p>
                   {t('about.para3Prefix')} <em>{t('about.para3Em')}</em>{t('about.para3Suffix')}
                 </p>
-                <p>
-                  {t('about.para4')}
-                </p>
-                <p>
-                  {t('about.para5')}
-                </p>
+                <p className="text-muted">{t('about.para4')}</p>
+                <p className="text-muted">{t('about.para5')}</p>
               </div>
             </section>
 
-            {/* Who Should Apply */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 rounded-full" style={{ backgroundColor: '#8E3400' }} />
-                <h2 className="text-2xl font-black" style={{ color: '#132552' }}>{t('whoShouldApplySection.heading')}</h2>
-              </div>
-
-              <ul className="space-y-4">
-                {whoShouldApply.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#8E3400' }} />
-                    <span className="text-base leading-relaxed" style={{ color: '#4B5563' }}>{item}</span>
-                  </li>
+            <section aria-labelledby="jt-who">
+              <h2 id="jt-who" className={h2}>{t('whoShouldApplySection.heading')}</h2>
+              <ul className="mt-6 border-t border-line">
+                {list('whoShouldApply').map((item) => (
+                  <li key={item} className="flex gap-3 border-b border-line py-4 text-lg leading-relaxed"><Marker />{item}</li>
                 ))}
               </ul>
-
-              <div className="mt-6 p-5 rounded-xl border-l-4" style={{ backgroundColor: '#FFF7ED', borderColor: '#8E3400' }}>
-                <p className="text-sm font-bold mb-1" style={{ color: '#92400E' }}>{t('whoShouldApplySection.specialConsiderationLabel')}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#4B5563' }}>
-                  {t('whoShouldApplySection.specialConsiderationBody')}
-                </p>
-              </div>
+              <aside className="mt-8 border-l-4 border-rust pl-5">
+                <h3 className="font-semibold text-ink">{t('whoShouldApplySection.specialConsiderationLabel')}</h3>
+                <p className="mt-1 text-lg leading-relaxed text-muted">{t('whoShouldApplySection.specialConsiderationBody')}</p>
+              </aside>
             </section>
 
-            {/* Programme Highlights */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 rounded-full" style={{ backgroundColor: '#8E3400' }} />
-                <h2 className="text-2xl font-black" style={{ color: '#132552' }}>{t('highlightsSection.heading')}</h2>
-              </div>
+            <section aria-labelledby="jt-highlights">
+              <h2 id="jt-highlights" className={h2}>{t('highlightsSection.heading')}</h2>
+              <ul className="mt-6 grid gap-8 md:grid-cols-3">
+                {list('programHighlights').map((item) => (
+                  <li key={item} className="border-t-2 border-ink pt-4 text-lg leading-relaxed">{item}</li>
+                ))}
+              </ul>
+            </section>
 
-              <div className="grid sm:grid-cols-3 gap-4">
-                {programHighlights.map((item, i) => (
-                  <div key={i} className="p-5 rounded-2xl border-2 hover:shadow-lg transition-all" style={{ borderColor: '#E5E7EB' }}>
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: 'rgba(142,52,0,0.1)' }}>
-                      {i === 0 ? <BookOpen className="w-5 h-5" style={{ color: '#8E3400' }} /> :
-                       i === 1 ? <Users className="w-5 h-5" style={{ color: '#8E3400' }} /> :
-                                 <Award className="w-5 h-5" style={{ color: '#8E3400' }} />}
+            <section aria-labelledby="jt-materials">
+              <h2 id="jt-materials" className={h2}>{t('materialsSection.heading')}</h2>
+              <dl className="mt-6 border-t border-line">
+                {list('applicationMaterials').map((item) => {
+                  const [term, ...rest] = item.split(':');
+                  return (
+                    <div key={item} className="grid gap-1 border-b border-line py-4 md:grid-cols-12 md:gap-8">
+                      <dt className="font-semibold text-ink md:col-span-4">{term}</dt>
+                      <dd className="text-lg leading-relaxed text-muted md:col-span-8">{rest.join(':').trim()}</dd>
                     </div>
-                    <p className="text-sm leading-relaxed font-medium" style={{ color: '#374151' }}>{item}</p>
+                  );
+                })}
+                <div className="grid gap-1 border-b border-line py-4 md:grid-cols-12 md:gap-8">
+                  <dt className="font-semibold text-ink md:col-span-4">{label(t('materialsSection.languageRequirementLabel'))}</dt>
+                  <dd className="text-lg leading-relaxed text-muted md:col-span-8">{t('materialsSection.languageRequirementBody')}</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section aria-labelledby="jt-logistics">
+              <h2 id="jt-logistics" className={h2}>{t('logistics.heading')}</h2>
+              <dl className="mt-6 border-t border-line">
+                {['cost', 'venue', 'international'].map((k) => (
+                  <div key={k} className="grid gap-1 border-b border-line py-4 md:grid-cols-12 md:gap-8">
+                    <dt className="font-semibold text-ink md:col-span-4">{label(t(`logistics.${k}Label`))}</dt>
+                    <dd className="text-lg leading-relaxed text-muted md:col-span-8">{t(`logistics.${k}Body`)}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </section>
-
-            {/* Application Materials */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 rounded-full" style={{ backgroundColor: '#8E3400' }} />
-                <h2 className="text-2xl font-black" style={{ color: '#132552' }}>{t('materialsSection.heading')}</h2>
-              </div>
-
-              <ul className="space-y-4">
-                {applicationMaterials.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="mt-2.5 h-2 w-2 flex-shrink-0 bg-rust" aria-hidden="true"></span>
-                    <span className="text-base leading-relaxed" style={{ color: '#4B5563' }}>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 p-4 rounded-xl" style={{ backgroundColor: '#F5F7FA' }}>
-                <p className="text-sm" style={{ color: '#4B5563' }}>
-                  <strong style={{ color: '#132552' }}>{t('materialsSection.languageRequirementLabel')}</strong> {t('materialsSection.languageRequirementBody')}
-                </p>
-              </div>
-            </section>
-
-            {/* Logistical Arrangements */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 rounded-full" style={{ backgroundColor: '#8E3400' }} />
-                <h2 className="text-2xl font-black" style={{ color: '#132552' }}>{t('logistics.heading')}</h2>
-              </div>
-
-              <div className="p-6 rounded-2xl border-2" style={{ borderColor: '#E5E7EB' }}>
-                <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#4B5563' }}>
-                  <p>
-                    <strong style={{ color: '#132552' }}>{t('logistics.costLabel')}</strong> {t('logistics.costBody')}
-                  </p>
-                  <p>
-                    <strong style={{ color: '#132552' }}>{t('logistics.venueLabel')}</strong> {t('logistics.venueBody')}
-                  </p>
-                  <p>
-                    <strong style={{ color: '#132552' }}>{t('logistics.internationalLabel')}</strong> {t('logistics.internationalBody')}
-                  </p>
-                </div>
-              </div>
-            </section>
-
           </div>
 
-          {/* ── RIGHT: Sidebar ── */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-24 space-y-6">
-
-              {/* Status Banner */}
-              <div className="rounded-2xl p-5 text-white text-center" style={{ backgroundColor: '#132552' }}>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-3 text-xs font-bold" style={{ backgroundColor: '#6B7280' }}>
-                  <span>{t('sidebar.statusBadge')}</span>
-                </div>
-                <p className="text-sm font-semibold text-white/80">{t('sidebar.statusMessage')}</p>
-                <p className="text-xs text-white/60 mt-1">{t('sidebar.statusSubtext')}</p>
+          {/* Sidebar */}
+          <aside className="lg:col-span-4">
+            <div className="space-y-10">
+              <div className="border-l-4 border-rust bg-paper px-5 py-4">
+                <p className="font-semibold text-ink">{t('sidebar.statusMessage')}</p>
+                <p className="mt-1 text-muted">{t('sidebar.statusSubtext')}</p>
               </div>
 
-              {/* Key Dates */}
-              <div className="bg-white rounded-2xl border-2 p-6" style={{ borderColor: '#E5E7EB' }}>
-                <h3 className="text-base font-black mb-4 flex items-center gap-2" style={{ color: '#132552' }}>
-                  <Calendar className="w-4 h-4" style={{ color: '#8E3400' }} />
-                  {t('sidebar.keyDatesHeading')}
-                </h3>
-                <ul className="space-y-4">
-                  {keyDates.map((item, i) => (
-                    <li key={i} className="border-b pb-3 last:border-0 last:pb-0" style={{ borderColor: '#F3F4F6' }}>
-                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: '#8E3400' }}>{item.label}</p>
-                      <p className="text-sm font-semibold" style={{ color: '#132552' }}>{item.date}</p>
-                    </li>
+              <div>
+                <h2 className="font-display text-[1.25rem] font-bold text-ink">{t('sidebar.keyDatesHeading')}</h2>
+                <dl className="mt-3 border-t border-line">
+                  {list('keyDates').map((d) => (
+                    <div key={d.label} className="border-b border-line py-3">
+                      <dt className="text-sm text-muted">{d.label}</dt>
+                      <dd className="mt-0.5 font-semibold text-ink">{d.date}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
+                <p className="mt-4 text-sm text-muted">{t('sidebar.locationSubtext')}</p>
               </div>
 
-              {/* Location */}
-              <div className="bg-white rounded-2xl border-2 p-6" style={{ borderColor: '#E5E7EB' }}>
-                <h3 className="text-base font-black mb-4 flex items-center gap-2" style={{ color: '#132552' }}>
-                  <MapPin className="w-4 h-4" style={{ color: '#8E3400' }} />
-                  {t('sidebar.locationHeading')}
-                </h3>
-                <p className="text-sm font-semibold" style={{ color: '#132552' }}>{t('sidebar.locationValue')}</p>
-                <p className="text-xs mt-1" style={{ color: '#6B7280' }}>{t('sidebar.locationSubtext')}</p>
+              <div>
+                <h2 className="font-display text-[1.25rem] font-bold text-ink">{t('sidebar.flyerHeading')}</h2>
+                <img src={FLYER_URL} alt={t('sidebar.flyerAlt')} loading="lazy" className="mt-3 w-full border border-line" />
+                <div className="mt-3">{download(FLYER_URL, 'Journalist-Training-Flyer.webp', t('sidebar.downloadFlyer'), 'secondary')}</div>
               </div>
 
-              {/* Event Flyer */}
-              <div className="rounded-2xl overflow-hidden border-2" style={{ borderColor: '#E5E7EB' }}>
-                <div className="px-4 pt-4 pb-2">
-                  <h3 className="text-base font-black" style={{ color: '#132552' }}>{t('sidebar.flyerHeading')}</h3>
-                  <p className="text-xs mt-1" style={{ color: '#6B7280' }}>{t('sidebar.flyerSubtext')}</p>
-                </div>
-                {/* Flyer image — replace src with actual flyer path */}
-                <div className="relative group">
-                  <img
-                    src="/journalist.training.webp"
-                    alt={t('sidebar.flyerAlt')}
-                    className="w-full object-cover"
-                    style={{ maxHeight: '420px', objectPosition: 'top' }}
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                      e.target.nextSibling.style.display = 'flex';
-                    }}
-                  />
-                  {/* Fallback placeholder if image not yet uploaded */}
-                  <div
-                    className="w-full items-center justify-center flex-col gap-2 py-16 bg-slate-50"
-                    style={{ display: 'none' }}
-                  >
-                    <FileText className="w-10 h-10" style={{ color: '#CBD5E1' }} />
-                    <p className="text-xs font-semibold" style={{ color: '#94A3B8' }}>{t('sidebar.flyerNotUploadedTitle')}</p>
-                    <p className="text-xs" style={{ color: '#CBD5E1' }}>{t('sidebar.flyerNotUploadedPath')}<br/>/resources/images/journalist-training-flyer.jpg</p>
-                  </div>
-                  {/* Hover overlay with download prompt */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-                       style={{ backgroundColor: 'rgba(19,37,82,0.6)' }}>
-                    <a
-                      href="/journalist.training.webp"
-                      download="Journalist-Training-Flyer.webp"
-                      className="flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-sm text-white"
-                      style={{ backgroundColor: '#8E3400' }}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Download className="w-4 h-4" />
-                      {t('sidebar.downloadFlyer')}
-                    </a>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <a
-                    href="/journalist.training.webp"
-                    download="Journalist-Training-Flyer.webp"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-bold text-sm text-white transition-all hover:opacity-90"
-                    style={{ backgroundColor: '#8E3400' }}
-                  >
-                    <Download className="w-4 h-4" />
-                    {t('sidebar.downloadFlyer')}
-                  </a>
-                </div>
+              <div>
+                <h2 className="font-display text-[1.25rem] font-bold text-ink">{t('sidebar.documentHeading')}</h2>
+                <p className="mt-2 text-muted">{t('sidebar.documentBody')}</p>
+                <div className="mt-4">{download(PDF_URL, 'Journalist-Training-Programme.pdf', t('sidebar.downloadPdf'))}</div>
               </div>
 
-              {/* Download PDF */}
-              <div className="rounded-2xl p-6" style={{ backgroundColor: '#FFF7ED', border: '2px solid #FED7AA' }}>
-                <h3 className="text-base font-black mb-3" style={{ color: '#92400E' }}>{t('sidebar.documentHeading')}</h3>
-                <p className="text-xs mb-4" style={{ color: '#78350F' }}>{t('sidebar.documentBody')}</p>
-                <a
-                  href="/resources/pdfs/journalistdocument.pdf"
-                  download="Journalist-Training-Programme.pdf"
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm text-white transition-all hover:opacity-90"
-                  style={{ backgroundColor: '#8E3400' }}
-                >
-                  <Download className="w-4 h-4" />
-                  {t('sidebar.downloadPdf')}
-                </a>
+              <div className="border-t border-line pt-6">
+                <h2 className="font-display text-[1.25rem] font-bold text-ink">{t('sidebar.questionsHeading')}</h2>
+                <p className="mt-2 text-muted">{t('sidebar.questionsBody')}</p>
+                <a href={`mailto:${EMAIL}`} className="link-editorial focus-ring mt-2 inline-block text-lg">{EMAIL}</a>
               </div>
+            </div>
+          </aside>
+        </div>
+      </Container>
 
-              {/* Contact */}
-              <div className="bg-white rounded-2xl border-2 p-6" style={{ borderColor: '#E5E7EB' }}>
-                <h3 className="text-base font-black mb-3" style={{ color: '#132552' }}>{t('sidebar.questionsHeading')}</h3>
-                <p className="text-xs mb-3" style={{ color: '#6B7280' }}>{t('sidebar.questionsBody')}</p>
-                <a
-                  href="mailto:info@gogmi.org.gh"
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm text-white transition-all hover:opacity-90"
-                  style={{ backgroundColor: '#132552' }}
-                >
-                  info@gogmi.org.gh
-                </a>
-              </div>
-
+      {/* Closing band */}
+      <section className="bg-ink py-16 text-white md:py-20">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <h2 className="heading-display !text-white text-[2rem] md:text-[2.75rem]">{t('cta.heading')}</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-on-dark">{t('cta.body')}</p>
+            </div>
+            <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+              <Button to="/services/capacitybuilding" variant="onDark">{t('cta.viewAll')}</Button>
+              <Button to={`mailto:${EMAIL}`} variant="outlineOnDark">{t('cta.contact')}</Button>
             </div>
           </div>
-
-        </div>
-      </div>
-
-      {/* ── BOTTOM CTA ── */}
-      <section className="py-16" style={{ backgroundColor: '#132552' }}>
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-black text-white mb-4">{t('cta.heading')}</h2>
-          <p className="text-white/80 mb-8 text-lg">
-            {t('cta.body')}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/capacity-building"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold transition-all hover:scale-105 text-white border-2 border-white/30 hover:bg-white/10"
-            >
-              {t('cta.viewAll')}
-            </a>
-            <a
-              href="mailto:info@gogmi.org.gh"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold transition-all hover:scale-105"
-              style={{ backgroundColor: '#8E3400', color: 'white' }}
-            >
-              {t('cta.contact')}
-            </a>
-          </div>
-        </div>
+        </Container>
       </section>
-
     </div>
   );
 };
