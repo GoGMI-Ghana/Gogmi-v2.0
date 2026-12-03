@@ -4,7 +4,8 @@
   "subtitle": "Análises, perspetivas e novidades sobre segurança marítima, economia azul e governação no Golfo da Guiné.",
   "tabs": {
     "blogPosts": "Artigos do blog",
-    "newsletters": "Boletins informativos"
+    "newsletters": "Boletins informativos",
+    "label": "Tipo de conteúdo"
   },
   "search": {
     "postsPlaceholder": "Pesquisar artigos...",
@@ -12,7 +13,8 @@
   },
   "count": {
     "posts": "artigos",
-    "newsletters": "boletins"
+    "newsletters": "boletins",
+    "showing": "A mostrar {{shown}} de {{total}}"
   },
   "loading": "A carregar…",
   "tryAgain": "Tentar novamente",
@@ -35,8 +37,6 @@
     "checkBack": "Volte em breve."
   },
   "readMore": "Ler mais",
-  "readNewsletter": "Ler boletim",
   "loadMorePosts": "Carregar mais artigos",
-  "loadMoreNewsletters": "Carregar mais boletins",
-  "newsletterFallback": "Boletim"
+  "loadMoreNewsletters": "Carregar mais boletins"
 }
