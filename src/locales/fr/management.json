@@ -6,10 +6,7 @@
   },
   "executiveDirector": {
     "title": "Directeur Exécutif",
-    "vacant": "POSTE VACANT",
-    "positionUnfilled": "Poste actuellement non pourvu",
-    "positionVacant": "Poste vacant",
-    "unfilledDescription": "Ce poste est actuellement non pourvu."
+    "vacant": "Poste actuellement vacant"
   },
   "corporateAffairsTeam": {
     "titles": [
@@ -24,5 +21,15 @@
       "Affaires corporatives",
       "Boursier commémoratif Hamilton Shirley Amerasinghe des Nations Unies"
     ]
+  },
+  "section": {
+    "heading": "L'équipe",
+    "name": "Nom",
+    "role": "Fonction"
+  },
+  "team": {
+    "heading": "Le reste de l'équipe",
+    "board": "Conseil d'administration",
+    "advisory": "Conseil consultatif"
   }
 }

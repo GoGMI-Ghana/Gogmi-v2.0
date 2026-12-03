@@ -6,10 +6,7 @@
   },
   "executiveDirector": {
     "title": "Diretor Executivo",
-    "vacant": "VAGA",
-    "positionUnfilled": "Posição Atualmente Não Preenchida",
-    "positionVacant": "Posição Vaga",
-    "unfilledDescription": "Esta posição encontra-se atualmente vaga."
+    "vacant": "Posição atualmente vaga"
   },
   "corporateAffairsTeam": {
     "titles": [
@@ -24,5 +21,15 @@
       "Assuntos Corporativos",
       "Bolseiro da Fundação Hamilton Shirley Amerasinghe das Nações Unidas"
     ]
+  },
+  "section": {
+    "heading": "A equipa",
+    "name": "Nome",
+    "role": "Função"
+  },
+  "team": {
+    "heading": "O resto da equipa",
+    "board": "Conselho de Administração",
+    "advisory": "Conselho Consultivo"
   }
 }

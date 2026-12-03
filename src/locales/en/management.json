@@ -6,10 +6,7 @@
   },
   "executiveDirector": {
     "title": "Executive Director",
-    "vacant": "VACANT",
-    "positionUnfilled": "Position Currently Unfilled",
-    "positionVacant": "Position Vacant",
-    "unfilledDescription": "This position is currently unfilled."
+    "vacant": "Position currently vacant"
   },
   "corporateAffairsTeam": {
     "titles": [
@@ -24,5 +21,15 @@
       "Corporate Affairs",
       "United Nations Hamilton Shirley Amerasinghe Memorial Fellow"
     ]
+  },
+  "section": {
+    "heading": "The team",
+    "name": "Name",
+    "role": "Role"
+  },
+  "team": {
+    "heading": "The rest of the team",
+    "board": "Board of Directors",
+    "advisory": "Advisory Board"
   }
 }

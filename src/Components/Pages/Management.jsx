@@ -1,180 +1,75 @@
 import React from 'react';
-import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Container, TextLink } from '../ui/Editorial';
+
+/*
+  Management in the editorial style. There are no staff photos, so instead of
+  rows of empty silhouette frames the team is a plain staff table: the
+  Executive Director post (vacant) first, then the staff with their roles.
+*/
+
+const CORE = ['Rhodalyn Owusu', 'Enoch Dzane Nikoi', 'Caleb Acquah-Harrison', 'Ellise Grant Boamah'];
+const EXTENDED = ['Jonas Aryeh', 'Juliet Afrah Obeng'];
 
 const Management = () => {
   const { t } = useTranslation('management');
+  const coreTitles = t('corporateAffairsTeam.titles', { returnObjects: true });
+  const extendedTitles = t('extendedTeam.titles', { returnObjects: true });
+
+  const staff = [
+    ...CORE.map((name, i) => ({ name, role: coreTitles[i] })),
+    ...EXTENDED.map((name, i) => ({ name, role: extendedTitles[i] })),
+  ];
+
+  const cell = 'border-b border-line py-4 align-top';
+
   return (
-    <div className="w-full" style={{ fontFamily: 'Inter, sans-serif' }}>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0">
-          <img 
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&fit=crop" 
-            alt="Management Team"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#132552]/90 to-[#132552]/75"></div>
-        </div>
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <p className="text-sm font-semibold text-rust">{t('hero.badge')}</p>
+          <h1 className="heading-display mt-3 text-[2.5rem] md:text-[3.5rem]">{t('hero.title')}</h1>
+          <p className="prose-lead mt-6 max-w-3xl">{t('hero.subtitle')}</p>
+        </Container>
+      </header>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <span className="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4"
-                style={{ backgroundColor: '#8E3400', color: 'white', fontWeight: 600 }}>
-            {t('hero.badge')}
-          </span>
-          <h1 className="text-5xl md:text-6xl font-black text-white mb-6"
-              style={{ fontWeight: 900, letterSpacing: '-0.02em' }}>
-            {t('hero.title')}
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed" style={{ fontWeight: 400 }}>
-            {t('hero.subtitle')}
-          </p>
-        </div>
+      {/* Staff */}
+      <section aria-labelledby="staff" className="py-16 md:py-24">
+        <Container>
+          <h2 id="staff" className="heading-display text-[2rem] md:text-[2.5rem]">{t('section.heading')}</h2>
+          <table className="mt-8 w-full max-w-4xl border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ink">
+                <th scope="col" className="w-1/2 py-3 pr-6 text-sm font-semibold text-ink">{t('section.name')}</th>
+                <th scope="col" className="py-3 text-sm font-semibold text-ink">{t('section.role')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className={`${cell} pr-6 text-muted`}>{t('executiveDirector.vacant')}</td>
+                <th scope="row" className={`${cell} font-display font-bold text-ink`}>{t('executiveDirector.title')}</th>
+              </tr>
+              {staff.map((s) => (
+                <tr key={s.name}>
+                  <th scope="row" className={`${cell} pr-6 font-display text-[1.0625rem] font-bold text-ink`}>{s.name}</th>
+                  <td className={`${cell} leading-relaxed`}>{s.role}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Container>
       </section>
 
-      {/* Executive Director Section - VACANT */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Image Section - Left (EMPTY FRAME) */}
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl aspect-[3/4] bg-gray-100 border-2 border-dashed border-gray-300">
-                {/* Empty Frame with VACANT indicator */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <div className="w-32 h-32 rounded-full mb-6 flex items-center justify-center"
-                       style={{ backgroundColor: 'rgba(142, 52, 0, 0.1)' }}>
-                    <X className="w-16 h-16" style={{ color: '#8E3400' }} strokeWidth={3} />
-                  </div>
-                  <div className="text-center px-6">
-                    <p className="text-2xl font-black mb-2" style={{ color: '#132552' }}>{t('executiveDirector.vacant')}</p>
-                    <p className="text-sm" style={{ color: '#6B7280' }}>{t('executiveDirector.positionUnfilled')}</p>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Badge */}
-              <div className="absolute -bottom-6 left-8 right-8">
-                <div className="bg-[#8E3400] text-white px-6 py-4 rounded-xl shadow-xl">
-                  <div className="flex items-center justify-center gap-2">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="font-bold text-sm" style={{ fontWeight: 700 }}>{t('executiveDirector.title')}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Profile Section - Right */}
-            <div>
-              <h2 className="text-4xl md:text-5xl font-black mb-4"
-                  style={{ fontWeight: 900, color: '#132552', letterSpacing: '-0.02em' }}>
-                {t('executiveDirector.title')}
-              </h2>
-
-<div className="p-8 rounded-2xl border-2 border-dashed"
-                   style={{ backgroundColor: '#F5F7FA', borderColor: '#E5E7EB' }}>
-                <div className="flex flex-col items-center justify-center text-center py-12">
-                  <div className="w-20 h-20 rounded-full mb-6 flex items-center justify-center"
-                       style={{ backgroundColor: 'rgba(142, 52, 0, 0.1)' }}>
-                    <X className="w-10 h-10" style={{ color: '#8E3400' }} strokeWidth={3} />
-                  </div>
-                  <h3 className="text-2xl font-black mb-3" style={{ color: '#132552' }}>
-                    {t('executiveDirector.positionVacant')}
-                  </h3>
-                  <p className="text-base max-w-md" style={{ color: '#6B7280' }}>
-                    {t('executiveDirector.unfilledDescription')}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Department of Corporate Affairs */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-
-              { name: 'Rhodalyn Owusu' },
-              { name: 'Enoch Dzane Nikoi' },
-              { name: 'Caleb Acquah-Harrison' },
-              { name: 'Ellise Grant Boamah' }
-
-            ].map((member, idx) => ({
-              ...member,
-              title: t('corporateAffairsTeam.titles', { returnObjects: true })[idx]
-            })).map((member, idx) => (
-              <div key={idx} className="group">
-                <div className="relative overflow-hidden rounded-xl mb-4 bg-gray-100 aspect-[3/4] shadow-lg border-2 border-gray-200">
-                  {/* Empty frame - no image */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-24 h-24 rounded-full flex items-center justify-center"
-                         style={{ backgroundColor: 'rgba(19, 37, 82, 0.05)' }}>
-                      <svg className="w-12 h-12" style={{ color: '#132552' }} fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <h3 className="text-base font-bold mb-1" 
-                    style={{ color: '#132552', fontWeight: 700 }}>
-                  {member.name}
-                </h3>
-                <p className="text-sm" style={{ color: '#4B5563', fontWeight: 400 }}>
-                  {member.title}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20" style={{ backgroundColor: '#F5F7FA' }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-
-              { name: 'Jonas Aryeh' },
-              { name: 'Juliet Afrah Obeng ' }
-            ].map((member, idx) => ({
-              ...member,
-              title: t('extendedTeam.titles', { returnObjects: true })[idx]
-            })).map((member, idx) => (
-              <div key={idx} className="group">
-                <div className="relative overflow-hidden rounded-xl mb-4 bg-gray-100 aspect-[3/4] shadow-lg border-2 border-gray-200">
-                  {/* Empty frame - no image */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-24 h-24 rounded-full flex items-center justify-center"
-                         style={{ backgroundColor: 'rgba(19, 37, 82, 0.05)' }}>
-                      <svg className="w-12 h-12" style={{ color: '#132552' }} fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <h3 className="text-base font-bold mb-1" 
-                    style={{ color: '#132552', fontWeight: 700 }}>
-                  {member.name}
-                </h3>
-                <p className="text-sm" style={{ color: '#4B5563', fontWeight: 400 }}>
-                  {member.title}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Research Section (empty in original) */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
-            {/* Empty - no members in this section */}
-          </div>
-        </div>
+      {/* Rest of the team */}
+      <section aria-labelledby="team-links" className="border-t border-line bg-paper py-16 md:py-20">
+        <Container>
+          <h2 id="team-links" className="font-display text-[1.5rem] font-bold text-ink">{t('team.heading')}</h2>
+          <ul className="mt-6 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
+            <li className="border-b border-line py-4"><TextLink to="/ExecutiveChairman">{t('team.board')}</TextLink></li>
+            <li className="border-b border-line py-4"><TextLink to="/AdvisoryBoard">{t('team.advisory')}</TextLink></li>
+          </ul>
+        </Container>
       </section>
     </div>
   );
