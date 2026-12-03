@@ -72,6 +72,53 @@
     outline: 3px solid var(--color-rust);
     outline-offset: 3px;
   }
+
+  /* Long-form article text from HubSpot (blog posts). The HTML is cleaned
+     first (src/utils/hubspot.js), so these rules set all of its type. */
+  .article-body {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+  .article-body > * + * { margin-top: 1.25em; }
+  .article-body h1, .article-body h2, .article-body h3, .article-body h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+    margin-top: 2em;
+  }
+  .article-body h2 { font-size: 1.625rem; }
+  .article-body h3 { font-size: 1.375rem; }
+  .article-body h4 { font-size: 1.1875rem; }
+  .article-body strong, .article-body b { font-weight: 700; color: var(--color-ink); }
+  .article-body a {
+    color: var(--color-rust);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  .article-body a:hover { color: var(--color-rust-deep); }
+  .article-body ul, .article-body ol { padding-left: 1.5em; }
+  .article-body ul { list-style: disc; }
+  .article-body ol { list-style: decimal; }
+  .article-body ol[data-typed-numbers] { list-style: none; padding-left: 0; }
+  .article-body li + li { margin-top: 0.5em; }
+  .article-body li::marker { color: var(--color-rust); }
+  .article-body img { display: block; max-width: 100%; height: auto; margin: 2em 0; }
+  .article-body blockquote {
+    border-left: 4px solid var(--color-rust);
+    padding-left: 1.5rem;
+    color: var(--color-ink);
+    font-size: 1.25rem;
+  }
+  .article-body hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.5em 0; }
+  .article-body sup { font-size: 0.7em; line-height: 0; }
+  .article-body table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; display: block; overflow-x: auto; }
+  .article-body th, .article-body td { border-bottom: 1px solid var(--color-line); padding: 0.75em 1em 0.75em 0; text-align: left; vertical-align: top; }
+  .article-body thead th, .article-body thead td, .article-body tr:first-child > td:only-child { font-weight: 700; color: var(--color-ink); border-bottom: 2px solid var(--color-ink); }
+  .article-body iframe { max-width: 100%; margin: 2em 0; }
 }
 
 /* Respect the reduced-motion setting everywhere. */

@@ -8,9 +8,9 @@
     "notFoundFallback": "Article introuvable",
     "loadFailed": "Impossible de charger cet article. Veuillez réessayer."
   },
-  "linkCopied": "Lien copié dans le presse-papiers !",
+  "linkCopied": "Lien copié",
   "bottomNav": {
     "allPosts": "Tous les articles",
-    "sharePost": "Partager l'article"
+    "morePosts": "Autres articles"
   }
 }

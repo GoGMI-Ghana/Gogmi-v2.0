@@ -8,9 +8,9 @@
     "notFoundFallback": "Post not found",
     "loadFailed": "Unable to load this post. Please try again."
   },
-  "linkCopied": "Link copied to clipboard!",
+  "linkCopied": "Link copied",
   "bottomNav": {
     "allPosts": "All Posts",
-    "sharePost": "Share Post"
+    "morePosts": "More posts"
   }
 }

@@ -1,19 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Calendar, User, ArrowLeft, Share2, Loader2 } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowLeft, Share2, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Container } from '../ui/Editorial';
+import { splitTitle, plainText, cleanPostHtml } from '../../utils/hubspot';
+
+/*
+  A single blog post from HubSpot in the editorial style: a plain header
+  with the content type, title and date; the featured image shown in full
+  (not darkened behind the title); the article in a readable column with
+  the pasted Word formatting stripped; then share and more posts.
+*/
 
 const API_URL = 'https://api.gogmi.org.gh/api';
+const ORG_AUTHOR = 'Gulf of Guinea Maritime Institute';
 
 const BlogPost = () => {
-  const { t } = useTranslation('blogPost');
+  const { t, i18n } = useTranslation('blogPost');
   const location = useLocation();
   const slug = location.pathname.replace('/blog/', '');
 
-  const navigate = useNavigate();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [more, setMore] = useState([]);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -22,206 +33,164 @@ const BlogPost = () => {
       try {
         const res = await fetch(`${API_URL}/courses/hubspot-blog.php?action=post&slug=${encodeURIComponent(slug)}`);
         const data = await res.json();
-        if (data.success) {
-          setPost(data.data);
-        } else {
-          setError(data.message || t('errors.notFoundFallback'));
-        }
-      } catch (err) {
+        if (data.success) setPost(data.data);
+        else setError(data.message || t('errors.notFoundFallback'));
+      } catch {
         setError(t('errors.loadFailed'));
-        console.error('Post fetch error:', err);
       } finally {
         setLoading(false);
       }
     };
-
     if (slug) fetchPost();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
-  const formatDate = (dateStr) => {
-    if (!dateStr) return '';
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  // A few recent posts for the "More posts" list (failures are ignored)
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_URL}/courses/hubspot-blog.php?action=list&limit=4&offset=0`)
+      .then((r) => r.json())
+      .then((data) => { if (active && data.success) setMore(data.data.posts); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const body = useMemo(() => (post ? cleanPostHtml(post.postBody) : ''), [post]);
+
+  const formatDate = (dateStr) =>
+    dateStr ? new Date(dateStr).toLocaleDateString(i18n.language || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: post.title, url }); } catch { /* dismissed */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 4000);
+    } catch { /* clipboard blocked */ }
   };
 
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({ title: post.title, url: window.location.href });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      alert(t('linkCopied'));
-    }
-  };
+  const backLink = (
+    <Link to="/blog" className="link-editorial focus-ring inline-flex items-center gap-2 text-sm">
+      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+      {t('backToBlog')}
+    </Link>
+  );
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#F5F7FA' }}>
-        <Loader2 className="w-8 h-8 animate-spin" style={{ color: '#8E3400' }} />
-        <span className="ml-3 text-lg" style={{ color: '#6B7280' }}>{t('loading')}</span>
+      <div className="w-full bg-paper font-body text-text">
+        <Container className="pb-24 pt-[120px] md:pt-[150px]">
+          {backLink}
+          <p className="mt-10 flex items-center gap-3 text-lg text-muted" role="status">
+            <Loader2 className="h-6 w-6 animate-spin text-rust" aria-hidden="true" />
+            {t('loading')}
+          </p>
+        </Container>
       </div>
     );
   }
 
   if (error || !post) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#F5F7FA' }}>
-        <div className="text-center">
-          <h2 className="text-3xl font-black mb-4" style={{ color: '#132552' }}>{t('errors.notFoundTitle')}</h2>
-          <p className="text-base mb-6" style={{ color: '#6B7280' }}>{error || t('errors.notFoundMessage')}</p>
-          <Link to="/blog" className="px-6 py-3 rounded-lg text-white font-bold" style={{ backgroundColor: '#8E3400' }}>
-            {t('backToBlog')}
-          </Link>
-        </div>
+      <div className="w-full bg-paper font-body text-text">
+        <Container className="pb-24 pt-[120px] md:pt-[150px]">
+          {backLink}
+          <h1 className="heading-display mt-8 text-[2.25rem] md:text-[3rem]">{t('errors.notFoundTitle')}</h1>
+          <p className="prose-lead mt-4 max-w-2xl">{error || t('errors.notFoundMessage')}</p>
+        </Container>
       </div>
     );
   }
 
+  const { type, title } = splitTitle(post.title);
+  const showAuthor = post.authorName && post.authorName !== ORG_AUTHOR;
+  const others = more.filter((p) => p.id !== post.id).slice(0, 3);
+
+  const shareButton = (
+    <button
+      type="button"
+      onClick={handleShare}
+      className="focus-ring inline-flex items-center gap-2 rounded-[2px] border border-ink px-4 py-2 text-[0.9375rem] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+    >
+      <Share2 className="h-4 w-4" aria-hidden="true" />
+      {t('share')}
+    </button>
+  );
+
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-
-      {/* Hero */}
-      <section className="relative text-white py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0">
-          {post.featuredImage ? (
-            <>
-              <img src={post.featuredImage} alt={post.featuredImageAlt || post.title} className="w-full h-full object-cover" />
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(19, 37, 82, 0.85) 0%, rgba(19, 37, 82, 0.95) 100%)' }}></div>
-            </>
-          ) : (
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, #132552 0%, #1A336C 100%)' }}></div>
-          )}
-        </div>
-
-        <div className="container mx-auto max-w-4xl px-6 relative z-10">
-          <button
-            onClick={() => navigate('/blog')}
-            className="inline-flex items-center gap-2 mb-8 text-white/70 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="text-sm font-semibold">{t('backToBlog')}</span>
-          </button>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl leading-tight mb-6" style={{ fontWeight: 900, letterSpacing: '-0.02em' }}>
-            {post.title}
-          </h1>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <div className="flex items-center gap-2">
-              <User className="w-4 h-4" style={{ color: '#8E3400' }} />
-              <span className="text-sm font-semibold">{post.authorName}</span>
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-10 pt-[120px] md:pb-14 md:pt-[150px]">
+          {backLink}
+          <div className="mt-8 max-w-4xl">
+            {type && <p className="text-sm font-semibold text-rust">{type}</p>}
+            <h1 className="heading-display mt-3 text-[2.25rem] md:text-[3rem]">{title}</h1>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="text-muted">
+                <time dateTime={post.publishDate}>{formatDate(post.publishDate)}</time>
+                {showAuthor && <span> · {post.authorName}</span>}
+              </p>
+              {shareButton}
+              <span className="text-sm text-success" aria-live="polite">{copied ? t('linkCopied') : ''}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4" style={{ color: '#8E3400' }} />
-              <span className="text-sm font-semibold">{formatDate(post.publishDate)}</span>
-            </div>
-            <button
-              onClick={handleShare}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-            >
-              <Share2 className="w-4 h-4" />
-              <span className="text-sm font-semibold">{t('share')}</span>
-            </button>
           </div>
-        </div>
-      </section>
+        </Container>
+      </header>
 
-      {/* Post Content */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto max-w-4xl px-6">
-          <article
-            className="prose prose-lg max-w-none"
-            style={{
-              color: '#374151',
-              lineHeight: 1.8,
-              fontSize: '17px',
-            }}
-            dangerouslySetInnerHTML={{ __html: post.postBody }}
+      {/* Featured image */}
+      {post.featuredImage && (
+        <Container className="pt-10 md:pt-14">
+          <img
+            src={post.featuredImage}
+            alt={post.featuredImageAlt || ''}
+            className="mx-auto w-full max-w-5xl"
           />
-        </div>
-      </section>
+        </Container>
+      )}
 
-      {/* Bottom nav */}
-      <section className="py-12 border-t" style={{ borderColor: '#E5E7EB', backgroundColor: '#F5F7FA' }}>
-        <div className="container mx-auto max-w-4xl px-6">
-          <div className="flex items-center justify-between">
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-all"
-              style={{ backgroundColor: '#132552', color: 'white' }}
-            >
-              <ArrowLeft className="w-4 h-4" />
-              {t('bottomNav.allPosts')}
-            </Link>
-            <button
-              onClick={handleShare}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold border-2 transition-all"
-              style={{ borderColor: '#8E3400', color: '#8E3400' }}
-            >
-              <Share2 className="w-4 h-4" />
-              {t('bottomNav.sharePost')}
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* Article */}
+      <Container className="py-12 md:py-16">
+        <article className="article-body mx-auto max-w-[44rem]" dangerouslySetInnerHTML={{ __html: body }} />
 
-      {/* Scoped styles for HubSpot HTML content */}
-      <style>{`
-        article.prose h1, article.prose h2, article.prose h3, article.prose h4 {
-          color: #132552;
-          font-weight: 800;
-          margin-top: 2em;
-          margin-bottom: 0.5em;
-        }
-        article.prose h2 { font-size: 1.75rem; }
-        article.prose h3 { font-size: 1.4rem; }
-        article.prose p { margin-bottom: 1.25em; }
-        article.prose img {
-          border-radius: 12px;
-          max-width: 100%;
-          height: auto;
-          margin: 2em 0;
-        }
-        article.prose a {
-          color: #8E3400;
-          font-weight: 600;
-          text-decoration: underline;
-        }
-        article.prose a:hover { color: #6B2700; }
-        article.prose ul, article.prose ol {
-          padding-left: 1.5em;
-          margin-bottom: 1.25em;
-        }
-        article.prose li { margin-bottom: 0.5em; }
-        article.prose blockquote {
-          border-left: 4px solid #8E3400;
-          padding: 1em 1.5em;
-          margin: 2em 0;
-          background-color: #F5F7FA;
-          border-radius: 0 8px 8px 0;
-          font-style: italic;
-          color: #4B5563;
-        }
-        article.prose table {
-          width: 100%;
-          border-collapse: collapse;
-          margin: 2em 0;
-        }
-        article.prose th, article.prose td {
-          border: 1px solid #E5E7EB;
-          padding: 0.75em 1em;
-          text-align: left;
-        }
-        article.prose th {
-          background-color: #132552;
-          color: white;
-          font-weight: 700;
-        }
-        article.prose iframe {
-          max-width: 100%;
-          border-radius: 12px;
-          margin: 2em 0;
-        }
-      `}</style>
+        <div className="mx-auto mt-14 flex max-w-[44rem] flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          {backLink}
+          {shareButton}
+        </div>
+      </Container>
+
+      {/* More posts */}
+      {others.length > 0 && (
+        <section aria-labelledby="more-posts" className="border-t border-line bg-paper py-14 md:py-20">
+          <Container>
+            <h2 id="more-posts" className="font-display text-[1.5rem] font-bold text-ink">{t('bottomNav.morePosts')}</h2>
+            <ul className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-3">
+              {others.map((p) => {
+                const s = splitTitle(p.title);
+                const href = `/blog/${p.slug || p.id}`;
+                return (
+                  <li key={p.id} className="border-t-2 border-ink pt-4">
+                    <p className="text-sm text-muted">
+                      {s.type && <span className="font-semibold text-rust">{s.type}</span>}
+                      {s.type && <span aria-hidden="true"> · </span>}
+                      {formatDate(p.publishDate)}
+                    </p>
+                    <h3 className="mt-2 font-display text-[1.125rem] font-bold leading-snug text-ink">
+                      <Link to={href} className="focus-ring hover:text-rust">{s.title}</Link>
+                    </h3>
+                    {p.postSummary && <p className="mt-2 line-clamp-2 leading-relaxed text-muted">{plainText(p.postSummary)}</p>}
+                  </li>
+                );
+              })}
+            </ul>
+            <Link to="/blog" className="link-editorial focus-ring mt-10 inline-block">{t('bottomNav.allPosts')}</Link>
+          </Container>
+        </section>
+      )}
     </div>
   );
 };

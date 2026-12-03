@@ -8,9 +8,9 @@
     "notFoundFallback": "Publicación no encontrada",
     "loadFailed": "No se pudo cargar esta publicación. Inténtalo de nuevo."
   },
-  "linkCopied": "¡Enlace copiado al portapapeles!",
+  "linkCopied": "Enlace copiado",
   "bottomNav": {
     "allPosts": "Todas las publicaciones",
-    "sharePost": "Compartir publicación"
+    "morePosts": "Más artículos"
   }
 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Search, Loader2 } from 'lucide-react';
 import { Container } from '../ui/Editorial';
+import { splitTitle, plainText } from '../../utils/hubspot';
 
 /*
   News & blog in the editorial style, with Material-style tabs for the two
@@ -17,19 +18,6 @@ const API_URL = 'https://api.gogmi.org.gh/api';
 const LIMIT = 12;
 const TAB_IDS = ['blog', 'newsletter'];
 const ORG_AUTHOR = 'Gulf of Guinea Maritime Institute';
-
-// "Fact Sheet | Climate Justice at Risk" -> { type: 'Fact Sheet', title: 'Climate Justice at Risk' }
-const splitTitle = (raw = '') => {
-  const text = raw.trim();
-  const m = text.match(/^(.{2,32}?)\s*[|:]\s+(.+)$/s);
-  return m ? { type: m[1].trim(), title: m[2].trim() } : { type: '', title: text };
-};
-
-const plainText = (html = '') => {
-  const el = document.createElement('div');
-  el.innerHTML = html;
-  return (el.textContent || '').replace(/\s+/g, ' ').trim();
-};
 
 const PostMeta = ({ type, date, author }) => (
   <p className="text-sm text-muted">
