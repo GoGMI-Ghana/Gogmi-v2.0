@@ -1,348 +1,202 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Play, Users, Calendar, Globe, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowLeft, Play } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Container, Button } from '../ui/Editorial';
 
-const FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+/*
+  Early Career Ocean Professionals (ECOP) in the editorial style. The page's
+  only photos were a 92 px logo and a 157 px thumbnail stretched to full width,
+  so it opens with a plain header and lets the recorded session videos (with
+  their YouTube thumbnails) and the Programme II flyer carry the imagery.
+  Both programmes are shown in full rather than behind an accordion.
+*/
 
 // Non-translatable data: video ids and funders (organisation names kept as-is)
-const programmeIIData = {
-  funders: ['UNESCO', 'Norad'],
-  videoIds: ['jN0EXvXLAJU', 'lRS9p5dqhVk', 'rPpby0kToOs'],
+const PROGRAMMES = {
+  II: { funders: ['UNESCO', 'Norad'], videoIds: ['jN0EXvXLAJU', 'lRS9p5dqhVk', 'rPpby0kToOs'], items: 'modules', flyer: '/ecop.png' },
+  I: { funders: ['Norwegian Agency for Development Cooperation', 'IOC-UNESCO'], videoIds: ['6b6iSxtEG0A', 'Ad_gQXJeHfs', 'ngDvvWALkXI', '63EtiBewwMs'], items: 'sessions' },
 };
 
-const programmeIData = {
-  funders: ['Norwegian Agency for Development Cooperation', 'IOC-UNESCO'],
-  videoIds: ['6b6iSxtEG0A', 'Ad_gQXJeHfs', 'ngDvvWALkXI', '63EtiBewwMs'],
-};
-
-const VideoCard = ({ videoId, title, label, t }) => {
+const Video = ({ videoId, title, label, playLabel }) => {
   const [playing, setPlaying] = useState(false);
-  const thumb = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
-      <div className="relative aspect-video bg-gray-900">
+    <li>
+      <div className="relative aspect-video bg-ink-deep">
         {playing ? (
           <iframe
-            className="w-full h-full"
+            className="h-full w-full"
             src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
             title={title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
         ) : (
-          <>
-            <img src={thumb} alt={title} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-              <button
-                onClick={() => setPlaying(true)}
-                className="w-16 h-16 rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-xl"
-                style={{ backgroundColor: '#8E3400' }}
-                aria-label={t('programmes.playLabel', { title })}
-              >
-                <Play className="w-7 h-7 text-white ml-1" fill="white" />
-              </button>
-            </div>
-          </>
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={playLabel}
+            className="focus-ring group absolute inset-0 block h-full w-full"
+          >
+            <img
+              src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <span className="absolute bottom-0 left-0 flex h-12 w-12 items-center justify-center bg-rust transition-colors group-hover:bg-ink" aria-hidden="true">
+              <Play className="ml-0.5 h-5 w-5 text-white" fill="white" />
+            </span>
+          </button>
         )}
       </div>
-      <div className="p-6 flex flex-col flex-1">
-        <span className="text-xs uppercase tracking-widest font-bold block mb-2" style={{ color: '#8E3400' }}>
-          {label}
-        </span>
-        <h4 className="text-lg font-bold leading-snug" style={{ color: '#132552' }}>{title}</h4>
-      </div>
-    </div>
+      <p className="mt-4 text-sm font-semibold text-rust">{label}</p>
+      <h4 className="mt-1 font-display text-[1.125rem] font-bold leading-snug text-ink">{title}</h4>
+    </li>
   );
 };
 
-const ProgrammeSection = ({ programme, label, defaultOpen = false, t }) => {
-  const [open, setOpen] = useState(defaultOpen);
-  const items = programme.modules || programme.sessions;
-  const itemLabel = programme.modules ? t('programmes.moduleLabel') : t('programmes.sessionLabel');
+const Programme = ({ id, t }) => {
+  const data = PROGRAMMES[id];
+  const items = t(`programmes.programme${id}.${data.items}`, { returnObjects: true });
+  const itemLabel = data.items === 'modules' ? t('programmes.moduleLabel') : t('programmes.sessionLabel');
+  const headingId = `ecop-programme-${id}`;
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between p-8 md:p-10 text-left transition-colors"
-        style={{ backgroundColor: open ? '#132552' : 'white' }}
-      >
-        <div className="flex-1">
-          <span className="text-xs uppercase tracking-widest font-bold block mb-2" style={{ color: open ? 'rgba(255,255,255,0.6)' : '#8E3400' }}>
-            {label}
-          </span>
-          <h3 className="text-2xl md:text-3xl font-bold mb-3" style={{ color: open ? 'white' : '#132552' }}>
-            {programme.theme}
+    <article aria-labelledby={headingId} className="border-t-2 border-ink pt-8">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className={data.flyer ? 'lg:col-span-8' : 'lg:col-span-12'}>
+          <p className="text-sm font-semibold text-rust">{t(`programmes.label${id}`)}</p>
+          <h3 id={headingId} className="heading-display mt-2 max-w-3xl text-[1.75rem] md:text-[2rem]">
+            {t(`programmes.programme${id}.theme`)}
           </h3>
-          <div className="flex flex-wrap gap-6">
-            <span className="flex items-center gap-2 text-sm" style={{ color: open ? 'rgba(255,255,255,0.7)' : '#6B7280' }}>
-              <Calendar className="w-4 h-4" /> {programme.dates}
-            </span>
-            <span className="flex items-center gap-2 text-sm" style={{ color: open ? 'rgba(255,255,255,0.7)' : '#6B7280' }}>
-              <Globe className="w-4 h-4" /> {t('programmes.fundedBy')}: {programme.funders.join(' & ')}
-            </span>
-          </div>
+          <dl className="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-[auto_1fr]">
+            <dt className="text-sm text-muted">{t('programmes.datesLabel')}</dt>
+            <dd className="font-semibold text-ink">{t(`programmes.programme${id}.dates`)}</dd>
+            <dt className="text-sm text-muted">{t('programmes.fundedBy')}</dt>
+            <dd className="font-semibold text-ink">{data.funders.join(' & ')}</dd>
+          </dl>
         </div>
-        <div className="ml-6 flex-shrink-0">
-          {open
-            ? <ChevronUp className="w-7 h-7" style={{ color: 'white' }} />
-            : <ChevronDown className="w-7 h-7" style={{ color: '#132552' }} />}
-        </div>
-      </button>
+        {data.flyer && (
+          <figure className="lg:col-span-4">
+            <img src={data.flyer} alt={t('programmes.flyerAlt')} loading="lazy" className="w-full max-w-[380px] border border-line" />
+            <figcaption className="mt-2 text-sm text-muted">{t('programmes.flyerCaption')}</figcaption>
+          </figure>
+        )}
+      </div>
 
-      {open && (
-        <div className="p-8 md:p-10 bg-gray-50">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {items.map((item) => (
-              <VideoCard
-                key={item.number}
-                videoId={item.videoId}
-                title={item.title}
-                number={item.number}
-                label={itemLabel}
-                t={t}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+      <h4 className="sr-only">{t('programmes.videosHeading')}</h4>
+      <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, i) => (
+          <Video
+            key={data.videoIds[i]}
+            videoId={data.videoIds[i]}
+            title={item.title}
+            label={itemLabel}
+            playLabel={t('programmes.playLabel', { title: item.title })}
+          />
+        ))}
+      </ul>
+    </article>
   );
 };
 
 const ECOP = () => {
   const { t } = useTranslation('ecop');
-
-  const programmeII = {
-    theme: t('programmes.programmeII.theme'),
-    dates: t('programmes.programmeII.dates'),
-    funders: programmeIIData.funders,
-    modules: t('programmes.programmeII.modules', { returnObjects: true }).map((m, idx) => ({
-      ...m,
-      number: idx + 1,
-      videoId: programmeIIData.videoIds[idx],
-    })),
-  };
-
-  const programmeI = {
-    theme: t('programmes.programmeI.theme'),
-    dates: t('programmes.programmeI.dates'),
-    funders: programmeIData.funders,
-    sessions: t('programmes.programmeI.sessions', { returnObjects: true }).map((s, idx) => ({
-      ...s,
-      number: idx + 1,
-      videoId: programmeIData.videoIds[idx],
-    })),
-  };
-
   const sdgItems = t('sdg.items', { returnObjects: true });
+  const h2 = 'heading-display text-[2rem] md:text-[2.5rem]';
 
   return (
-    <div className="w-full min-h-screen" style={{ fontFamily: FONT, backgroundColor: '#F9FAFB' }}>
-
-      {/* ═══ HERO ═══ */}
-      <section className="relative py-24 md:py-36 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: 'url(/ecop1.jpg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(19,37,82,0.96) 0%, rgba(19,37,82,0.82) 100%)' }} />
-
-        <div className="container mx-auto max-w-7xl px-6 relative z-10">
-          <Link
-            to="/services/capacitybuilding"
-            className="inline-flex items-center gap-2 text-sm mb-10 opacity-70 hover:opacity-100 transition-opacity"
-            style={{ color: 'white' }}
-          >
-            <ArrowLeft className="w-4 h-4" />
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <Link to="/services/capacitybuilding" className="link-editorial focus-ring inline-flex items-center gap-2 text-sm">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t('hero.backLink')}
           </Link>
+          <p className="mt-8 text-sm font-semibold text-rust">{t('hero.eyebrow')}</p>
+          <h1 className="heading-display mt-3 max-w-4xl text-[2.5rem] md:text-[3.5rem]">{t('hero.title')}</h1>
+          <p className="prose-lead mt-6 max-w-3xl">{t('hero.subtitle')}</p>
+        </Container>
+      </header>
 
-          <div
-            className="inline-flex items-center gap-3 px-4 py-2 rounded-full border mb-6"
-            style={{ backgroundColor: 'rgba(142,52,0,0.2)', borderColor: 'rgba(142,52,0,0.4)' }}
-          >
-            <Users className="w-4 h-4" style={{ color: '#8E3400' }} />
-            <span className="text-xs uppercase tracking-wider font-bold" style={{ color: '#8E3400' }}>
-              {t('hero.eyebrow')}
-            </span>
-          </div>
-
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6" style={{ letterSpacing: '-0.02em', lineHeight: 1.05 }}>
-            {t('hero.heading1')}<br />{t('hero.heading2')}
-          </h1>
-
-          <p className="text-xl md:text-2xl leading-relaxed max-w-4xl mb-14" style={{ color: 'rgba(255,255,255,0.85)' }}>
-            {t('hero.subtitle')}
-          </p>
-
-        </div>
-      </section>
-
-      {/* ═══ ABOUT ═══ */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <span className="text-xs uppercase tracking-widest font-bold block mb-4" style={{ color: '#8E3400' }}>
-                {t('about.eyebrow')}
-              </span>
-              <h2 className="text-4xl md:text-5xl font-black mb-8" style={{ color: '#132552', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
-                {t('about.heading1')}<br />{t('about.heading2')}
-              </h2>
-              <div className="space-y-5 text-lg leading-relaxed" style={{ color: '#4B5563' }}>
-                <p>
-                  {t('about.para1')}
-                </p>
-                <p>
-                  {t('about.para2')}
-                </p>
-                <p>
-                  {t('about.para3')}
-                </p>
-              </div>
-            </div>
-            <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl">
-                <img
-                  src="/ecop-photo.jpg"
-                  alt={t('about.imageAlt')}
-                  className="w-full h-auto"
-                />
-              </div>
-              <div
-                className="absolute -bottom-6 -left-6 rounded-2xl p-6 shadow-xl"
-                style={{ backgroundColor: '#8E3400' }}
-              >
-                <div className="text-3xl font-black text-white">2022</div>
-                <div className="text-sm text-white opacity-80 mt-1">{t('about.yearLaunched')}</div>
-              </div>
+      {/* About */}
+      <section aria-labelledby="ecop-about" className="py-16 md:py-24">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold text-rust">{t('about.eyebrow')}</p>
+            <h2 id="ecop-about" className={`${h2} mt-2`}>{t('about.heading')}</h2>
+            <div className="mt-6 space-y-5 text-lg leading-relaxed">
+              <p className="prose-lead">{t('about.para1')}</p>
+              <p>{t('about.para2')}</p>
+              <p>{t('about.para3')}</p>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* ═══ SDG CALLOUT ═══ */}
-      <section className="py-20" style={{ backgroundColor: '#132552' }}>
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-black text-white mb-4" style={{ letterSpacing: '-0.01em' }}>
-              {t('sdg.heading')}
-            </h2>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              {t('sdg.subtitle')}
-            </p>
+      {/* Frameworks */}
+      <section aria-labelledby="ecop-frameworks" className="bg-ink py-16 text-white md:py-24">
+        <Container>
+          <div className="max-w-3xl">
+            <h2 id="ecop-frameworks" className={`${h2} !text-white`}>{t('sdg.heading')}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-on-dark">{t('sdg.subtitle')}</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {sdgItems.map((item, i) => (
-              <div key={i} className="rounded-2xl p-8" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}>
-                <div className="w-10 h-1 rounded-full mb-6" style={{ backgroundColor: '#8E3400' }} />
-                <div className="text-xl font-bold text-white mb-3">{item.label}</div>
-                <div className="text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)' }}>{item.desc}</div>
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            {sdgItems.map((item) => (
+              <div key={item.label} className="border-t-2 border-white/40 pt-5">
+                <h3 className="font-display text-[1.25rem] font-bold leading-snug text-white">{item.label}</h3>
+                <p className="mt-3 leading-relaxed text-on-dark">{item.desc}</p>
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* ═══ PROGRAMMES / VIDEOS ═══ */}
-      <section className="py-20 md:py-28">
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="text-center mb-14">
-            <span className="text-xs uppercase tracking-widest font-bold block mb-3" style={{ color: '#8E3400' }}>
-              {t('programmes.eyebrow')}
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black mb-4" style={{ color: '#132552', letterSpacing: '-0.01em' }}>
-              {t('programmes.heading')}
-            </h2>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-              {t('programmes.subtitle')}
-            </p>
+      {/* Programmes */}
+      <section aria-labelledby="ecop-programmes" className="py-16 md:py-24">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold text-rust">{t('programmes.eyebrow')}</p>
+            <h2 id="ecop-programmes" className={`${h2} mt-2`}>{t('programmes.heading')}</h2>
+            <p className="prose-lead mt-4">{t('programmes.subtitle')}</p>
           </div>
-
-          <div className="space-y-6">
-            <ProgrammeSection
-              programme={programmeII}
-              label={t('programmes.labelII')}
-              defaultOpen={true}
-              t={t}
-            />
-            <ProgrammeSection
-              programme={programmeI}
-              label={t('programmes.labelI')}
-              defaultOpen={false}
-              t={t}
-            />
+          <div className="mt-14 space-y-20">
+            <Programme id="II" t={t} />
+            <Programme id="I" t={t} />
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* ═══ PHOTO STRIP ═══ */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="text-center mb-12">
-            <span className="text-xs uppercase tracking-widest font-bold block mb-3" style={{ color: '#8E3400' }}>
-              {t('photoStrip.eyebrow')}
-            </span>
-            <h2 className="text-4xl font-black" style={{ color: '#132552', letterSpacing: '-0.01em' }}>
-              {t('photoStrip.heading')}
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-3xl overflow-hidden shadow-lg">
-              <img src="/ecop1.jpg" alt={t('photoStrip.img1Alt')} className="w-full h-auto hover:scale-105 transition-transform duration-500" />
+      {/* Funders */}
+      <section aria-labelledby="ecop-funders" className="border-t border-line bg-paper py-14 md:py-16">
+        <Container>
+          <p className="text-sm font-semibold text-rust">{t('funders.eyebrow')}</p>
+          <h2 id="ecop-funders" className="mt-2 font-display text-[1.5rem] font-bold text-ink">{t('funders.heading')}</h2>
+          <ul className="mt-8 flex flex-wrap items-center gap-x-14 gap-y-8">
+            <li><img src="/GoGMI_PNG.png" alt={t('funders.logoAlts.gogmi')} loading="lazy" className="h-16 w-auto object-contain" /></li>
+            <li><img src="/norad.jpg" alt={t('funders.logoAlts.norad')} loading="lazy" className="h-16 w-auto object-contain" /></li>
+            <li><img src="/unlogo.jpg" alt={t('funders.logoAlts.un')} loading="lazy" className="h-16 w-auto object-contain" /></li>
+          </ul>
+        </Container>
+      </section>
+
+      {/* Closing band */}
+      <section className="bg-ink py-16 text-white md:py-20">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <h2 className="heading-display !text-white text-[2rem] md:text-[2.75rem]">{t('cta.heading')}</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-on-dark">{t('cta.subtitle')}</p>
             </div>
-            <div className="rounded-3xl overflow-hidden shadow-lg">
-              <img src="/ecop-photo.jpg" alt={t('photoStrip.img2Alt')} className="w-full h-auto hover:scale-105 transition-transform duration-500" />
+            <div className="flex md:col-span-4 md:justify-end">
+              <Button to="/contact" variant="onDark">{t('cta.button')}</Button>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
-
-      {/* ═══ FUNDERS ═══ */}
-      <section className="py-20" style={{ backgroundColor: '#F9FAFB' }}>
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="text-center mb-12">
-            <span className="text-xs uppercase tracking-widest font-bold block mb-3" style={{ color: '#8E3400' }}>
-              {t('funders.eyebrow')}
-            </span>
-            <h2 className="text-3xl md:text-4xl font-black" style={{ color: '#132552', letterSpacing: '-0.01em' }}>
-              {t('funders.heading')}
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-12 md:gap-16">
-            <img src="/GoGMI_PNG.png" alt={t('funders.logoAlts.gogmi')} className="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity" />
-            <img src="/norad.jpg" alt={t('funders.logoAlts.norad')} className="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity" />
-            <img src="/unlogo.jpg" alt={t('funders.logoAlts.un')} className="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity" />
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ CTA ═══ */}
-      <section className="py-20 md:py-28" style={{ backgroundColor: '#132552' }}>
-        <div className="container mx-auto max-w-5xl px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6" style={{ letterSpacing: '-0.02em' }}>
-            {t('cta.heading1')}<br />{t('cta.heading2')}
-          </h2>
-          <p className="text-xl mb-10 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.75)' }}>
-            {t('cta.subtitle')}
-          </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-10 py-5 rounded-2xl text-lg font-bold transition-all hover:scale-105 shadow-xl"
-            style={{ backgroundColor: '#8E3400', color: 'white' }}
-          >
-            {t('cta.button')}
-          </Link>
-        </div>
-      </section>
-
     </div>
   );
 };

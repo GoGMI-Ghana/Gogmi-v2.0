@@ -2,19 +2,15 @@
   "hero": {
     "backLink": "Voltar à Capacitação",
     "eyebrow": "Capacitação · ECOP",
-    "heading1": "Programa de Jovens Profissionais",
-    "heading2": "do Oceano",
-    "subtitle": "Uma iniciativa emblemática do GoGMI que dota os jovens africanos dos conhecimentos, competências e redes necessários para construir carreiras e negócios sustentáveis na economia azul de África — no âmbito da Década das Nações Unidas das Ciências Oceânicas 2021–2030."
+    "subtitle": "Uma iniciativa emblemática do GoGMI que dota os jovens africanos dos conhecimentos, competências e redes necessários para construir carreiras e negócios sustentáveis na economia azul de África — no âmbito da Década das Nações Unidas das Ciências Oceânicas 2021–2030.",
+    "title": "Programa de Jovens Profissionais do Oceano"
   },
   "about": {
     "eyebrow": "Sobre o Programa",
-    "heading1": "Uma Solução Africana",
-    "heading2": "para um Desafio Africano",
     "para1": "O Programa de Formação de Jovens Profissionais do Oceano (ECOP) é uma iniciativa do GoGMI no âmbito da Década das Nações Unidas das Ciências Oceânicas para o Desenvolvimento Sustentável (2021–2030). Colmata uma lacuna crítica — a ausência de formação liderada por africanos e centrada em África, que ligue os jovens profissionais ao vasto potencial da economia azul do continente.",
     "para2": "Alinhado com a Estratégia Marítima Integrada da União Africana (Estratégia AIM 2050) e o ODS 14 (Proteger a Vida Marinha), o programa reúne jovens profissionais do oceano, decisores políticos, investigadores e empreendedores para uma formação intensiva de vários dias, ministrada por destacados especialistas regionais e internacionais.",
     "para3": "Em 2022 foram realizados dois programas, abrangendo percursos de carreira, governação oceânica, empreendedorismo na economia azul e desenvolvimento sustentável em todo o domínio marítimo africano.",
-    "imageAlt": "Formação ECOP em sessão",
-    "yearLaunched": "Ano de Lançamento"
+    "heading": "Uma Solução Africana para um Desafio Africano"
   },
   "sdg": {
     "heading": "Fundamentado em Quadros Globais",
@@ -37,7 +33,7 @@
   "programmes": {
     "eyebrow": "Programas de Formação",
     "heading": "Explore os Programas",
-    "subtitle": "Clique em cada programa abaixo para o expandir e assistir às sessões gravadas diretamente nesta página.",
+    "subtitle": "Veja nesta página as sessões gravadas dos dois programas.",
     "fundedBy": "Financiado por",
     "moduleLabel": "Módulo",
     "sessionLabel": "Sessão",
@@ -83,13 +79,11 @@
           "description": "Uma análise aprofundada da gestão sustentável das pescas, da pesca ilegal, não declarada e não regulamentada (INN), e das oportunidades na aquicultura em todo o continente."
         }
       ]
-    }
-  },
-  "photoStrip": {
-    "eyebrow": "Destaques do Programa",
-    "heading": "Direto da Sala de Formação",
-    "img1Alt": "Sessão do programa ECOP",
-    "img2Alt": "Participantes do programa ECOP"
+    },
+    "datesLabel": "Datas",
+    "videosHeading": "Sessões gravadas",
+    "flyerAlt": "Cartaz do programa de formação ECOP 2022: Os jovens na economia azul de África, desenvolver carreiras e negócios sustentáveis, sessões virtuais de 8 a 18 de novembro, com a UNESCO e a Norad",
+    "flyerCaption": "O cartaz do programa II."
   },
   "funders": {
     "eyebrow": "Com o Apoio de",
@@ -101,9 +95,8 @@
     }
   },
   "cta": {
-    "heading1": "Interessado nos Próximos",
-    "heading2": "Programas ECOP?",
     "subtitle": "Mantenha-se em contacto com o GoGMI para ser notificado sobre as próximas coortes do ECOP, os períodos de candidatura e outras oportunidades de capacitação para jovens profissionais africanos do oceano.",
-    "button": "Contacte-nos"
+    "button": "Contacte-nos",
+    "heading": "Interessado nos Próximos Programas ECOP?"
   }
 }
