@@ -195,18 +195,6 @@
     "processing": "Procesando…",
     "submitApplication": "Enviar solicitud",
     "pay": "Pagar",
-    "promoLabel": "Código promocional",
-    "promoPlaceholder": "Introduzca el código promocional",
-    "promoApply": "Aplicar",
-    "promoChecking": "Comprobando…",
-    "promoRemove": "Quitar",
-    "promoApplied": "Descuento del {{percent}} % aplicado. Paga {{price}} en lugar de {{original}}.",
-    "promoStatus": {
-      "empty": "Introduzca un código promocional.",
-      "invalid": "Este código promocional no es válido.",
-      "expired": "Este código promocional ha caducado.",
-      "error": "No pudimos comprobar el código promocional. Inténtelo de nuevo."
-    },
     "yourDetails": "Sus datos",
     "orgDetails": "Datos de la organización",
     "errorSummary": "Hay un problema",
@@ -235,8 +223,7 @@
     "welcomeSuccess": "¡Bienvenido a GoGMI!\n\nTu membresía ha sido activada con éxito.\n\nID de membresía: {{membershipId}}\nID de certificado: {{certId}}\n\nUsa tu ID de membresía para iniciar sesión en cualquier momento.\nSe ha enviado un correo de confirmación con tus datos a {{email}}.\n\nReferencia: {{reference}}",
     "activationFailed": "El pago fue exitoso pero la activación de la membresía falló.\n\nPor favor contacta al soporte en info@gogmi.org.gh\nReferencia: {{reference}}\n\nError: {{error}}",
     "activationError": "El pago fue exitoso pero ocurrió un error al activar tu membresía.\n\nPor favor contacta al soporte en info@gogmi.org.gh\nReferencia: {{reference}}",
-    "failedToLoadPayment": "Error al cargar el sistema de pago. Por favor verifica tu conexión a internet.",
-    "promoNoLongerValid": "Este código promocional ya no es válido, por lo que se ha retirado el descuento. Revise el precio completo antes de pagar."
+    "failedToLoadPayment": "Error al cargar el sistema de pago. Por favor verifica tu conexión a internet."
   },
   "showAllBenefits": "Ver los {{count}} beneficios",
   "inviteContact": "Contáctenos sobre esta membresía"

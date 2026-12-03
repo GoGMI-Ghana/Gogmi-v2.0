@@ -17,8 +17,6 @@ const getPlanAmountUSD = (plan) => {
   return priceMatch ? parseFloat(priceMatch.join('').replace(',', '')) : 0;
 };
 
-const formatUSD = (amount) => 'USD ' + amount.toLocaleString('en-US', { maximumFractionDigits: 2 });
-
 const EMPTY_FORM = {
   fullName: '',
   email: '',
@@ -104,9 +102,6 @@ const Membership = () => {
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [promoInput, setPromoInput] = useState('');
-  const [promo, setPromo] = useState(null);
-  const [promoStatus, setPromoStatus] = useState('idle');
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
 
@@ -138,53 +133,7 @@ const Membership = () => {
     return ['student', 'associate', 'professional'].includes(planId);
   };
 
-  const resetPromo = () => {
-    setPromoInput('');
-    setPromo(null);
-    setPromoStatus('idle');
-  };
-
-  // Promo codes are validated by the server, which owns the code and its expiry.
-  const checkPromoCode = async (code, planId) => {
-    const result = await fetch(`${API_URL}/membership/promo.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code, planId })
-    });
-    return result.json();
-  };
-
-  const applyPromoCode = async () => {
-    const code = promoInput.trim();
-    if (!code) {
-      setPromoStatus('empty');
-      return;
-    }
-
-    setPromoStatus('checking');
-    try {
-      const data = await checkPromoCode(code, selectedPlan.id);
-      if (data.success && data.valid) {
-        setPromo({ code: data.code, discountPercent: data.discountPercent });
-        setPromoStatus('applied');
-      } else {
-        setPromo(null);
-        setPromoStatus(data.reason === 'expired' ? 'expired' : 'invalid');
-      }
-    } catch (error) {
-      console.error('Promo code check failed:', error);
-      setPromo(null);
-      setPromoStatus('error');
-    }
-  };
-
-  const getFinalAmountUSD = (plan) => {
-    const amount = getPlanAmountUSD(plan);
-    return promo ? Math.round(amount * (100 - promo.discountPercent)) / 100 : amount;
-  };
-
   const openMembershipModal = (plan) => {
-    resetPromo();
     setErrors({});
     setSelectedPlan(plan);
     setFormData({
@@ -199,14 +148,13 @@ const Membership = () => {
     if (isProcessing) return;
     setShowModal(false);
     setSelectedPlan(null);
-    resetPromo();
     setErrors({});
     setFormData(EMPTY_FORM);
   };
 
   const activateMembership = async (paymentReference) => {
     try {
-      const amount = getFinalAmountUSD(selectedPlan);
+      const amount = getPlanAmountUSD(selectedPlan);
 
       const applicationData = {
         fullName:          formData.fullName,
@@ -222,9 +170,6 @@ const Membership = () => {
         membershipType:    formData.membershipType,
         amount,
         currency:          'USD',
-        promoCode:         promo ? promo.code : '',
-        discountPercent:   promo ? promo.discountPercent : 0,
-        originalAmount:    getPlanAmountUSD(selectedPlan),
         paymentReference
       };
 
@@ -311,27 +256,7 @@ const Membership = () => {
       return;
     }
 
-    // The offer may have ended since the code was applied, so confirm it before charging.
-    if (promo) {
-      setIsProcessing(true);
-      let stillValid = false;
-      try {
-        const data = await checkPromoCode(promo.code, selectedPlan.id);
-        stillValid = Boolean(data.success && data.valid);
-      } catch (error) {
-        console.error('Promo code check failed:', error);
-      }
-      setIsProcessing(false);
-
-      if (!stillValid) {
-        setPromo(null);
-        setPromoStatus('expired');
-        alert(t('alerts.promoNoLongerValid'));
-        return;
-      }
-    }
-
-    const amountUSD = getFinalAmountUSD(selectedPlan);
+    const amountUSD = getPlanAmountUSD(selectedPlan);
 
     const USD_TO_GHS   = 10.88;
     const amountGHS    = amountUSD * USD_TO_GHS;
@@ -357,7 +282,6 @@ const Membership = () => {
             { display_name: 'Membership Plan', variable_name: 'membership_plan', value: selectedPlan.name },
             { display_name: 'Plan ID',         variable_name: 'plan_id',         value: selectedPlan.id },
             { display_name: 'USD Amount',      variable_name: 'usd_amount',      value: '$' + amountUSD },
-            { display_name: 'Promo Code',      variable_name: 'promo_code',      value: promo ? `${promo.code} (${promo.discountPercent}% off)` : 'None' },
             { display_name: 'Organization',    variable_name: 'organization',    value: formData.organization || 'N/A' },
             { display_name: 'Country',         variable_name: 'country',         value: formData.country },
             { display_name: 'Position',        variable_name: 'position',        value: formData.position || 'N/A' }
@@ -464,14 +388,7 @@ const Membership = () => {
           <div className="border-b border-line px-6 pb-5 pt-6 md:px-8">
             <h2 id="membership-form-title" className="pr-10 text-[1.5rem] font-bold leading-tight text-ink">{selectedPlan.name}</h2>
             <p className="mt-1 text-[1.0625rem] text-text">
-              {promo ? (
-                <>
-                  <del className="mr-2 text-muted">{selectedPlan.price}</del>
-                  <strong className="font-bold text-ink">{formatUSD(getFinalAmountUSD(selectedPlan))}</strong>{selectedPlan.period}
-                </>
-              ) : (
-                <><strong className="font-bold text-ink">{selectedPlan.price}</strong>{selectedPlan.period}</>
-              )}
+              <strong className="font-bold text-ink">{selectedPlan.price}</strong>{selectedPlan.period}
             </p>
           </div>
 
@@ -499,69 +416,6 @@ const Membership = () => {
               {textField({ name: 'position', label: t('modal.positionLabel'), autoComplete: 'organization-title', isOptional: true })}
             </div>
 
-            {getPlanAmountUSD(selectedPlan) > 0 && (
-              <div className="mt-10 border-t border-line pt-8">
-                <Field
-                  id="promoCode"
-                  label={t('modal.promoLabel')}
-                  optionalText={optional}
-                  error={['empty', 'invalid', 'expired', 'error'].includes(promoStatus) ? t(`modal.promoStatus.${promoStatus}`) : undefined}
-                  errorPrefix={errPrefix}
-                >
-                  <div className="flex max-w-md gap-2">
-                    <input
-                      id="promoCode"
-                      type="text"
-                      value={promoInput}
-                      onChange={(e) => {
-                        setPromoInput(e.target.value);
-                        if (!promo) setPromoStatus('idle');
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          if (!promo) applyPromoCode();
-                        }
-                      }}
-                      disabled={Boolean(promo) || promoStatus === 'checking' || isProcessing}
-                      autoComplete="off"
-                      spellCheck="false"
-                      aria-describedby={['empty', 'invalid', 'expired', 'error'].includes(promoStatus) ? 'promoCode-error' : promo ? 'promoCode-applied' : undefined}
-                      className={inputClass(['empty', 'invalid', 'expired', 'error'].includes(promoStatus), 'min-w-0 flex-1 uppercase')}
-                    />
-                    {promo ? (
-                      <button
-                        type="button"
-                        onClick={resetPromo}
-                        disabled={isProcessing}
-                        className="focus-ring rounded-[2px] border-2 border-ink px-5 font-semibold text-ink transition-colors hover:bg-paper disabled:opacity-40"
-                      >
-                        {t('modal.promoRemove')}
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={applyPromoCode}
-                        disabled={promoStatus === 'checking' || isProcessing}
-                        className="focus-ring rounded-[2px] border-2 border-ink bg-white px-5 font-semibold text-ink transition-colors hover:bg-paper disabled:opacity-60"
-                      >
-                        {promoStatus === 'checking' ? t('modal.promoChecking') : t('modal.promoApply')}
-                      </button>
-                    )}
-                  </div>
-                  {promo && (
-                    <p id="promoCode-applied" className="mt-2 font-semibold text-success" role="status">
-                      {t('modal.promoApplied', {
-                        percent: promo.discountPercent,
-                        price: formatUSD(getFinalAmountUSD(selectedPlan)),
-                        original: selectedPlan.price
-                      })}
-                    </p>
-                  )}
-                </Field>
-              </div>
-            )}
-
             <div className="mt-10 flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
               <button
                 type="submit"
@@ -572,7 +426,7 @@ const Membership = () => {
                   ? t('modal.processing')
                   : selectedPlan.price === 'By Invitation Only'
                     ? t('modal.submitApplication')
-                    : t('modal.pay') + ' ' + (promo ? formatUSD(getFinalAmountUSD(selectedPlan)) : selectedPlan.price)}
+                    : t('modal.pay') + ' ' + selectedPlan.price}
               </button>
               <button
                 type="button"

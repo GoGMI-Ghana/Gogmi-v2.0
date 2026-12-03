@@ -195,18 +195,6 @@
     "processing": "Traitement en cours…",
     "submitApplication": "Soumettre la candidature",
     "pay": "Payer",
-    "promoLabel": "Code promo",
-    "promoPlaceholder": "Saisissez le code promo",
-    "promoApply": "Appliquer",
-    "promoChecking": "Vérification…",
-    "promoRemove": "Retirer",
-    "promoApplied": "Réduction de {{percent}} % appliquée. Vous payez {{price}} au lieu de {{original}}.",
-    "promoStatus": {
-      "empty": "Veuillez saisir un code promo.",
-      "invalid": "Ce code promo n'est pas valide.",
-      "expired": "Ce code promo a expiré.",
-      "error": "Nous n'avons pas pu vérifier le code promo. Veuillez réessayer."
-    },
     "yourDetails": "Vos informations",
     "orgDetails": "Informations sur l'organisation",
     "errorSummary": "Il y a un problème",
@@ -235,8 +223,7 @@
     "welcomeSuccess": "Bienvenue au GoGMI !\n\nVotre adhésion a été activée avec succès.\n\nIdentifiant de membre : {{membershipId}}\nIdentifiant du certificat : {{certId}}\n\nUtilisez votre identifiant de membre pour vous connecter à tout moment.\nUn e-mail de confirmation avec vos informations a été envoyé à {{email}}.\n\nRéférence : {{reference}}",
     "activationFailed": "Paiement réussi mais l'activation de l'adhésion a échoué.\n\nVeuillez contacter le support à info@gogmi.org.gh\nRéférence : {{reference}}\n\nErreur : {{error}}",
     "activationError": "Paiement réussi mais une erreur s'est produite lors de l'activation de votre adhésion.\n\nVeuillez contacter le support à info@gogmi.org.gh\nRéférence : {{reference}}",
-    "failedToLoadPayment": "Échec du chargement du système de paiement. Veuillez vérifier votre connexion internet.",
-    "promoNoLongerValid": "Ce code promo n'est plus valide ; la réduction a donc été retirée. Veuillez vérifier le prix complet avant de payer."
+    "failedToLoadPayment": "Échec du chargement du système de paiement. Veuillez vérifier votre connexion internet."
   },
   "showAllBenefits": "Afficher les {{count}} avantages",
   "inviteContact": "Nous contacter au sujet de cette adhésion"

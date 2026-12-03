@@ -195,18 +195,6 @@
     "processing": "A processar…",
     "submitApplication": "Submeter Candidatura",
     "pay": "Pagar",
-    "promoLabel": "Código promocional",
-    "promoPlaceholder": "Introduza o código promocional",
-    "promoApply": "Aplicar",
-    "promoChecking": "A verificar…",
-    "promoRemove": "Remover",
-    "promoApplied": "Desconto de {{percent}} % aplicado. Paga {{price}} em vez de {{original}}.",
-    "promoStatus": {
-      "empty": "Introduza um código promocional.",
-      "invalid": "Este código promocional não é válido.",
-      "expired": "Este código promocional expirou.",
-      "error": "Não foi possível verificar o código promocional. Tente novamente."
-    },
     "yourDetails": "Os seus dados",
     "orgDetails": "Dados da organização",
     "errorSummary": "Existe um problema",
@@ -235,8 +223,7 @@
     "welcomeSuccess": "Bem-vindo ao GoGMI!\n\nA sua associação foi ativada com sucesso.\n\nID de Associado: {{membershipId}}\nID do Certificado: {{certId}}\n\nUtilize o seu ID de Associado para iniciar sessão a qualquer momento.\nFoi enviado um e-mail de confirmação com os seus dados para {{email}}.\n\nReferência: {{reference}}",
     "activationFailed": "Pagamento efetuado com sucesso, mas a ativação da associação falhou.\n\nContacte o apoio em info@gogmi.org.gh\nReferência: {{reference}}\n\nErro: {{error}}",
     "activationError": "Pagamento efetuado com sucesso, mas ocorreu um erro ao ativar a sua associação.\n\nContacte o apoio em info@gogmi.org.gh\nReferência: {{reference}}",
-    "failedToLoadPayment": "Falha ao carregar o sistema de pagamento. Verifique a sua ligação à internet.",
-    "promoNoLongerValid": "Este código promocional já não é válido, pelo que o desconto foi removido. Verifique o preço total antes de pagar."
+    "failedToLoadPayment": "Falha ao carregar o sistema de pagamento. Verifique a sua ligação à internet."
   },
   "showAllBenefits": "Ver os {{count}} benefícios",
   "inviteContact": "Contacte-nos sobre esta adesão"

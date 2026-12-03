@@ -195,18 +195,6 @@
     "processing": "Processing…",
     "submitApplication": "Submit Application",
     "pay": "Pay",
-    "promoLabel": "Promo Code",
-    "promoPlaceholder": "Enter promo code",
-    "promoApply": "Apply",
-    "promoChecking": "Checking…",
-    "promoRemove": "Remove",
-    "promoApplied": "{{percent}}% discount applied. You pay {{price}} instead of {{original}}.",
-    "promoStatus": {
-      "empty": "Please enter a promo code.",
-      "invalid": "This promo code is not valid.",
-      "expired": "This promo code has expired.",
-      "error": "We could not check the promo code. Please try again."
-    },
     "yourDetails": "Your details",
     "orgDetails": "Organisation details",
     "errorSummary": "There is a problem",
@@ -235,8 +223,7 @@
     "welcomeSuccess": "Welcome to GoGMI!\n\nYour membership has been activated successfully.\n\nMembership ID: {{membershipId}}\nCertificate ID: {{certId}}\n\nUse your Membership ID to login at any time.\nA confirmation email with your details has been sent to {{email}}.\n\nReference: {{reference}}",
     "activationFailed": "Payment successful but membership activation failed.\n\nPlease contact support at info@gogmi.org.gh\nReference: {{reference}}\n\nError: {{error}}",
     "activationError": "Payment successful but there was an error activating your membership.\n\nPlease contact support at info@gogmi.org.gh\nReference: {{reference}}",
-    "failedToLoadPayment": "Failed to load payment system. Please check your internet connection.",
-    "promoNoLongerValid": "This promo code is no longer valid, so the discount has been removed. Please review the full price before paying."
+    "failedToLoadPayment": "Failed to load payment system. Please check your internet connection."
   },
   "showAllBenefits": "Show all {{count}} benefits",
   "inviteContact": "Contact us about this membership"
