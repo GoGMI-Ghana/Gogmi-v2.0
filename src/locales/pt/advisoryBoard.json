@@ -8,7 +8,7 @@
     "heading": "Membros do Conselho Consultivo"
   },
   "chair": {
-    "imageAlt": "Presidente do Conselho Consultivo",
+    "imageAlt": "O Vice-Marechal do Ar Frank Hanson (Rfa.)",
     "flagAlt": "Bandeira do Gana",
     "role": "Antigo Chefe do Estado-Maior da Força Aérea do Gana",
     "badge": "Presidente do Conselho Consultivo / Distinguished Fellow",
@@ -20,7 +20,6 @@
     ]
   },
   "grid": {
-    "imageFallback": "Imagem",
     "memberBadge": "Membro do Conselho Consultivo / Distinguished Fellow",
     "members": [
       {
@@ -32,7 +31,7 @@
         "flagAlt": "Bandeira da Nigéria"
       },
       {
-        "role": "Prof. Jeffrey Landsman, antigo Capitão da Marinha dos EUA e Professor Associado do U.S. Naval War College",
+        "role": "Antigo Capitão da Marinha dos EUA e Professor Associado do U.S. Naval War College",
         "flagAlt": "Bandeira dos Estados Unidos"
       },
       {
@@ -40,5 +39,10 @@
         "flagAlt": "Bandeira do Gana"
       }
     ]
+  },
+  "team": {
+    "heading": "O resto da equipa",
+    "board": "Conselho de Administração",
+    "management": "Direção"
   }
 }

@@ -8,7 +8,7 @@
     "heading": "Advisory Board Members"
   },
   "chair": {
-    "imageAlt": "Advisory Board Chair",
+    "imageAlt": "Air Vice Marshal Frank Hanson (Rtd.)",
     "flagAlt": "Ghana flag",
     "role": "Former Chief of Air Staff, Ghana Air Force",
     "badge": "Advisory Board Chair / Distinguished Fellow",
@@ -20,7 +20,6 @@
     ]
   },
   "grid": {
-    "imageFallback": "Image",
     "memberBadge": "Advisory Board Member / Distinguished Fellow",
     "members": [
       {
@@ -32,7 +31,7 @@
         "flagAlt": "Nigeria flag"
       },
       {
-        "role": "Prof. Jeffrey Landsman, former U.S. Navy Captain and Associate Professor, U.S. Naval War College",
+        "role": "Former U.S. Navy Captain and Associate Professor, U.S. Naval War College",
         "flagAlt": "United States flag"
       },
       {
@@ -40,5 +39,10 @@
         "flagAlt": "Ghana flag"
       }
     ]
+  },
+  "team": {
+    "heading": "The rest of the team",
+    "board": "Board of Directors",
+    "management": "Management"
   }
 }

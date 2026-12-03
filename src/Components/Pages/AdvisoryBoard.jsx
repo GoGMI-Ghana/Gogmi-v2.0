@@ -1,187 +1,109 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Container, TextLink } from '../ui/Editorial';
 
-const advisoryBoardMembersMeta = [
-  {
-    name: 'Mrs. Kathleen Quartey Ayensu, ESQ',
-    img: '/kathleen.jpg',
-    flagImg: '/Ghana Flag.jpg',
-  },
-  {
-    name: 'Rear Admiral Solomon Agada (RTD)',
-    img: '/solomon.jpg',
-    flagImg: '/Nigeria flag.jpg',
-  },
-  {
-    name: 'Prof. Jeffrey Landsman',
-    img: '/jeffrey.jpg',
-    flagImg: '/usa flag.jpg',
-  },
-  {
-    name: 'Commodore James Osei Kontoh (RTD)',
-    img: '/jamesO.jpg',
-    flagImg: '/Ghana Flag.jpg',
-  },
+/*
+  Advisory Board in the editorial style, matching the Board of Directors
+  page: a plain header, the Chair as a full profile, the members as
+  portraits with name, role and country, and links to the rest of the team.
+*/
+
+const CHAIR = 'Air Vice Marshal Frank Hanson (Rtd.)';
+
+const MEMBERS = [
+  { name: 'Mrs. Kathleen Quartey Ayensu, ESQ', img: '/kathleen.jpg', flag: '/Ghana Flag.jpg', position: '50% 30%' },
+  { name: 'Rear Admiral Solomon Agada (RTD)', img: '/solomon.jpg', flag: '/Nigeria flag.jpg', position: '50% 20%' },
+  { name: 'Prof. Jeffrey Landsman', img: '/jeffrey.jpg', flag: '/usa flag.jpg', position: '50% 20%' },
+  { name: 'Commodore James Osei Kontoh (RTD)', img: '/jamesO.jpg', flag: '/Ghana Flag.jpg', position: '50% 20%' },
 ];
+
+const Flag = ({ src, alt }) => (
+  <img src={src} alt={alt} loading="lazy" className="h-4 w-6 flex-shrink-0 border border-line object-cover" />
+);
 
 const AdvisoryBoard = () => {
   const { t } = useTranslation('advisoryBoard');
-  const imageFallback = t('grid.imageFallback');
-  const advisoryBoardMembers = t('grid.members', { returnObjects: true }).map((item, idx) => ({
-    ...item,
-    ...advisoryBoardMembersMeta[idx],
-  }));
+  const members = t('grid.members', { returnObjects: true }).map((item, i) => ({ ...item, ...MEMBERS[i] }));
 
   return (
-    <div className="w-full" style={{ fontFamily: 'Inter, sans-serif' }}>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0">
-          <img 
-            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&fit=crop" 
-            alt="Advisory Board"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#132552]/90 to-[#132552]/75"></div>
-        </div>
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <p className="text-sm font-semibold text-rust">{t('hero.badge')}</p>
+          <h1 className="heading-display mt-3 text-[2.5rem] md:text-[3.5rem]">{t('hero.title')}</h1>
+          <p className="prose-lead mt-6 max-w-3xl">{t('hero.subtitle')}</p>
+        </Container>
+      </header>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <span className="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4"
-                style={{ backgroundColor: '#8E3400', color: 'white', fontWeight: 600 }}>
-            {t('hero.badge')}
-          </span>
-          <h1 className="text-5xl md:text-6xl font-black text-white mb-6"
-              style={{ fontWeight: 900, letterSpacing: '-0.02em' }}>
-            {t('hero.title')}
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed" style={{ fontWeight: 400 }}>
-            {t('hero.subtitle')}
-          </p>
-        </div>
-      </section>
+      {/* Chair */}
+      <section aria-labelledby="chair-name" className="py-16 md:py-24">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-4">
+              {/* The source photo is small (254 px wide), so the portrait is capped to keep it sharp. */}
+              <img
+                src="/frank.jpg"
+                alt={t('chair.imageAlt')}
+                className="aspect-[4/5] w-full max-w-[300px] object-cover"
+                style={{ objectPosition: '50% 20%' }}
+              />
+            </div>
 
-      {/* Advisory Board Section */}
-      <section className="py-20" style={{ backgroundColor: '#F5F7FA' }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-black mb-4"
-                style={{ color: '#132552', fontWeight: 900, letterSpacing: '-0.02em' }}>
-              {t('section.heading')}
-            </h2>
-</div>
+            <div className="lg:col-span-8">
+              <p className="text-sm font-semibold text-rust">{t('chair.badge')}</p>
+              <h2 id="chair-name" className="heading-display mt-2 text-[2rem] md:text-[2.5rem]">{CHAIR}</h2>
+              <p className="mt-3 flex items-center gap-3 text-lg text-muted">
+                <Flag src="/Ghana Flag.jpg" alt={t('chair.flagAlt')} />
+                {t('chair.role')}
+              </p>
 
-          {/* Air Vice Marshal - Full Featured Profile */}
-          <div className="bg-white rounded-2xl p-8 shadow-xl border border-gray-100 mb-12">
-            <div className="grid lg:grid-cols-12 gap-8 items-start">
-              
-              <div className="lg:col-span-4">
-                <div className="relative bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100">
-                  <div className="aspect-[3/4] relative">
-                    <img
-                      src="/frank.jpg"
-                      alt={t('chair.imageAlt')}
-                      className="w-full h-full object-cover object-center"
-                      style={{ objectPosition: 'center 20%' }}
-                    />
-
-                    {/* Flag Image - Bottom Right */}
-                    <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm rounded-lg p-2 shadow-lg z-10">
-                      <img
-                        src="/Ghana Flag.jpg"
-                        alt={t('chair.flagAlt')}
-                        className="w-12 h-8 object-cover rounded"
-                      />
-                    </div>
-
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-white via-white/95 to-transparent p-4 pr-20">
-                      <div className="flex flex-col gap-2">
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-lg font-bold leading-tight flex-1"
-                              style={{ color: '#132552', fontWeight: 700 }}>
-                            Air Vice Marshal Frank Hanson (Rtd.)
-                          </h3>
-                        </div>
-
-                        <p className="text-xs leading-tight mb-2" style={{ fontWeight: 400, color: '#4B5563' }}>
-                          {t('chair.role')}
-                        </p>
-
-                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-gray-200 w-fit">
-                          <svg className="w-4 h-4 flex-shrink-0" style={{ color: '#8E3400' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                          </svg>
-                          <span className="text-xs font-semibold leading-tight" style={{ color: '#4B5563', fontWeight: 600 }}>
-                            {t('chair.badge')}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-8 space-y-6">
-                <div>
-                  <h4 className="text-xl font-bold mb-4 flex items-center gap-2"
-                      style={{ color: '#132552', fontWeight: 700 }}>
-                    <span className="w-1 h-6 rounded-full" style={{ backgroundColor: '#8E3400' }}></span>
-                    {t('chair.aboutHeading')}
-                  </h4>
-
-                  <div className="space-y-4 text-base leading-relaxed" style={{ color: '#4B5563', fontWeight: 400 }}>
-                    {t('chair.bio', { returnObjects: true }).map((paragraph, idx) => (
-                      <p key={idx}>
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </div>
+              <h3 className="mt-10 font-display text-[1.25rem] font-bold text-ink">{t('chair.aboutHeading')}</h3>
+              <div className="mt-4 space-y-5 text-lg leading-relaxed">
+                {t('chair.bio', { returnObjects: true }).map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                ))}
               </div>
             </div>
           </div>
+        </Container>
+      </section>
 
-          {/* Other Advisory Board Members - Grid */}
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {advisoryBoardMembers.map((member, idx) => (
-              <div key={idx} className="group">
-                <div className="relative overflow-hidden rounded-xl bg-white aspect-[3/4] shadow-lg hover:shadow-xl transition-all duration-300 mb-4">
-                  <img
-                    src={member.img}
-                    alt={member.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-500"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                      e.target.parentElement.innerHTML = `<div class="w-full h-full flex items-center justify-center text-gray-400 text-sm"><span>${imageFallback}</span></div>`;
-                    }}
-                  />
-
-                  {/* Flag Image - Bottom Right */}
-                  <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm rounded-lg p-2 shadow-lg">
-                    <img
-                      src={member.flagImg}
-                      alt={member.flagAlt}
-                      className="w-10 h-7 object-cover rounded"
-                    />
-                  </div>
-                </div>
-
-                {/* Text Content - Below Image */}
-                <div>
-                  <h3 className="text-sm font-bold mb-1.5 leading-tight"
-                      style={{ fontWeight: 700, color: '#132552' }}>
-                    {member.name}
-                  </h3>
-                  <p className="text-xs leading-tight" style={{ fontWeight: 400, color: '#4B5563' }}>
-                    {member.role}
-                  </p>
-                  <p className="text-xs font-semibold leading-tight mt-2" style={{ fontWeight: 600, color: '#8E3400' }}>
-                    {t('grid.memberBadge')}
-                  </p>
-                </div>
-              </div>
+      {/* Members */}
+      <section aria-labelledby="members" className="border-t border-line bg-paper py-16 md:py-24">
+        <Container>
+          <h2 id="members" className="heading-display text-[2rem] md:text-[2.5rem]">{t('section.heading')}</h2>
+          <p className="mt-3 text-lg text-muted">{t('grid.memberBadge')}</p>
+          <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {members.map((m) => (
+              <li key={m.name}>
+                <img
+                  src={m.img}
+                  alt={m.name}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover"
+                  style={{ objectPosition: m.position }}
+                />
+                <h3 className="mt-4 font-display text-[1.125rem] font-bold leading-snug text-ink">{m.name}</h3>
+                <p className="mt-2 flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-1.5 flex-shrink-0"><Flag src={m.flag} alt={m.flagAlt} /></span>
+                  <span>{m.role}</span>
+                </p>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </Container>
+      </section>
+
+      {/* Rest of the team */}
+      <section aria-labelledby="team-links" className="py-16 md:py-20">
+        <Container>
+          <h2 id="team-links" className="font-display text-[1.5rem] font-bold text-ink">{t('team.heading')}</h2>
+          <ul className="mt-6 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
+            <li className="border-b border-line py-4"><TextLink to="/ExecutiveChairman">{t('team.board')}</TextLink></li>
+            <li className="border-b border-line py-4"><TextLink to="/Management">{t('team.management')}</TextLink></li>
+          </ul>
+        </Container>
       </section>
     </div>
   );

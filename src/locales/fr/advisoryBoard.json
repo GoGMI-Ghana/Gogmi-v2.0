@@ -8,7 +8,7 @@
     "heading": "Membres du Conseil consultatif"
   },
   "chair": {
-    "imageAlt": "Président du Conseil consultatif",
+    "imageAlt": "Le vice-maréchal de l'air Frank Hanson (Rtd.)",
     "flagAlt": "Drapeau du Ghana",
     "role": "Ancien chef d'état-major de l'armée de l'air, Force aérienne du Ghana",
     "badge": "Président du Conseil consultatif / Distinguished Fellow",
@@ -20,7 +20,6 @@
     ]
   },
   "grid": {
-    "imageFallback": "Image",
     "memberBadge": "Membre du Conseil consultatif / Distinguished Fellow",
     "members": [
       {
@@ -32,7 +31,7 @@
         "flagAlt": "Drapeau du Nigeria"
       },
       {
-        "role": "Prof. Jeffrey Landsman, ancien capitaine de la marine américaine et professeur associé au US Naval War College",
+        "role": "Ancien capitaine de la marine américaine et professeur associé au US Naval War College",
         "flagAlt": "Drapeau des États-Unis"
       },
       {
@@ -40,5 +39,10 @@
         "flagAlt": "Drapeau du Ghana"
       }
     ]
+  },
+  "team": {
+    "heading": "Le reste de l'équipe",
+    "board": "Conseil d'administration",
+    "management": "Direction"
   }
 }

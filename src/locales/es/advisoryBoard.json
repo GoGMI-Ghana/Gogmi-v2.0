@@ -8,7 +8,7 @@
     "heading": "Miembros del Consejo Asesor"
   },
   "chair": {
-    "imageAlt": "Presidente del Consejo Asesor",
+    "imageAlt": "El vicemariscal del aire Frank Hanson (Rtd.)",
     "flagAlt": "Bandera de Ghana",
     "role": "Ex Jefe del Estado Mayor Aéreo, Fuerza Aérea de Ghana",
     "badge": "Presidente del Consejo Asesor / Distinguished Fellow",
@@ -20,7 +20,6 @@
     ]
   },
   "grid": {
-    "imageFallback": "Imagen",
     "memberBadge": "Miembro del Consejo Asesor / Distinguished Fellow",
     "members": [
       {
@@ -32,7 +31,7 @@
         "flagAlt": "Bandera de Nigeria"
       },
       {
-        "role": "Prof. Jeffrey Landsman, excapitán de la Marina de los Estados Unidos y profesor asociado en el U.S. Naval War College",
+        "role": "Excapitán de la Marina de los Estados Unidos y profesor asociado en el U.S. Naval War College",
         "flagAlt": "Bandera de Estados Unidos"
       },
       {
@@ -40,5 +39,10 @@
         "flagAlt": "Bandera de Ghana"
       }
     ]
+  },
+  "team": {
+    "heading": "El resto del equipo",
+    "board": "Junta Directiva",
+    "management": "Dirección"
   }
 }
