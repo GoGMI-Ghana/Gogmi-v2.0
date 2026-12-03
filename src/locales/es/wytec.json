@@ -6,13 +6,26 @@
     "description": "Capacidad Técnica de Mujeres y Jóvenes para la Economía Azul: fortalecer la capacidad técnica de mujeres y jóvenes en Canadá y África Occidental para una economía azul segura, protegida y sostenible."
   },
   "quickFacts": {
-    "duration": { "label": "Duración", "unit": "semanas" },
-    "locations": { "label": "Ubicaciones", "value": "Canadá · Ghana · Cabo Verde" },
-    "format": { "label": "Formato", "value": "Híbrido (en línea + sedes presenciales)" },
-    "delivery": { "label": "Calendario", "value": "Ene. – marzo 2024" }
+    "duration": {
+      "label": "Duración",
+      "value": "9 semanas"
+    },
+    "locations": {
+      "label": "Ubicaciones",
+      "value": "Canadá · Ghana · Cabo Verde"
+    },
+    "format": {
+      "label": "Formato",
+      "value": "Híbrido (en línea + sedes presenciales)"
+    },
+    "delivery": {
+      "label": "Calendario",
+      "value": "Ene. – marzo 2024"
+    }
   },
   "flyer": {
-    "imageAlt": "Folleto WYTEC Blue 2024"
+    "imageAlt": "Cartel de WYTEC Blue: desarrollar la capacidad técnica de mujeres y jóvenes para una economía azul segura, protegida y sostenible. Accra, enero a marzo de 2024. Financiado por Pesca y Océanos Canadá, impulsado por DOTCAN.",
+    "caption": "El cartel del programa para la primera edición."
   },
   "about": {
     "eyebrow": "Sobre el proyecto",
@@ -20,8 +33,7 @@
     "para1": "Este proyecto se relaciona directamente con los compromisos asumidos por el Gobierno de Canadá en la Conferencia sobre la Economía Azul Sostenible de Nairobi (SBEC), copatrocinada del 26 al 28 de noviembre de 2018. La contribución de Canadá al Decenio de las Naciones Unidas de las Ciencias Oceánicas para el Desarrollo Sostenible (2021–2030) se anunció en conjunto con dichos compromisos.",
     "para2": "El proyecto WYTEC Blue desarrolló dos cursos de nivel introductorio, impartidos de forma virtual por expertos canadienses y de África Occidental de los sectores académico, empresarial y no gubernamental — uno sobre Tecnología Oceánica y otro sobre Seguridad Marítima y Gestión de Riesgos —, con módulos compartidos sobre desarrollo empresarial, emprendimiento y las competencias necesarias para desempeñarse en los sectores público, privado y de las ONG.",
     "para3": "Los cursos se impartieron en sedes de enseñanza seleccionadas en Nueva Escocia (Canadá), São Vicente (Cabo Verde) y Accra (Ghana). Este proyecto de 3 años respaldó el diseño y desarrollo de los cursos, así como una oferta inicial basada en un análisis de brechas, estableciendo equipos docentes y asociándose con instituciones de África Occidental y Nueva Escocia.",
-    "para4": "Se prevé que estos cursos sienten las bases de un programa de formación posterior, de mayor escala, que incluya programas de nivel de maestría impartidos en universidades de África Occidental.",
-    "imageAlt": "WYTEC Blue Training"
+    "para4": "Se prevé que estos cursos sienten las bases de un programa de formación posterior, de mayor escala, que incluya programas de nivel de maestría impartidos en universidades de África Occidental."
   },
   "significance": {
     "eyebrow": "Reconocimiento",
@@ -42,7 +54,7 @@
     "subtitle": "Impartido de enero a marzo de 2024 simultáneamente en tres sedes mediante una plataforma en línea.",
     "streams": {
       "1": {
-        "title": "Módulo 1: Tecnología Oceánica (OT)",
+        "title": "Tecnología Oceánica (OT)",
         "highlights": [
           "Introducción a la Tecnología Oceánica",
           "Sensores Oceánicos",
@@ -52,7 +64,7 @@
         ]
       },
       "2": {
-        "title": "Módulo 2: Seguridad Marítima y Gestión de Riesgos (MSRM)",
+        "title": "Seguridad Marítima y Gestión de Riesgos (MSRM)",
         "highlights": [
           "Seguridad y Protección Marítima",
           "Conocimiento del Dominio Marítimo",
@@ -103,11 +115,6 @@
       }
     }
   },
-  "gallery": {
-    "eyebrow": "En Imágenes",
-    "heading": "Momentos Destacados del Programa",
-    "imageAlt": "Momento destacado de WYTEC Blue 2024 {{n}}"
-  },
   "sustainability": {
     "eyebrow": "Edición Inaugural",
     "heading": "Iniciativa de Sostenibilidad",
@@ -117,6 +124,17 @@
     "ecopBody": "Los ECOPs de WYTEC Blue viajaron a Canadá y participaron en el Diálogo Intergeneracional, un componente central del Foro orientado a facilitar el intercambio entre los ECOPs y profesionales y responsables de políticas de mayor trayectoria en el ámbito oceánico. Más de 30 ECOPs de toda la región atlántica trabajaron en grupos para idear y codiseñar propuestas de acción colaborativa hacia las áreas prioritarias panatlánticas.",
     "impactHeading": "Impacto y Conexiones",
     "impactBody": "La asistencia representó la primera oportunidad de visitar Canadá para los tres becarios de África Occidental, y la primera oportunidad de viaje internacional para uno de ellos. Estas conexiones personales a través de las fronteras nacionales son esenciales para el desarrollo de una perspectiva profesional y global, la colaboración, la innovación y la creación de redes, construyendo conexiones transatlánticas duraderas.",
-    "quote": "Estas propuestas se formalizaron en seis notas de política dirigidas a la atención de la Junta de Alto Nivel de AAORIA. El Foro 2024 destacó oportunidades de colaboración científica, incluida la coordinación de esfuerzos en observación oceánica y una mayor comprensión de la relación entre el océano y el clima para apoyar la resiliencia costera."
+    "quote": "Estas propuestas se formalizaron en seis notas de política dirigidas a la atención de la Junta de Alto Nivel de AAORIA. El Foro 2024 destacó oportunidades de colaboración científica, incluida la coordinación de esfuerzos en observación oceánica y una mayor comprensión de la relación entre el océano y el clima para apoyar la resiliencia costera.",
+    "photos": [
+      "Participantes en el Foro AAORIA 2024 en Ottawa, Canadá",
+      "El Diálogo Intergeneracional en el Foro AAORIA, Ottawa, 10 de octubre de 2024",
+      "La delegación de WYTEC Blue en Ottawa"
+    ]
+  },
+  "cta": {
+    "heading": "Más programas de desarrollo de capacidades",
+    "body": "GoGMI imparte formación para profesionales marítimos, investigadores y periodistas en todo el golfo de Guinea.",
+    "viewAll": "Ver todos los programas",
+    "contact": "Contacto"
   }
 }

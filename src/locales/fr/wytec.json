@@ -6,13 +6,26 @@
     "description": "Renforcement des capacités techniques des femmes et des jeunes pour l'économie bleue : développer les compétences techniques des femmes et des jeunes au Canada et en Afrique de l'Ouest pour une économie bleue sûre, sécurisée et durable."
   },
   "quickFacts": {
-    "duration": { "label": "Durée", "unit": "semaines" },
-    "locations": { "label": "Lieux", "value": "Canada · Ghana · Cap-Vert" },
-    "format": { "label": "Format", "value": "Hybride (en ligne + pôles en présentiel)" },
-    "delivery": { "label": "Calendrier", "value": "Janv. – mars 2024" }
+    "duration": {
+      "label": "Durée",
+      "value": "9 semaines"
+    },
+    "locations": {
+      "label": "Lieux",
+      "value": "Canada · Ghana · Cap-Vert"
+    },
+    "format": {
+      "label": "Format",
+      "value": "Hybride (en ligne + pôles en présentiel)"
+    },
+    "delivery": {
+      "label": "Calendrier",
+      "value": "Janv. – mars 2024"
+    }
   },
   "flyer": {
-    "imageAlt": "Affiche WYTEC Blue 2024"
+    "imageAlt": "Affiche de WYTEC Blue : renforcer les capacités techniques des femmes et des jeunes pour une économie bleue sûre, sécurisée et durable. Accra, janvier à mars 2024. Financé par Pêches et Océans Canada, propulsé par DOTCAN.",
+    "caption": "L'affiche du programme pour la première édition."
   },
   "about": {
     "eyebrow": "À propos du projet",
@@ -20,8 +33,7 @@
     "para1": "Ce projet s'inscrit directement dans les engagements pris par le gouvernement du Canada lors de la Conférence sur l'économie bleue durable de Nairobi (SBEC), coparrainée du 26 au 28 novembre 2018. La contribution du Canada à la Décennie des Nations Unies pour les sciences océaniques au service du développement durable (2021–2030) a été annoncée en lien avec ces engagements.",
     "para2": "Le projet WYTEC Blue a développé deux cours de niveau introductif, dispensés à distance par des experts canadiens et ouest-africains issus des milieux universitaire, entrepreneurial et associatif — l'un consacré à la technologie océanique, l'autre à la sûreté et à la gestion des risques maritimes — avec des modules communs sur le développement des affaires, l'entrepreneuriat et les compétences nécessaires pour évoluer dans les secteurs public, privé et associatif.",
     "para3": "Les cours ont été dispensés dans des pôles pédagogiques sélectionnés en Nouvelle-Écosse (Canada), à São Vicente (Cap-Vert) et à Accra (Ghana). Ce projet de 3 ans a permis d'appuyer la conception et le développement des cours, ainsi qu'une première offre éclairée par une analyse des lacunes, en constituant des équipes pédagogiques et en établissant des partenariats avec des institutions d'Afrique de l'Ouest et de Nouvelle-Écosse.",
-    "para4": "Les cours sont envisagés comme la base d'un programme de formation ultérieur, à plus grande échelle, incluant des programmes de niveau master dispensés dans des universités d'Afrique de l'Ouest.",
-    "imageAlt": "WYTEC Blue Training"
+    "para4": "Les cours sont envisagés comme la base d'un programme de formation ultérieur, à plus grande échelle, incluant des programmes de niveau master dispensés dans des universités d'Afrique de l'Ouest."
   },
   "significance": {
     "eyebrow": "Reconnaissance",
@@ -42,7 +54,7 @@
     "subtitle": "Dispensés de janvier à mars 2024 simultanément dans trois pôles via une plateforme en ligne.",
     "streams": {
       "1": {
-        "title": "Volet 1 : Technologie océanique (OT)",
+        "title": "Technologie océanique (OT)",
         "highlights": [
           "Introduction à la technologie océanique",
           "Capteurs océaniques",
@@ -52,7 +64,7 @@
         ]
       },
       "2": {
-        "title": "Volet 2 : Sûreté maritime et gestion des risques (MSRM)",
+        "title": "Sûreté maritime et gestion des risques (MSRM)",
         "highlights": [
           "Sûreté et sécurité maritimes",
           "Connaissance du domaine maritime",
@@ -103,11 +115,6 @@
       }
     }
   },
-  "gallery": {
-    "eyebrow": "En images",
-    "heading": "Temps forts du programme",
-    "imageAlt": "Temps fort WYTEC Blue 2024 {{n}}"
-  },
   "sustainability": {
     "eyebrow": "Édition inaugurale",
     "heading": "Initiative de durabilité",
@@ -117,6 +124,17 @@
     "ecopBody": "Les ECOPs de WYTEC Blue se sont rendus au Canada et ont participé au Dialogue intergénérationnel — une composante centrale du Forum visant à faciliter les échanges entre les ECOPs et les professionnels et décideurs seniors du secteur océanique. Plus de 30 ECOPs venus de tout l'Atlantique ont travaillé en groupes pour réfléchir et coconcevoir des pistes d'action collaborative en faveur des priorités panatlantiques.",
     "impactHeading": "Impact et connexions",
     "impactBody": "Cette participation a représenté, pour les trois stagiaires ouest-africains, une première occasion de se rendre au Canada, et pour l'un d'entre eux, une première expérience de voyage international. Ces liens personnels tissés par-delà les frontières nationales sont essentiels au développement d'une perspective professionnelle et mondiale, à la collaboration, à l'innovation et au réseautage — bâtissant des connexions transatlantiques durables.",
-    "quote": "Ces propositions ont été formalisées en six notes de politique soumises à l'attention du Conseil de haut niveau de l'AAORIA. Le Forum 2024 a mis en lumière des possibilités de collaboration scientifique, notamment la coordination des efforts en matière d'observation océanique et l'approfondissement de notre compréhension de la relation entre l'océan et le climat pour soutenir la résilience côtière."
+    "quote": "Ces propositions ont été formalisées en six notes de politique soumises à l'attention du Conseil de haut niveau de l'AAORIA. Le Forum 2024 a mis en lumière des possibilités de collaboration scientifique, notamment la coordination des efforts en matière d'observation océanique et l'approfondissement de notre compréhension de la relation entre l'océan et le climat pour soutenir la résilience côtière.",
+    "photos": [
+      "Participants au Forum AAORIA 2024 à Ottawa, Canada",
+      "Le Dialogue intergénérationnel au Forum AAORIA, Ottawa, 10 octobre 2024",
+      "La délégation WYTEC Blue à Ottawa"
+    ]
+  },
+  "cta": {
+    "heading": "D'autres programmes de renforcement des capacités",
+    "body": "Le GoGMI propose des formations aux professionnels du secteur maritime, aux chercheurs et aux journalistes dans tout le golfe de Guinée.",
+    "viewAll": "Voir tous les programmes",
+    "contact": "Nous contacter"
   }
 }

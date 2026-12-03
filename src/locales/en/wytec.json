@@ -6,13 +6,26 @@
     "description": "Women & Youth Technical Capacity for the Blue Economy: Growing Technical Capacity amongst Women and Youth in Canada & West Africa for a Safe, Secure and Sustainable Blue Economy."
   },
   "quickFacts": {
-    "duration": { "label": "Duration", "unit": "Weeks" },
-    "locations": { "label": "Locations", "value": "Canada · Ghana · Cabo Verde" },
-    "format": { "label": "Format", "value": "Hybrid (Online + In-person hubs)" },
-    "delivery": { "label": "Delivery", "value": "Jan – March 2024" }
+    "duration": {
+      "label": "Duration",
+      "value": "9 weeks"
+    },
+    "locations": {
+      "label": "Locations",
+      "value": "Canada · Ghana · Cabo Verde"
+    },
+    "format": {
+      "label": "Format",
+      "value": "Hybrid (Online + In-person hubs)"
+    },
+    "delivery": {
+      "label": "Delivery",
+      "value": "Jan – March 2024"
+    }
   },
   "flyer": {
-    "imageAlt": "WYTEC Blue 2024 Flyer"
+    "imageAlt": "WYTEC Blue flyer: growing technical capacity amongst women and youths for a safe, secure and sustainable blue economy. Accra, January to March 2024. Funded by Fisheries and Oceans Canada, powered by DOTCAN.",
+    "caption": "The programme flyer for the first edition."
   },
   "about": {
     "eyebrow": "About the Project",
@@ -20,8 +33,7 @@
     "para1": "This project is directly relevant to the commitments made by the Government of Canada at the Nairobi Sustainable Blue Economy Conference (SBEC) co-sponsored on November 26th–28th, 2018. Canada's contribution to the United Nations Decade of Ocean Science for Sustainable Development (2021–2030) was announced in conjunction with those commitments.",
     "para2": "The WYTEC Blue project developed two virtually delivered, survey-level courses taught by Canadian and West African subject matter experts from academic, business and non-governmental sectors — one on Ocean Technology, the other on Maritime Safety and Risk Management — with shared modules on business development, entrepreneurship, and the skills needed to thrive across public, private and NGO sectors.",
     "para3": "Courses were taught at selected teaching hubs in Nova Scotia (Canada), São Vicente (Cabo Verde) and Accra (Ghana). This 3-year project supported course design, development, and an initial offering informed by a gap analysis, establishing instructional teams and partnering with institutions in West Africa and Nova Scotia.",
-    "para4": "The courses are envisioned as forming the foundation for a subsequent, larger-scale training program, including Masters-level program(s) taught at West African Universities.",
-    "imageAlt": "WYTEC Blue Training"
+    "para4": "The courses are envisioned as forming the foundation for a subsequent, larger-scale training program, including Masters-level program(s) taught at West African Universities."
   },
   "significance": {
     "eyebrow": "Recognition",
@@ -42,7 +54,7 @@
     "subtitle": "Delivered January to March 2024 across three hub locations simultaneously via online platform.",
     "streams": {
       "1": {
-        "title": "Stream 1: Ocean Technology (OT)",
+        "title": "Ocean Technology (OT)",
         "highlights": [
           "Introduction to Ocean Technology",
           "Ocean Sensors",
@@ -52,7 +64,7 @@
         ]
       },
       "2": {
-        "title": "Stream 2: Maritime Safety & Risk Management (MSRM)",
+        "title": "Maritime Safety & Risk Management (MSRM)",
         "highlights": [
           "Maritime Safety and Security",
           "Maritime Domain Awareness",
@@ -103,11 +115,6 @@
       }
     }
   },
-  "gallery": {
-    "eyebrow": "In Pictures",
-    "heading": "Programme Highlights",
-    "imageAlt": "WYTEC Blue 2024 highlight {{n}}"
-  },
   "sustainability": {
     "eyebrow": "Inaugural Edition",
     "heading": "Sustainability Initiative",
@@ -117,6 +124,17 @@
     "ecopBody": "The WYTEC Blue ECOPs traveled to Canada and participated in the Intergenerational Dialogue — a central component of the Forum aimed at facilitating exchange between ECOPs and senior ocean professionals and policymakers. Over 30 ECOPs from across the Atlantic worked in groups to brainstorm and co-design ideas for collaborative action towards All-Atlantic priority areas.",
     "impactHeading": "Impact & Connections",
     "impactBody": "Attendance was the first opportunity to visit Canada for the three West African trainees, and the first opportunity for international travel for one of them. These personal connections across national boundaries are essential for professional and global perspective development, collaboration, innovation and networking — building lasting trans-Atlantic connections.",
-    "quote": "These proposals were formalized in six policy briefs delivered to the attention of the AAORIA High Level Board. The 2024 Forum highlighted opportunities for collaborative science including coordinating efforts on ocean observation and increasing our understanding of the relationship between ocean and climate to support coastal resilience."
+    "quote": "These proposals were formalized in six policy briefs delivered to the attention of the AAORIA High Level Board. The 2024 Forum highlighted opportunities for collaborative science including coordinating efforts on ocean observation and increasing our understanding of the relationship between ocean and climate to support coastal resilience.",
+    "photos": [
+      "Participants at the AAORIA Forum 2024 in Ottawa, Canada",
+      "The Intergenerational Dialogue at the AAORIA Forum, Ottawa, 10 October 2024",
+      "The WYTEC Blue delegation in Ottawa"
+    ]
+  },
+  "cta": {
+    "heading": "More capacity-building programmes",
+    "body": "GoGMI runs training for maritime professionals, researchers and journalists across the Gulf of Guinea.",
+    "viewAll": "See all programmes",
+    "contact": "Contact us"
   }
 }
