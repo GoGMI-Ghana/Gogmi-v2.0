@@ -1,31 +1,38 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Calendar, ArrowLeft, Loader2, Mail, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Container } from '../ui/Editorial';
+import { splitTitle, cleanNewsletterHtml } from '../../utils/hubspot';
+
+/*
+  One issue of the Gulf Review newsletter in the editorial style, matching
+  the blog post page: a plain header with the series name, subject and date,
+  then the issue in a readable column. The email's own inline styling is
+  stripped so it takes the site's type; a link to the HubSpot web version
+  stays for anyone who wants the email layout.
+*/
 
 const API_URL = 'https://api.gogmi.org.gh/api';
+const BACK_TO = '/blog?tab=newsletter';
 
 const NewsletterPost = () => {
-  const { t } = useTranslation('newsletterPost');
+  const { t, i18n } = useTranslation('newsletterPost');
   const { id } = useParams();
   const [newsletter, setNewsletter] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [more, setMore] = useState([]);
 
   useEffect(() => {
     const load = async () => {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch(
-          `${API_URL}/courses/hubspot-newsletter.php?action=single&id=${encodeURIComponent(id)}`
-        );
+        const res = await fetch(`${API_URL}/courses/hubspot-newsletter.php?action=single&id=${encodeURIComponent(id)}`);
         const data = await res.json();
-        if (data.success) {
-          setNewsletter(data.data);
-        } else {
-          setError(data.message || t('errors.notFound'));
-        }
+        if (data.success) setNewsletter(data.data);
+        else setError(data.message || t('errors.notFound'));
       } catch {
         setError(t('errors.loadFailed'));
       } finally {
@@ -33,122 +40,134 @@ const NewsletterPost = () => {
       }
     };
     load();
-  }, [id, t]);
+    window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
-  const formatDate = (dateStr) => {
-    if (!dateStr) return '';
-    return new Date(dateStr).toLocaleDateString('en-GB', {
-      day: 'numeric', month: 'long', year: 'numeric',
-    });
-  };
+  // Recent issues for the "More issues" list (failures are ignored)
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_URL}/courses/hubspot-newsletter.php?action=list`)
+      .then((r) => r.json())
+      .then((data) => { if (active && data.success) setMore(data.data.newsletters || []); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const body = useMemo(() => (newsletter?.html ? cleanNewsletterHtml(newsletter.html) : ''), [newsletter]);
+
+  const formatDate = (dateStr) =>
+    dateStr ? new Date(dateStr).toLocaleDateString(i18n.language || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+  const backLink = (
+    <Link to={BACK_TO} className="link-editorial focus-ring inline-flex items-center gap-2 text-sm">
+      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+      {t('nav.backToNewsletters')}
+    </Link>
+  );
+
+  if (loading) {
+    return (
+      <div className="w-full bg-paper font-body text-text">
+        <Container className="pb-24 pt-[120px] md:pt-[150px]">
+          {backLink}
+          <p className="mt-10 flex items-center gap-3 text-lg text-muted" role="status">
+            <Loader2 className="h-6 w-6 animate-spin text-rust" aria-hidden="true" />
+            {t('loading')}
+          </p>
+        </Container>
+      </div>
+    );
+  }
+
+  if (error || !newsletter) {
+    return (
+      <div className="w-full bg-paper font-body text-text">
+        <Container className="pb-24 pt-[120px] md:pt-[150px]">
+          {backLink}
+          <h1 className="heading-display mt-8 text-[2.25rem] md:text-[3rem]">{t('errors.notFound')}</h1>
+          <p className="prose-lead mt-4 max-w-2xl">{error || t('errors.loadFailed')}</p>
+        </Container>
+      </div>
+    );
+  }
+
+  const { type, title } = splitTitle(newsletter.subject);
+  const others = more.filter((n) => String(n.id) !== String(newsletter.id)).slice(0, 3);
+
+  const originalLink = newsletter.absoluteUrl && (
+    <a
+      href={newsletter.absoluteUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="focus-ring inline-flex items-center gap-2 rounded-[2px] border border-ink px-4 py-2 text-[0.9375rem] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+    >
+      {t('nav.openOriginal')}
+      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+      <span className="sr-only">{t('nav.newTab')}</span>
+    </a>
+  );
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f9fafb', fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-
-      {/* Top bar */}
-      <div style={{ backgroundColor: 'white', borderBottom: '1px solid #E5E7EB', position: 'sticky', top: 0, zIndex: 30 }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link
-            to="/blog"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#132552', textDecoration: 'none', opacity: 1 }}
-            onMouseEnter={e => e.currentTarget.style.opacity = 0.7}
-            onMouseLeave={e => e.currentTarget.style.opacity = 1}
-          >
-            <ArrowLeft style={{ width: 16, height: 16 }} />
-            {t('nav.backToBlog')}
-          </Link>
-          {newsletter?.absoluteUrl && (
-            <a
-              href={newsletter.absoluteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, color: '#6B7280', textDecoration: 'none' }}
-            >
-              <ExternalLink style={{ width: 14, height: 14 }} />
-              {t('nav.openOriginal')}
-            </a>
-          )}
-        </div>
-      </div>
-
-      {/* Loading */}
-      {loading && (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '160px 0' }}>
-          <Loader2 style={{ width: 32, height: 32, color: '#8E3400', animation: 'spin 1s linear infinite' }} />
-          <span style={{ marginLeft: 12, fontSize: 18, color: '#6B7280' }}>{t('loading')}</span>
-        </div>
-      )}
-
-      {/* Error */}
-      {error && !loading && (
-        <div style={{ textAlign: 'center', padding: '160px 24px' }}>
-          <p style={{ fontSize: 18, fontWeight: 600, color: '#EF4444', marginBottom: 16 }}>{error}</p>
-          <Link to="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 8, backgroundColor: '#8E3400', color: 'white', fontWeight: 700, textDecoration: 'none' }}>
-            {t('errors.backToBlog')}
-          </Link>
-        </div>
-      )}
-
-      {/* Content */}
-      {newsletter && !loading && (
-        <div>
-
-          {/* Meta strip */}
-          <div style={{ backgroundColor: '#132552', padding: '40px 24px' }}>
-            <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: 'rgba(142,52,0,0.25)', padding: '6px 14px', borderRadius: 999, marginBottom: 16 }}>
-                <Mail style={{ width: 14, height: 14, color: '#C4501A' }} />
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C4501A' }}>{t('badge')}</span>
-              </div>
-              <h1 style={{ fontSize: 'clamp(24px, 4vw, 42px)', fontWeight: 900, color: 'white', letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: 12 }}>
-                {newsletter.subject}
-              </h1>
-              {newsletter.previewText && (
-                <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.65)', marginBottom: 16, lineHeight: 1.6 }}>
-                  {newsletter.previewText}
-                </p>
-              )}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'rgba(255,255,255,0.45)', fontSize: 14 }}>
-                <Calendar style={{ width: 15, height: 15 }} />
-                <span>{formatDate(newsletter.publishDate)}</span>
-              </div>
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-10 pt-[120px] md:pb-14 md:pt-[150px]">
+          {backLink}
+          <div className="mt-8 max-w-4xl">
+            <p className="text-sm font-semibold text-rust">{type || t('badge')}</p>
+            <h1 className="heading-display mt-3 text-[2rem] md:text-[2.75rem]">{title}</h1>
+            {newsletter.previewText && <p className="prose-lead mt-5 max-w-3xl">{newsletter.previewText}</p>}
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="text-muted">
+                <time dateTime={newsletter.publishDate}>{formatDate(newsletter.publishDate)}</time>
+              </p>
+              {originalLink}
             </div>
           </div>
+        </Container>
+      </header>
 
-          {/* Email body — true full width */}
-          {newsletter.html ? (
-            <div className="nl-body" dangerouslySetInnerHTML={{ __html: newsletter.html }} />
-          ) : (
-            <div style={{ maxWidth: 560, margin: '0 auto', padding: '80px 24px', textAlign: 'center' }}>
-              <Mail style={{ width: 48, height: 48, color: '#D1D5DB', margin: '0 auto 16px' }} />
-              <p style={{ fontSize: 16, fontWeight: 600, color: '#132552', marginBottom: 8 }}>{t('fallback.title')}</p>
-              <p style={{ fontSize: 14, color: '#6B7280', marginBottom: 24 }}>{t('fallback.subtitle')}</p>
-              {newsletter.absoluteUrl && (
-                <a href={newsletter.absoluteUrl} target="_blank" rel="noopener noreferrer"
-                   style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 8, backgroundColor: '#8E3400', color: 'white', fontWeight: 700, textDecoration: 'none' }}>
-                  {t('fallback.readOnHubspot')} <ExternalLink style={{ width: 16, height: 16 }} />
-                </a>
-              )}
-            </div>
-          )}
+      {/* Issue */}
+      <Container className="py-12 md:py-16">
+        {body ? (
+          <article className="article-body newsletter-body mx-auto max-w-[44rem]" dangerouslySetInnerHTML={{ __html: body }} />
+        ) : (
+          <div className="mx-auto max-w-[44rem] border-t-2 border-ink pt-6">
+            <h2 className="font-display text-[1.375rem] font-bold text-ink">{t('fallback.title')}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-muted">{t('fallback.subtitle')}</p>
+            {newsletter.absoluteUrl && <div className="mt-6">{originalLink}</div>}
+          </div>
+        )}
 
+        <div className="mx-auto mt-14 flex max-w-[44rem] flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          {backLink}
+          {body && originalLink}
         </div>
-      )}
+      </Container>
 
-      <style>{`
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .nl-body { width: 100%; background: white; }
-        .nl-body > div { width: 100% !important; box-sizing: border-box; }
-        .nl-body img { max-width: 100% !important; height: auto !important; display: block; }
-        .nl-body table { width: 100% !important; border-collapse: collapse; }
-        .nl-body td, .nl-body th { box-sizing: border-box; }
-        .nl-body p, .nl-body h1, .nl-body h2, .nl-body h3, .nl-body li { max-width: 100%; }
-        .nl-body a { word-break: break-word; }
-        /* Expand inner padding on wide screens so content breathes */
-        @media (min-width: 768px) {
-          .nl-body { max-width: 860px; margin: 0 auto; }
-        }
-      `}</style>
+      {/* More issues */}
+      {others.length > 0 && (
+        <section aria-labelledby="more-issues" className="border-t border-line bg-paper py-14 md:py-20">
+          <Container>
+            <h2 id="more-issues" className="font-display text-[1.5rem] font-bold text-ink">{t('more.heading')}</h2>
+            <ul className="mt-8 border-t border-line">
+              {others.map((n) => {
+                const s = splitTitle(n.subject);
+                return (
+                  <li key={n.id} className="grid gap-1 border-b border-line py-5 md:grid-cols-12 md:gap-8">
+                    <p className="text-sm text-muted md:col-span-3 md:pt-0.5">{formatDate(n.publishDate)}</p>
+                    <h3 className="font-display text-[1.125rem] font-bold leading-snug text-ink md:col-span-9">
+                      <Link to={`/newsletter/${n.id}`} className="focus-ring hover:text-rust">{s.title}</Link>
+                    </h3>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link to={BACK_TO} className="link-editorial focus-ring mt-10 inline-block">{t('more.all')}</Link>
+          </Container>
+        </section>
+      )}
     </div>
   );
 };

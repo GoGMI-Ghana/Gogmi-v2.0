@@ -78,3 +78,55 @@ export const cleanPostHtml = (html = '') => {
 
   return root.innerHTML;
 };
+
+/*
+  Newsletter HTML is built from HubSpot email modules. Every line of text,
+  paragraphs included, arrives as an <h2>, with blank &nbsp; headings used as
+  spacers, and image alt text is the uploaded file name. After the usual
+  clean-up, drop the empty spacers, turn long "headings" back into
+  paragraphs, and clear the file-name alt text (the story titles sit next
+  to each image).
+*/
+export const cleanNewsletterHtml = (html = '') => {
+  const doc = new DOMParser().parseFromString(`<div>${cleanPostHtml(html)}</div>`, 'text/html');
+  const root = doc.body.firstElementChild;
+  if (!root) return '';
+
+  root.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => {
+    const text = h.textContent.replace(/\s+/g, ' ').trim();
+    if (!text && !h.querySelector('img')) {
+      h.remove();
+      return;
+    }
+    const el = doc.createElement(text.length > 120 ? 'p' : 'h2');
+    el.innerHTML = h.innerHTML;
+    h.replaceWith(el);
+  });
+
+  root.querySelectorAll('img').forEach((img) => img.setAttribute('alt', ''));
+
+  // Unwrap the email's layout <div>s so the article spacing rules apply,
+  // then put any loose links or text left at the top level in paragraphs.
+  root.querySelectorAll('div').forEach((d) => d.replaceWith(...d.childNodes));
+  let para = null;
+  [...root.childNodes].forEach((node) => {
+    const inline = node.nodeType === 3 || ['A', 'SPAN', 'STRONG', 'B', 'EM', 'I', 'BR'].includes(node.nodeName);
+    if (!inline) { para = null; return; }
+    if (node.nodeType === 3 && !node.nodeValue.trim()) { node.remove(); return; }
+    if (!para) { para = doc.createElement('p'); node.before(para); }
+    para.append(node);
+  });
+  root.querySelectorAll('p').forEach((p) => {
+    if (!p.textContent.trim() && !p.querySelector('img')) p.remove();
+  });
+
+  // Every story ends with an identical "Read more" link; name each one
+  // after its story so screen reader link lists can tell them apart.
+  let story = '';
+  root.querySelectorAll('h2, a').forEach((el) => {
+    if (el.tagName === 'H2') story = el.textContent.replace(/\s+/g, ' ').trim();
+    else if (story && /^read more$/i.test(el.textContent.trim())) el.setAttribute('aria-label', `Read more: ${story}`);
+  });
+
+  return root.innerHTML;
+};

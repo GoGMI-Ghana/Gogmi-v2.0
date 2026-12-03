@@ -30,7 +30,10 @@ const PostMeta = ({ type, date, author }) => (
 
 const Blog = () => {
   const { t, i18n } = useTranslation('blog');
-  const [tab, setTab] = useState('blog');
+  // /blog?tab=newsletter opens the newsletter tab (used by the newsletter page's back link)
+  const [tab, setTab] = useState(() =>
+    new URLSearchParams(window.location.search).get('tab') === 'newsletter' ? 'newsletter' : 'blog'
+  );
   const tabRefs = useRef({});
 
   // Blog state

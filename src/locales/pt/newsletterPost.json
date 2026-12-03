@@ -1,18 +1,21 @@
 {
   "nav": {
-    "backToBlog": "Voltar a Notícias e Blog",
-    "openOriginal": "Abrir original"
+    "backToNewsletters": "Todos os boletins",
+    "openOriginal": "Abrir original",
+    "newTab": "(abre num novo separador)"
   },
   "loading": "A carregar boletim…",
   "badge": "Boletim Informativo",
   "errors": {
     "notFound": "Boletim não encontrado",
-    "loadFailed": "Não foi possível carregar este boletim. Tente novamente.",
-    "backToBlog": "Voltar ao Blog"
+    "loadFailed": "Não foi possível carregar este boletim. Tente novamente."
   },
   "fallback": {
     "title": "Não foi possível carregar o conteúdo em linha.",
-    "subtitle": "Este boletim poderá ainda não ter uma versão web pública.",
-    "readOnHubspot": "Ler no HubSpot"
+    "subtitle": "Este boletim poderá ainda não ter uma versão web pública."
+  },
+  "more": {
+    "heading": "Mais edições",
+    "all": "Ver todos os boletins"
   }
 }

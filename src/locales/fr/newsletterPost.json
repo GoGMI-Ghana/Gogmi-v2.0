@@ -1,18 +1,21 @@
 {
   "nav": {
-    "backToBlog": "Retour aux actualités et au blog",
-    "openOriginal": "Ouvrir l'original"
+    "backToNewsletters": "Tous les bulletins",
+    "openOriginal": "Ouvrir l'original",
+    "newTab": "(s’ouvre dans un nouvel onglet)"
   },
   "loading": "Chargement du bulletin…",
   "badge": "Bulletin d'information",
   "errors": {
     "notFound": "Bulletin introuvable",
-    "loadFailed": "Impossible de charger ce bulletin. Veuillez réessayer.",
-    "backToBlog": "Retour au blog"
+    "loadFailed": "Impossible de charger ce bulletin. Veuillez réessayer."
   },
   "fallback": {
     "title": "Le contenu n'a pas pu être chargé directement.",
-    "subtitle": "Ce bulletin ne dispose peut-être pas encore d'une version web publique.",
-    "readOnHubspot": "Lire sur HubSpot"
+    "subtitle": "Ce bulletin ne dispose peut-être pas encore d'une version web publique."
+  },
+  "more": {
+    "heading": "Autres numéros",
+    "all": "Voir tous les bulletins"
   }
 }

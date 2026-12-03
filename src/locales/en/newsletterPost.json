@@ -1,18 +1,21 @@
 {
   "nav": {
-    "backToBlog": "Back to News & Blog",
-    "openOriginal": "Open original"
+    "backToNewsletters": "All newsletters",
+    "openOriginal": "Open original",
+    "newTab": "(opens in a new tab)"
   },
   "loading": "Loading newsletter…",
   "badge": "Newsletter",
   "errors": {
     "notFound": "Newsletter not found",
-    "loadFailed": "Unable to load this newsletter. Please try again.",
-    "backToBlog": "Back to Blog"
+    "loadFailed": "Unable to load this newsletter. Please try again."
   },
   "fallback": {
     "title": "Content could not be loaded inline.",
-    "subtitle": "This newsletter may not have a public web version yet.",
-    "readOnHubspot": "Read on HubSpot"
+    "subtitle": "This newsletter may not have a public web version yet."
+  },
+  "more": {
+    "heading": "More issues",
+    "all": "See all newsletters"
   }
 }
