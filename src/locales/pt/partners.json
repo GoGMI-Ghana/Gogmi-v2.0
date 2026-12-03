@@ -10,24 +10,23 @@
     "para2": "Através de colaborações estratégicas, mobilizamos conhecimento especializado, recursos e redes coletivas para responder a desafios marítimos complexos, reforçar a capacidade regional e promover a definição de políticas baseadas em evidências.",
     "para3": "Cada parceria assenta em valores partilhados de transparência, respeito mútuo e compromisso com o avanço da economia azul."
   },
-  "filter": {
-    "heading": "Filtrar por Categoria",
-    "partnership": "Parceria",
-    "sponsorship": "Patrocínio"
-  },
-  "grid": {
-    "showing": "A mostrar",
-    "partnersIn": "parceiros em"
-  },
   "card": {
     "readMore": "Ler mais",
     "readLess": "Ler menos",
     "visit": "Visitar"
   },
   "cta": {
-    "badge": "Junte-se à Nossa Rede",
     "heading": "Torne-se Parceiro",
     "subtitle": "Junte-se à nossa rede de organizações de referência que impulsionam a excelência marítima no Golfo da Guiné.",
     "button": "Seja Nosso Parceiro"
+  },
+  "sections": {
+    "partners": "Parceiros",
+    "sponsors": "Patrocinadores",
+    "jump": "Ir para"
+  },
+  "row": {
+    "project": "Projeto",
+    "years": "Anos"
   }
 }
