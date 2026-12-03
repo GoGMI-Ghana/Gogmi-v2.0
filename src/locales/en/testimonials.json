@@ -1,36 +1,21 @@
 {
   "hero": {
-    "eyebrow": "Gulf of Guinea Maritime Institute",
+    "eyebrow": "Testimonials",
     "title": "Voices of GoGMI",
     "subtitle": "What partners, institutions and professionals say about our work."
   },
-  "filters": {
-    "all": "All",
-    "organization": "Organisations",
-    "individual": "Individuals",
-    "video": "Videos"
-  },
-  "empty": "No testimonials in this category yet.",
-  "badges": {
-    "featured": "Featured",
-    "video": "Video",
-    "letter": "Letter",
-    "testimonial": "Testimonial"
-  },
   "card": {
-    "watchVideo": "Watch Video",
-    "fullLetterAvailable": "Full letter available",
-    "signedBy": "Signed by",
-    "downloadLetter": "Download Letter"
-  },
-  "videoModal": {
-    "close": "Close",
-    "title": "Testimonial video"
+    "readLetter": "Read the full letter",
+    "pdf": "PDF, {{size}}",
+    "newTab": "(opens in a new tab)",
+    "watchVideo": "Watch the video",
+    "hideVideo": "Hide the video",
+    "videoTitle": "Video testimonial from {{name}}"
   },
   "cta": {
     "heading": "Share Your Experience",
     "body": "Have you worked with GoGMI? We'd love to hear from you.",
-    "button": "Send Your Testimonial →"
+    "button": "Send your testimonial"
   },
   "items": {
     "1": {

@@ -1,363 +1,174 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Play, X, Quote, Download, FileText } from 'lucide-react';
+import { FileText, Play } from 'lucide-react';
+import { Container, Button } from '../ui/Editorial';
 
+/*
+  Testimonials in the editorial style. There are three, all from partner
+  organisations, so the old filter (two of whose four options were empty
+  or near-empty) and the "Featured" badges on every card are gone. Each
+  testimonial is a pull quote with its source beside it, and a link to the
+  full signed letter or a video that plays in place.
+*/
+
+// Non-translatable data. Dates are ISO (YYYY-MM-DD, or YYYY-MM when only
+// the month is known) and formatted in the reader's language.
 const TESTIMONIALS = [
   {
     id: 1,
-    type: 'organization',
-    format: 'letter',
     name: 'Atlantic Centre',
     signatory: 'Rear Admiral Nuno de Noronha Bragança',
-    date: 'April 21, 2026',
+    date: '2026-04-21',
     logo: '/AtlanticCenter.webp',
-    downloadUrl: '/resources/pdfs/TestimonialAtlantic.pdf',
-    featured: true,
+    letter: { url: '/resources/pdfs/TestimonialAtlantic.pdf', size: '151 KB' },
   },
   {
-  id: 2,
-  type: 'organization',
-  format: 'letter',
-  name: 'EnMAR',
-  signatory: 'Marie GIBRAT',
-  date: 'May 12, 2026',
-  logo: '/Enmar.png',
-  downloadUrl: '/resources/pdfs/enmarletter.pdf',
-  featured: true,
-},
+    id: 2,
+    name: 'EnMAR',
+    signatory: 'Marie Gibrat',
+    date: '2026-05-12',
+    logo: '/Enmar.png',
+    letter: { url: '/resources/pdfs/enmarletter.pdf', size: '704 KB' },
+  },
   {
     id: 3,
-    type: 'organization',
-    format: 'video',
     name: 'DOTCAN Institute',
     signatory: 'Dr. Douglas Wallace',
-    date: 'April 2026',
+    date: '2026-04',
     logo: '/DOTCANLOGO.png',
     videoUrl: 'https://drive.google.com/file/d/1Uh_biTMvKIwyUyxhmMWz0tf7KDvsN_QJ/preview',
-    thumbnail: null,
-    downloadUrl: null,
-    featured: true,
   },
-  // {
-  //   id: 4,
-  //   type: 'individual',
-  //   format: 'quote',
-  //   name: 'Rear Admiral (Rtd.) Issah Adam Issifu',
-  //   role: 'Former Chief of Naval Staff, Ghana Navy',
-  //   country: 'Ghana',
-  //   date: '2025',
-  //   logo: null,
-  //   excerpt: 'GoGMI has consistently demonstrated its commitment to maritime security in the Gulf of Guinea. Their research outputs and capacity building programmes have directly strengthened our regional response mechanisms.',
-  //   downloadUrl: null,
-  //   featured: false,
-  // },
-  // {
-  //   id: 5,
-  //   type: 'individual',
-  //   format: 'quote',
-  //   name: 'Fatoumata Diallo',
-  //   role: 'Blue Economy Officer · Ministry of Fisheries, Senegal',
-  //   country: 'Senegal',
-  //   date: '2025',
-  //   logo: null,
-  //   excerpt: 'GoGMI offered me a platform I did not have before — a space where West African voices lead the conversation on our own maritime future. The IMSWG forum alone is worth the membership.',
-  //   downloadUrl: null,
-  //   featured: false,
-  // },
-  // {
-  //   id: 6,
-  //   type: 'video',
-  //   format: 'video',
-  //   name: 'Prof. Kweku Ainuson',
-  //   role: 'Director, Centre for African Affairs · University of Ghana',
-  //   country: 'Ghana',
-  //   date: '2025',
-  //   logo: null,
-  //   excerpt: 'Professor Ainuson reflects on GoGMI\'s growing influence in shaping African maritime policy and its role in training a new generation of maritime professionals.',
-  //   videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-  //   thumbnail: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&fit=crop',
-  //   downloadUrl: null,
-  //   featured: false,
-  // },
 ];
 
-const Testimonials = () => {
-  const { t } = useTranslation('testimonials');
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [videoModal, setVideoModal] = useState(null);
-
-  const FILTERS = [
-    { id: 'all', label: t('filters.all') },
-    { id: 'organization', label: t('filters.organization') },
-    { id: 'individual', label: t('filters.individual') },
-    { id: 'video', label: t('filters.video') },
-  ];
-
-  const filtered = TESTIMONIALS.filter(item => {
-    if (activeFilter === 'all') return true;
-    if (activeFilter === 'video') return item.format === 'video';
-    return item.type === activeFilter;
+const Testimonial = ({ item, t, lang }) => {
+  const [playing, setPlaying] = useState(false);
+  const headingId = `testimonial-${item.id}`;
+  const videoId = `testimonial-video-${item.id}`;
+  const monthOnly = item.date.length === 7;
+  const date = new Date(monthOnly ? `${item.date}-01` : item.date).toLocaleDateString(lang, {
+    ...(monthOnly ? {} : { day: 'numeric' }),
+    month: 'long',
+    year: 'numeric',
   });
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F5F7FA' }}>
-
-      {/* Hero */}
-      <div style={{ backgroundColor: '#132552', borderBottom: '4px solid #8E3400' }} className="pt-28 pb-14 px-6">
-        <div className="max-w-4xl mx-auto">
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 600, letterSpacing: '0.2em', color: '#93C5FD', textTransform: 'uppercase', marginBottom: '10px' }}>
-            {t('hero.eyebrow')}
-          </p>
-          <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '12px' }}>
-            {t('hero.title')}
-          </h1>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 400, color: 'rgba(255,255,255,0.6)', maxWidth: '500px' }}>
-            {t('hero.subtitle')}
-          </p>
-        </div>
+    <article aria-labelledby={headingId} className="grid gap-8 border-t-2 border-ink pt-8 md:grid-cols-12 md:gap-10">
+      {/* Source */}
+      <div className="md:col-span-4">
+        <img
+          src={item.logo}
+          alt=""
+          loading="lazy"
+          className="h-16 w-auto max-w-[200px] object-contain object-left"
+        />
+        <h2 id={headingId} className="mt-5 font-display text-[1.375rem] font-bold text-ink">{item.name}</h2>
+        <p className="mt-3 font-semibold text-text">{item.signatory}</p>
+        <p className="mt-1 leading-relaxed text-muted">{t(`items.${item.id}.role`)}</p>
+        <p className="mt-3 text-sm text-muted">
+          {t(`items.${item.id}.country`)}
+          <span aria-hidden="true"> · </span>
+          <time dateTime={item.date}>{date}</time>
+        </p>
       </div>
 
-      {/* Filter bar */}
-      <div style={{ backgroundColor: '#EBEDF0', borderBottom: '1px solid #D1D5DB' }}>
-        <div className="max-w-4xl mx-auto px-6">
-          <div style={{ display: 'flex', gap: '6px', padding: '12px 0' }}>
-            {FILTERS.map(f => {
-              const isActive = activeFilter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  onClick={() => setActiveFilter(f.id)}
-                  style={{
-                    padding: '6px 16px',
-                    borderRadius: '4px',
-                    border: isActive ? '1px solid #132552' : '1px solid #C4C9D4',
-                    backgroundColor: isActive ? '#132552' : 'white',
-                    color: isActive ? 'white' : '#374151',
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: '13px',
-                    fontWeight: isActive ? 600 : 400,
-                    cursor: 'pointer',
-                    transition: 'all 0.15s',
-                  }}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Listings */}
-      <div className="max-w-4xl mx-auto px-6 py-10">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {filtered.map(item => (
-            <TestimonialCard key={item.id} t={item} onPlay={setVideoModal} tr={t} />
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '80px 0' }}>
-            <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: '18px', fontWeight: 700, color: '#132552' }}>
-              {t('empty')}
-            </p>
-          </div>
-        )}
-
-        {/* Submit CTA */}
-        <div style={{ marginTop: '52px', padding: '32px', backgroundColor: '#132552', borderRadius: '8px', textAlign: 'center' }}>
-          <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: '18px', fontWeight: 700, color: 'white', marginBottom: '6px' }}>
-            {t('cta.heading')}
+      {/* Quote */}
+      <div className="md:col-span-8">
+        <blockquote className="border-l-4 border-rust pl-6">
+          <p className="font-display text-[1.1875rem] leading-relaxed text-ink md:text-[1.3125rem]">
+            “{t(`items.${item.id}.excerpt`)}”
           </p>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'rgba(255,255,255,0.6)', marginBottom: '18px' }}>
-            {t('cta.body')}
-          </p>
-          <a
-            href="mailto:info@gogmi.org.gh?subject=My GoGMI Testimonial"
-            style={{
-              display: 'inline-block',
-              fontFamily: "'Inter', sans-serif",
-              fontSize: '13px',
-              fontWeight: 600,
-              backgroundColor: '#8E3400',
-              color: 'white',
-              padding: '10px 24px',
-              borderRadius: '5px',
-              textDecoration: 'none',
-            }}
-          >
-            {t('cta.button')}
-          </a>
-        </div>
-      </div>
+        </blockquote>
 
-      {/* Video Modal */}
-      {videoModal && (
-        <div
-          onClick={() => setVideoModal(null)}
-          style={{
-            position: 'fixed', inset: 0, zIndex: 100,
-            backgroundColor: 'rgba(0,0,0,0.85)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            padding: '24px',
-          }}
-        >
-          <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: '800px', position: 'relative' }}>
-            <button
-              onClick={() => setVideoModal(null)}
-              style={{ position: 'absolute', top: '-40px', right: 0, background: 'none', border: 'none', cursor: 'pointer', color: 'white', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: "'Inter', sans-serif", fontSize: '13px' }}
+        <div className="mt-6 pl-7">
+          {item.letter && (
+            <a
+              href={item.letter.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-editorial focus-ring inline-flex items-center gap-2"
             >
-              <X style={{ width: '16px', height: '16px' }} /> {t('videoModal.close')}
-            </button>
-            <div style={{ paddingBottom: '56.25%', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
-              <iframe
-                src={videoModal}
-                title={t('videoModal.title')}
-                allow="autoplay; fullscreen"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
-              />
-            </div>
-          </div>
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              {t('card.readLetter')}
+              <span className="font-normal text-muted">({t('card.pdf', { size: item.letter.size })})</span>
+              <span className="sr-only">{t('card.newTab')}</span>
+            </a>
+          )}
+
+          {item.videoUrl && (
+            <>
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-expanded={playing}
+                aria-controls={videoId}
+                className="focus-ring inline-flex items-center gap-2 rounded-[2px] bg-ink px-5 py-2.5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-rust"
+              >
+                <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" />
+                {playing ? t('card.hideVideo') : t('card.watchVideo')}
+              </button>
+              <div id={videoId} hidden={!playing} className="mt-5">
+                {playing && (
+                  <div className="aspect-video bg-ink-deep">
+                    <iframe
+                      src={item.videoUrl}
+                      title={t('card.videoTitle', { name: item.name })}
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                      className="h-full w-full border-0"
+                    />
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </article>
   );
 };
 
-const TestimonialCard = ({ t, onPlay, tr }) => {
-  const isVideo = t.format === 'video';
-  const isLetter = t.format === 'letter';
-  const role = tr(`items.${t.id}.role`);
-  const country = tr(`items.${t.id}.country`);
-  const excerpt = tr(`items.${t.id}.excerpt`);
+const Testimonials = () => {
+  const { t, i18n } = useTranslation('testimonials');
+  const lang = i18n.language || 'en-GB';
 
   return (
-    <div style={{
-      border: t.featured ? '1px solid #FDE68A' : '1px solid #E5E7EB',
-      borderRadius: '8px',
-      padding: '28px',
-      backgroundColor: t.featured ? '#FFFBEB' : 'white',
-    }}>
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <p className="text-sm font-semibold text-rust">{t('hero.eyebrow')}</p>
+          <h1 className="heading-display mt-3 max-w-4xl text-[2.5rem] md:text-[3.5rem]">{t('hero.title')}</h1>
+          <p className="prose-lead mt-6 max-w-3xl">{t('hero.subtitle')}</p>
+        </Container>
+      </header>
 
-      {/* Top: logo + name + badge */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px', marginBottom: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          {/* Logo or initial */}
-          <div style={{
-            width: '48px', height: '48px', borderRadius: '6px', flexShrink: 0,
-            backgroundColor: '#EFF6FF',
-            border: '1px solid #DBEAFE',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            overflow: 'hidden',
-          }}>
-            {t.logo ? (
-              <img src={t.logo} alt={t.name} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '4px' }} />
-            ) : (
-              <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: '18px', fontWeight: 800, color: '#132552' }}>
-                {t.name.charAt(0)}
-              </span>
-            )}
+      {/* Testimonials */}
+      <section aria-label={t('hero.title')} className="py-16 md:py-24">
+        <Container>
+          <div className="space-y-16 md:space-y-20">
+            {TESTIMONIALS.map((item) => (
+              <Testimonial key={item.id} item={item} t={t} lang={lang} />
+            ))}
           </div>
+        </Container>
+      </section>
 
-          <div>
-            <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: '15px', fontWeight: 700, color: '#111827', margin: 0, marginBottom: '2px' }}>
-              {t.name}
-            </p>
-            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#6B7280', margin: 0 }}>
-              {role} · {country}
-            </p>
-            {t.signatory && (
-              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#9CA3AF', margin: 0, marginTop: '2px' }}>
-                {t.signatory}
-              </p>
-            )}
+      {/* Closing band */}
+      <section className="bg-ink py-16 text-white md:py-20">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <h2 className="heading-display !text-white text-[2rem] md:text-[2.75rem]">{t('cta.heading')}</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-on-dark">{t('cta.body')}</p>
+            </div>
+            <div className="flex md:col-span-4 md:justify-end">
+              <Button to="mailto:info@gogmi.org.gh?subject=My%20GoGMI%20testimonial" variant="onDark">
+                {t('cta.button')}
+              </Button>
+            </div>
           </div>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-          {t.featured && (
-            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 600, backgroundColor: '#8E3400', color: 'white', padding: '2px 8px', borderRadius: '3px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              {tr('badges.featured')}
-            </span>
-          )}
-          <span style={{
-            fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500,
-            color: isVideo ? '#8E3400' : isLetter ? '#1E40AF' : '#065F46',
-            backgroundColor: isVideo ? '#FEF3C7' : isLetter ? '#EFF6FF' : '#ECFDF5',
-            padding: '2px 8px', borderRadius: '3px',
-            textTransform: 'uppercase', letterSpacing: '0.05em',
-          }}>
-            {isVideo ? tr('badges.video') : isLetter ? tr('badges.letter') : tr('badges.testimonial')}
-          </span>
-        </div>
-      </div>
-
-      {/* Quote icon for non-video */}
-      {!isVideo && (
-        <Quote style={{ width: '20px', height: '20px', color: '#D1D5DB', marginBottom: '10px' }} />
-      )}
-
-      {/* Excerpt */}
-      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 400, color: '#374151', lineHeight: 1.75, marginBottom: '16px' }}>
-        "{excerpt}"
-      </p>
-
-      {/* Video watch button */}
-      {isVideo && (
-        <div style={{ marginTop: '4px' }}>
-          <button
-            onClick={() => onPlay(t.videoUrl)}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              fontFamily: "'Inter', sans-serif", fontSize: '13px', fontWeight: 600,
-              backgroundColor: '#132552', color: 'white',
-              padding: '9px 18px', borderRadius: '5px',
-              border: 'none', cursor: 'pointer',
-              transition: 'background-color 0.15s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.backgroundColor = '#8E3400'}
-            onMouseLeave={e => e.currentTarget.style.backgroundColor = '#132552'}
-          >
-            <Play style={{ width: '13px', height: '13px' }} />
-            {tr('card.watchVideo')}
-          </button>
-        </div>
-      )}
-
-      {/* Letter download */}
-      {isLetter && t.downloadUrl && (
-        <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#9CA3AF', margin: 0 }}>
-            <FileText style={{ width: '12px', height: '12px', display: 'inline', marginRight: '4px', verticalAlign: 'middle' }} />
-            {tr('card.fullLetterAvailable')} · {t.date}
-            {t.signatory && <> · {tr('card.signedBy')} {t.signatory}</>}
-          </p>
-          <a
-            href={t.downloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '6px',
-              fontFamily: "'Inter', sans-serif", fontSize: '13px', fontWeight: 600,
-              color: '#132552', textDecoration: 'none',
-              border: '1px solid #132552', padding: '6px 14px', borderRadius: '4px',
-              transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#132552'; e.currentTarget.style.color = 'white'; }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#132552'; }}
-          >
-            <Download style={{ width: '13px', height: '13px' }} />
-            {tr('card.downloadLetter')}
-          </a>
-        </div>
-      )}
-
-      {/* Date for non-letter */}
-      {!isLetter && (
-        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: '#9CA3AF', marginTop: '14px' }}>
-          {t.date}
-        </p>
-      )}
+        </Container>
+      </section>
     </div>
   );
 };
