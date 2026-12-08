@@ -1,10 +1,12 @@
 {
   "hero": {
-    "backToHome": "Back to Home",
     "badge": "Legal",
     "title": "Terms of Service",
     "updated": "Last updated: June 2025",
     "orgName": "Gulf of Guinea Maritime Institute (GoGMI)"
+  },
+  "toc": {
+    "heading": "Contents"
   },
   "sections": [
     {
@@ -40,10 +42,22 @@
       "title": "Membership & Registration",
       "intro": "When registering for membership or training programmes:",
       "bullets": [
-        { "label": "Eligibility", "text": "You must be at least 18 years of age and provide accurate personal information." },
-        { "label": "Membership fees", "text": "Are non-refundable unless otherwise stated in the specific programme terms." },
-        { "label": "Account termination", "text": "GoGMI reserves the right to suspend or terminate accounts that violate these terms." },
-        { "label": "Access", "text": "Member-only resources are for registered members only and may not be shared with third parties." }
+        {
+          "label": "Eligibility",
+          "text": "You must be at least 18 years of age and provide accurate personal information."
+        },
+        {
+          "label": "Membership fees",
+          "text": "Are non-refundable unless otherwise stated in the specific programme terms."
+        },
+        {
+          "label": "Account termination",
+          "text": "GoGMI reserves the right to suspend or terminate accounts that violate these terms."
+        },
+        {
+          "label": "Access",
+          "text": "Member-only resources are for registered members only and may not be shared with third parties."
+        }
       ]
     },
     {
@@ -77,8 +91,8 @@
       "content": "If you have any questions or concerns regarding these Terms of Service, please contact us at info@gogmi.org.gh or through the contact form on our website."
     }
   ],
-  "contact": {
-    "heading": "Questions about these terms?",
-    "body": "We're happy to clarify anything. Reach out to us directly."
+  "related": {
+    "label": "See also our",
+    "link": "Data Privacy Policy"
   }
 }

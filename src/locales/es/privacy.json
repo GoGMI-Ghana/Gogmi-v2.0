@@ -1,14 +1,12 @@
 {
   "hero": {
-    "backToHome": "Volver al inicio",
-    "badge": "Documento Legal",
+    "badge": "Legal",
     "title": "Política de Privacidad de Datos",
     "orgLine": "Instituto Marítimo del Golfo de Guinea · De conformidad con la Data Protection Act, 2012 (Act 843) de Ghana",
     "updated": "Última actualización: 2025"
   },
   "toc": {
-    "heading": "Índice",
-    "contact": "Información de Contacto"
+    "heading": "Índice"
   },
   "sections": [
     {
@@ -26,10 +24,22 @@
       "title": "Base Jurídica para el Tratamiento",
       "intro": "Recopilamos y tratamos datos personales bajo las siguientes bases legales:",
       "bullets": [
-        { "label": "Consentimiento", "text": "Cuando usted otorga un permiso claro para tratar sus datos." },
-        { "label": "Necesidad contractual", "text": "Para cumplir con nuestro acuerdo con usted (por ejemplo, la inscripción a un curso)." },
-        { "label": "Obligación legal", "text": "Para cumplir con requisitos legales o regulatorios." },
-        { "label": "Interés legítimo", "text": "Para mejorar nuestros servicios, gestionar operaciones o mantener la seguridad." }
+        {
+          "label": "Consentimiento",
+          "text": "Cuando usted otorga un permiso claro para tratar sus datos."
+        },
+        {
+          "label": "Necesidad contractual",
+          "text": "Para cumplir con nuestro acuerdo con usted (por ejemplo, la inscripción a un curso)."
+        },
+        {
+          "label": "Obligación legal",
+          "text": "Para cumplir con requisitos legales o regulatorios."
+        },
+        {
+          "label": "Interés legítimo",
+          "text": "Para mejorar nuestros servicios, gestionar operaciones o mantener la seguridad."
+        }
       ]
     },
     {
@@ -37,12 +47,30 @@
       "title": "Tipos de Datos Recopilados",
       "intro": "Podemos recopilar los siguientes tipos de datos:",
       "bullets": [
-        { "label": "Datos de Identificación Personal", "text": "Nombre, fecha de nacimiento, género, nacionalidad." },
-        { "label": "Información de Contacto", "text": "Dirección de correo electrónico, número de teléfono, dirección postal." },
-        { "label": "Información Profesional", "text": "Organización, cargo, función laboral." },
-        { "label": "Datos Relacionados con los Cursos", "text": "Detalles de inscripción, asistencia, estado de certificación." },
-        { "label": "Contenido Multimedia", "text": "Fotografías, grabaciones de vídeo/audio realizadas con su consentimiento." },
-        { "label": "Datos Técnicos", "text": "Direcciones IP, tipos de navegador (al utilizar nuestro sitio web)." }
+        {
+          "label": "Datos de Identificación Personal",
+          "text": "Nombre, fecha de nacimiento, género, nacionalidad."
+        },
+        {
+          "label": "Información de Contacto",
+          "text": "Dirección de correo electrónico, número de teléfono, dirección postal."
+        },
+        {
+          "label": "Información Profesional",
+          "text": "Organización, cargo, función laboral."
+        },
+        {
+          "label": "Datos Relacionados con los Cursos",
+          "text": "Detalles de inscripción, asistencia, estado de certificación."
+        },
+        {
+          "label": "Contenido Multimedia",
+          "text": "Fotografías, grabaciones de vídeo/audio realizadas con su consentimiento."
+        },
+        {
+          "label": "Datos Técnicos",
+          "text": "Direcciones IP, tipos de navegador (al utilizar nuestro sitio web)."
+        }
       ]
     },
     {
@@ -121,8 +149,8 @@
     "intro": "Si tiene alguna pregunta, inquietud o reclamación sobre esta política, póngase en contacto con nosotros:",
     "orgName": "Instituto Marítimo del Golfo de Guinea"
   },
-  "footer": {
-    "copyright": "© 2025 GoGMI · Instituto Marítimo del Golfo de Guinea. Todos los derechos reservados.",
-    "backToHome": "Volver al inicio"
+  "related": {
+    "label": "Consulte también nuestros",
+    "link": "Términos de servicio"
   }
 }

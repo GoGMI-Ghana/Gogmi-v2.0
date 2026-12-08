@@ -1,14 +1,12 @@
 {
   "hero": {
-    "backToHome": "Voltar ao Início",
-    "badge": "Documento Legal",
+    "badge": "Legal",
     "title": "Política de Privacidade de Dados",
     "orgLine": "Gulf of Guinea Maritime Institute · Em conformidade com a Data Protection Act, 2012 (Act 843) do Gana",
     "updated": "Última atualização: 2025"
   },
   "toc": {
-    "heading": "Índice",
-    "contact": "Informações de Contacto"
+    "heading": "Índice"
   },
   "sections": [
     {
@@ -26,10 +24,22 @@
       "title": "Fundamento Jurídico do Tratamento",
       "intro": "Recolhemos e tratamos dados pessoais com base nos seguintes fundamentos legais:",
       "bullets": [
-        { "label": "Consentimento", "text": "Quando dá uma autorização clara para o tratamento dos seus dados." },
-        { "label": "Necessidade contratual", "text": "Para cumprir o nosso acordo consigo (por exemplo, a inscrição num curso)." },
-        { "label": "Obrigação legal", "text": "Para cumprir requisitos legais ou regulamentares." },
-        { "label": "Interesse legítimo", "text": "Para melhorar os nossos serviços, gerir operações ou manter a segurança." }
+        {
+          "label": "Consentimento",
+          "text": "Quando dá uma autorização clara para o tratamento dos seus dados."
+        },
+        {
+          "label": "Necessidade contratual",
+          "text": "Para cumprir o nosso acordo consigo (por exemplo, a inscrição num curso)."
+        },
+        {
+          "label": "Obrigação legal",
+          "text": "Para cumprir requisitos legais ou regulamentares."
+        },
+        {
+          "label": "Interesse legítimo",
+          "text": "Para melhorar os nossos serviços, gerir operações ou manter a segurança."
+        }
       ]
     },
     {
@@ -37,12 +47,30 @@
       "title": "Tipos de Dados Recolhidos",
       "intro": "Podemos recolher os seguintes tipos de dados:",
       "bullets": [
-        { "label": "Dados de Identificação Pessoal", "text": "Nome, data de nascimento, género, nacionalidade." },
-        { "label": "Informações de Contacto", "text": "Endereço de e-mail, número de telefone, morada." },
-        { "label": "Informações Profissionais", "text": "Organização, cargo, função." },
-        { "label": "Dados Relacionados com Cursos", "text": "Detalhes de inscrição, assiduidade, estado de certificação." },
-        { "label": "Conteúdos Multimédia", "text": "Fotografias, gravações de vídeo/áudio realizadas com o seu consentimento." },
-        { "label": "Dados Técnicos", "text": "Endereços IP, tipos de navegador (ao utilizar o nosso site)." }
+        {
+          "label": "Dados de Identificação Pessoal",
+          "text": "Nome, data de nascimento, género, nacionalidade."
+        },
+        {
+          "label": "Informações de Contacto",
+          "text": "Endereço de e-mail, número de telefone, morada."
+        },
+        {
+          "label": "Informações Profissionais",
+          "text": "Organização, cargo, função."
+        },
+        {
+          "label": "Dados Relacionados com Cursos",
+          "text": "Detalhes de inscrição, assiduidade, estado de certificação."
+        },
+        {
+          "label": "Conteúdos Multimédia",
+          "text": "Fotografias, gravações de vídeo/áudio realizadas com o seu consentimento."
+        },
+        {
+          "label": "Dados Técnicos",
+          "text": "Endereços IP, tipos de navegador (ao utilizar o nosso site)."
+        }
       ]
     },
     {
@@ -121,8 +149,8 @@
     "intro": "Se tiver alguma questão, preocupação ou reclamação sobre esta política, contacte-nos através de:",
     "orgName": "Gulf of Guinea Maritime Institute"
   },
-  "footer": {
-    "copyright": "© 2025 GoGMI · Gulf of Guinea Maritime Institute. Todos os direitos reservados.",
-    "backToHome": "Voltar ao Início"
+  "related": {
+    "label": "Consulte também os nossos",
+    "link": "Termos de Serviço"
   }
 }

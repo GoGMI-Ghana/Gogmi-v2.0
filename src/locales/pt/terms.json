@@ -1,10 +1,12 @@
 {
   "hero": {
-    "backToHome": "Voltar ao Início",
     "badge": "Legal",
     "title": "Termos de Serviço",
     "updated": "Última atualização: junho de 2025",
     "orgName": "Gulf of Guinea Maritime Institute (GoGMI)"
+  },
+  "toc": {
+    "heading": "Índice"
   },
   "sections": [
     {
@@ -40,10 +42,22 @@
       "title": "Associação e Registo",
       "intro": "Ao registar-se para a associação ou para programas de formação:",
       "bullets": [
-        { "label": "Elegibilidade", "text": "Deve ter, pelo menos, 18 anos de idade e fornecer informações pessoais exatas." },
-        { "label": "Quotas de associação", "text": "Não são reembolsáveis, salvo indicação em contrário nos termos específicos do programa." },
-        { "label": "Encerramento de contas", "text": "O GoGMI reserva-se o direito de suspender ou encerrar contas que violem estes termos." },
-        { "label": "Acesso", "text": "Os recursos exclusivos para associados destinam-se apenas a associados registados e não podem ser partilhados com terceiros." }
+        {
+          "label": "Elegibilidade",
+          "text": "Deve ter, pelo menos, 18 anos de idade e fornecer informações pessoais exatas."
+        },
+        {
+          "label": "Quotas de associação",
+          "text": "Não são reembolsáveis, salvo indicação em contrário nos termos específicos do programa."
+        },
+        {
+          "label": "Encerramento de contas",
+          "text": "O GoGMI reserva-se o direito de suspender ou encerrar contas que violem estes termos."
+        },
+        {
+          "label": "Acesso",
+          "text": "Os recursos exclusivos para associados destinam-se apenas a associados registados e não podem ser partilhados com terceiros."
+        }
       ]
     },
     {
@@ -77,8 +91,8 @@
       "content": "Se tiver alguma questão ou preocupação relativamente a estes Termos de Serviço, contacte-nos através de info@gogmi.org.gh ou do formulário de contacto no nosso site."
     }
   ],
-  "contact": {
-    "heading": "Tem dúvidas sobre estes termos?",
-    "body": "Teremos todo o gosto em esclarecer o que for necessário. Contacte-nos diretamente."
+  "related": {
+    "label": "Consulte também a nossa",
+    "link": "Política de Privacidade de Dados"
   }
 }

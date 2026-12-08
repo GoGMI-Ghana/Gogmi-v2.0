@@ -1,10 +1,12 @@
 {
   "hero": {
-    "backToHome": "Volver al inicio",
     "badge": "Legal",
     "title": "Términos de Servicio",
     "updated": "Última actualización: junio de 2025",
     "orgName": "Instituto Marítimo del Golfo de Guinea (GoGMI)"
+  },
+  "toc": {
+    "heading": "Índice"
   },
   "sections": [
     {
@@ -40,10 +42,22 @@
       "title": "Afiliación y Registro",
       "intro": "Al registrarse para la afiliación o los programas de formación:",
       "bullets": [
-        { "label": "Elegibilidad", "text": "Debe tener al menos 18 años de edad y proporcionar información personal precisa." },
-        { "label": "Cuotas de afiliación", "text": "No son reembolsables, salvo que se indique lo contrario en las condiciones específicas del programa." },
-        { "label": "Cancelación de cuenta", "text": "El GoGMI se reserva el derecho de suspender o cancelar las cuentas que incumplan estos términos." },
-        { "label": "Acceso", "text": "Los recursos exclusivos para miembros están destinados únicamente a miembros registrados y no pueden compartirse con terceros." }
+        {
+          "label": "Elegibilidad",
+          "text": "Debe tener al menos 18 años de edad y proporcionar información personal precisa."
+        },
+        {
+          "label": "Cuotas de afiliación",
+          "text": "No son reembolsables, salvo que se indique lo contrario en las condiciones específicas del programa."
+        },
+        {
+          "label": "Cancelación de cuenta",
+          "text": "El GoGMI se reserva el derecho de suspender o cancelar las cuentas que incumplan estos términos."
+        },
+        {
+          "label": "Acceso",
+          "text": "Los recursos exclusivos para miembros están destinados únicamente a miembros registrados y no pueden compartirse con terceros."
+        }
       ]
     },
     {
@@ -77,8 +91,8 @@
       "content": "Si tiene alguna pregunta o inquietud respecto de estos Términos de Servicio, comuníquese con nosotros a través de info@gogmi.org.gh o mediante el formulario de contacto de nuestro sitio web."
     }
   ],
-  "contact": {
-    "heading": "¿Tiene preguntas sobre estos términos?",
-    "body": "Con gusto le ayudamos a aclarar cualquier duda. Contáctenos directamente."
+  "related": {
+    "label": "Consulte también nuestra",
+    "link": "Política de privacidad de datos"
   }
 }

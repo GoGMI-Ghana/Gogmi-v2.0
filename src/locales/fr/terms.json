@@ -1,10 +1,12 @@
 {
   "hero": {
-    "backToHome": "Retour à l'accueil",
     "badge": "Mentions légales",
     "title": "Conditions d'utilisation",
     "updated": "Dernière mise à jour : juin 2025",
     "orgName": "Institut Maritime du Golfe de Guinée (GoGMI)"
+  },
+  "toc": {
+    "heading": "Sommaire"
   },
   "sections": [
     {
@@ -40,10 +42,22 @@
       "title": "Adhésion et inscription",
       "intro": "Lors de l'inscription à l'adhésion ou aux programmes de formation :",
       "bullets": [
-        { "label": "Admissibilité", "text": "Vous devez être âgé d'au moins 18 ans et fournir des informations personnelles exactes." },
-        { "label": "Frais d'adhésion", "text": "Ne sont pas remboursables, sauf indication contraire dans les conditions spécifiques du programme." },
-        { "label": "Résiliation de compte", "text": "Le GoGMI se réserve le droit de suspendre ou de résilier tout compte enfreignant les présentes conditions." },
-        { "label": "Accès", "text": "Les ressources réservées aux membres sont destinées exclusivement aux membres inscrits et ne peuvent être partagées avec des tiers." }
+        {
+          "label": "Admissibilité",
+          "text": "Vous devez être âgé d'au moins 18 ans et fournir des informations personnelles exactes."
+        },
+        {
+          "label": "Frais d'adhésion",
+          "text": "Ne sont pas remboursables, sauf indication contraire dans les conditions spécifiques du programme."
+        },
+        {
+          "label": "Résiliation de compte",
+          "text": "Le GoGMI se réserve le droit de suspendre ou de résilier tout compte enfreignant les présentes conditions."
+        },
+        {
+          "label": "Accès",
+          "text": "Les ressources réservées aux membres sont destinées exclusivement aux membres inscrits et ne peuvent être partagées avec des tiers."
+        }
       ]
     },
     {
@@ -77,8 +91,8 @@
       "content": "Si vous avez des questions ou des préoccupations concernant les présentes Conditions d'utilisation, veuillez nous contacter à l'adresse info@gogmi.org.gh ou via le formulaire de contact de notre site web."
     }
   ],
-  "contact": {
-    "heading": "Des questions sur ces conditions ?",
-    "body": "Nous serons heureux de vous apporter des précisions. Contactez-nous directement."
+  "related": {
+    "label": "Voir aussi notre",
+    "link": "Politique de confidentialité des données"
   }
 }

@@ -1,14 +1,12 @@
 {
   "hero": {
-    "backToHome": "Retour à l'accueil",
-    "badge": "Document légal",
+    "badge": "Mentions légales",
     "title": "Politique de confidentialité des données",
     "orgLine": "Institut Maritime du Golfe de Guinée · Conforme au Data Protection Act, 2012 (Act 843) du Ghana",
     "updated": "Dernière mise à jour : 2025"
   },
   "toc": {
-    "heading": "Sommaire",
-    "contact": "Coordonnées"
+    "heading": "Sommaire"
   },
   "sections": [
     {
@@ -26,10 +24,22 @@
       "title": "Fondement juridique du traitement",
       "intro": "Nous collectons et traitons les données personnelles sur les bases juridiques suivantes :",
       "bullets": [
-        { "label": "Consentement", "text": "Lorsque vous donnez une autorisation claire de traiter vos données." },
-        { "label": "Nécessité contractuelle", "text": "Pour exécuter notre accord avec vous (par exemple, l'inscription à un cours)." },
-        { "label": "Obligation légale", "text": "Pour nous conformer aux exigences légales ou réglementaires." },
-        { "label": "Intérêt légitime", "text": "Pour améliorer nos services, gérer nos activités ou assurer la sécurité." }
+        {
+          "label": "Consentement",
+          "text": "Lorsque vous donnez une autorisation claire de traiter vos données."
+        },
+        {
+          "label": "Nécessité contractuelle",
+          "text": "Pour exécuter notre accord avec vous (par exemple, l'inscription à un cours)."
+        },
+        {
+          "label": "Obligation légale",
+          "text": "Pour nous conformer aux exigences légales ou réglementaires."
+        },
+        {
+          "label": "Intérêt légitime",
+          "text": "Pour améliorer nos services, gérer nos activités ou assurer la sécurité."
+        }
       ]
     },
     {
@@ -37,12 +47,30 @@
       "title": "Types de données collectées",
       "intro": "Nous pouvons collecter les types de données suivants :",
       "bullets": [
-        { "label": "Données d'identification personnelle", "text": "Nom, date de naissance, sexe, nationalité." },
-        { "label": "Coordonnées", "text": "Adresse e-mail, numéro de téléphone, adresse postale." },
-        { "label": "Informations professionnelles", "text": "Organisation, fonction, poste occupé." },
-        { "label": "Données relatives aux cours", "text": "Détails d'inscription, présence, statut de certification." },
-        { "label": "Contenus multimédias", "text": "Photographies, enregistrements vidéo/audio réalisés avec votre consentement." },
-        { "label": "Données techniques", "text": "Adresses IP, types de navigateurs (lors de l'utilisation de notre site web)." }
+        {
+          "label": "Données d'identification personnelle",
+          "text": "Nom, date de naissance, sexe, nationalité."
+        },
+        {
+          "label": "Coordonnées",
+          "text": "Adresse e-mail, numéro de téléphone, adresse postale."
+        },
+        {
+          "label": "Informations professionnelles",
+          "text": "Organisation, fonction, poste occupé."
+        },
+        {
+          "label": "Données relatives aux cours",
+          "text": "Détails d'inscription, présence, statut de certification."
+        },
+        {
+          "label": "Contenus multimédias",
+          "text": "Photographies, enregistrements vidéo/audio réalisés avec votre consentement."
+        },
+        {
+          "label": "Données techniques",
+          "text": "Adresses IP, types de navigateurs (lors de l'utilisation de notre site web)."
+        }
       ]
     },
     {
@@ -121,8 +149,8 @@
     "intro": "Pour toute question, préoccupation ou réclamation concernant cette politique, veuillez nous contacter :",
     "orgName": "Institut Maritime du Golfe de Guinée"
   },
-  "footer": {
-    "copyright": "© 2025 GoGMI · Institut Maritime du Golfe de Guinée. Tous droits réservés.",
-    "backToHome": "Retour à l'accueil"
+  "related": {
+    "label": "Voir aussi nos",
+    "link": "Conditions d’utilisation"
   }
 }
