@@ -1,14 +1,21 @@
 {
-  "heading": "Oups ! Page introuvable",
-  "message": "La page que vous recherchez semble avoir pris le large. Ne vous inquiétez pas, nous allons vous aider à retrouver votre chemin.",
-  "goHome": "Retour à l'accueil",
-  "goBack": "Retour",
-  "popularPages": "Pages populaires",
+  "eyebrow": "Erreur 404",
+  "heading": "Page introuvable",
+  "message": "Si vous avez saisi l’adresse, vérifiez qu’elle est correcte. Si vous l’avez collée, vérifiez que vous avez copié l’adresse entière.",
+  "moved": "La page a peut-être aussi été déplacée ou supprimée. Vous pouvez repartir de la page d’accueil ou utiliser l’un des liens ci-dessous.",
+  "goHome": "Aller à la page d’accueil",
+  "goBack": "Revenir en arrière",
+  "popularPages": "Pages les plus consultées",
   "links": {
     "aboutUs": "À propos",
-    "services": "Services",
-    "contact": "Contact"
+    "services": "Nos services",
+    "resources": "Ressources",
+    "blog": "Actualités et blog",
+    "membership": "Adhésion",
+    "contact": "Nous contacter"
   },
-  "supportPrompt": "Vous ne trouvez toujours pas ce que vous cherchez ?",
-  "contactSupport": "Contactez notre équipe d'assistance"
+  "supportPrompt": "Vous ne trouvez toujours pas ce qu’il vous faut ?",
+  "supportBody": "Parcourez toutes les pages du site, ou dites-nous ce que vous cherchiez et nous vous y orienterons.",
+  "sitemap": "Voir le plan du site",
+  "contactSupport": "Nous contacter"
 }

@@ -1,14 +1,21 @@
 {
-  "heading": "Oops! Page Not Found",
-  "message": "The page you're looking for seems to have sailed away. Don't worry, we'll help you navigate back to safe waters.",
-  "goHome": "Go Home",
-  "goBack": "Go Back",
-  "popularPages": "Popular Pages",
+  "eyebrow": "Error 404",
+  "heading": "Page not found",
+  "message": "If you typed the web address, check it is correct. If you pasted it, check you copied the whole address.",
+  "moved": "The page may also have been moved or removed. You can start again from the homepage or use one of the links below.",
+  "goHome": "Go to the homepage",
+  "goBack": "Go back",
+  "popularPages": "Popular pages",
   "links": {
-    "aboutUs": "About Us",
-    "services": "Services",
-    "contact": "Contact"
+    "aboutUs": "About us",
+    "services": "Our services",
+    "resources": "Resources",
+    "blog": "News and blog",
+    "membership": "Membership",
+    "contact": "Contact us"
   },
-  "supportPrompt": "Still can't find what you're looking for?",
-  "contactSupport": "Contact Our Support Team"
+  "supportPrompt": "Still can’t find what you need?",
+  "supportBody": "Browse every page on the site, or tell us what you were looking for and we will point you to it.",
+  "sitemap": "View the sitemap",
+  "contactSupport": "Contact us"
 }

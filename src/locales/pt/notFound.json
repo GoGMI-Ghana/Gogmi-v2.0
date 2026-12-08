@@ -1,14 +1,21 @@
 {
-  "heading": "Ups! Página Não Encontrada",
-  "message": "A página que procura parece ter zarpado. Não se preocupe, ajudamo-lo a navegar de volta para águas seguras.",
-  "goHome": "Ir para o Início",
-  "goBack": "Voltar",
-  "popularPages": "Páginas Populares",
+  "eyebrow": "Erro 404",
+  "heading": "Página não encontrada",
+  "message": "Se escreveu o endereço, verifique se está correto. Se o colou, verifique se copiou o endereço completo.",
+  "moved": "A página também pode ter sido movida ou removida. Pode recomeçar a partir da página inicial ou usar uma das ligações abaixo.",
+  "goHome": "Ir para a página inicial",
+  "goBack": "Voltar atrás",
+  "popularPages": "Páginas mais visitadas",
   "links": {
-    "aboutUs": "Sobre Nós",
-    "services": "Serviços",
-    "contact": "Contacto"
+    "aboutUs": "Sobre nós",
+    "services": "Os nossos serviços",
+    "resources": "Recursos",
+    "blog": "Notícias e blogue",
+    "membership": "Adesão",
+    "contact": "Contacte-nos"
   },
-  "supportPrompt": "Ainda não encontrou o que procurava?",
-  "contactSupport": "Contacte a Nossa Equipa de Apoio"
+  "supportPrompt": "Ainda não encontrou o que precisa?",
+  "supportBody": "Consulte todas as páginas do site ou diga-nos o que procurava e indicamos-lhe onde está.",
+  "sitemap": "Ver o mapa do site",
+  "contactSupport": "Contacte-nos"
 }
