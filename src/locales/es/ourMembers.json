@@ -5,9 +5,23 @@
     "subtitle": "Los miembros del GoGMI provienen de gobiernos, armadas, el ámbito académico y la industria, en la región y más allá."
   },
   "search": {
-    "placeholder": "Buscar por nombre, organización o país"
+    "label": "Buscar miembros",
+    "placeholder": "Nombre, cargo, organización o país",
+    "clear": "Borrar búsqueda"
   },
-  "cta": "Únase a ellos",
+  "loading": "Cargando miembros…",
+  "table": {
+    "caption": "Miembros de GoGMI",
+    "name": "Nombre",
+    "position": "Cargo",
+    "organization": "Organización",
+    "country": "País"
+  },
+  "cta": "Hágase miembro",
+  "join": {
+    "heading": "Únase a ellos",
+    "body": "La membresía le conecta con profesionales e instituciones marítimas de todo el golfo de Guinea y le da acceso a nuestras investigaciones, eventos y formaciones."
+  },
   "errors": {
     "loadFailed": "No se pudieron cargar los miembros.",
     "connectionFailed": "No se pudo conectar con el servidor. Inténtelo de nuevo más tarde."
@@ -17,5 +31,7 @@
     "noResults": "Ningún miembro coincide con su búsqueda."
   },
   "resultsCount_one": "{{count}} miembro",
-  "resultsCount_other": "{{count}} miembros"
+  "resultsCount_other": "{{count}} miembros",
+  "resultsShowing_one": "Mostrando {{shown}} de {{count}} miembro",
+  "resultsShowing_other": "Mostrando {{shown}} de {{count}} miembros"
 }

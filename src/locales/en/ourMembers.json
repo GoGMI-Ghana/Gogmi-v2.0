@@ -5,9 +5,23 @@
     "subtitle": "GoGMI members span government, navies, academia, and industry across the region and beyond."
   },
   "search": {
-    "placeholder": "Search by name, organization, or country"
+    "label": "Search members",
+    "placeholder": "Name, position, organisation or country",
+    "clear": "Clear search"
   },
-  "cta": "Join Them",
+  "loading": "Loading members…",
+  "table": {
+    "caption": "GoGMI members",
+    "name": "Name",
+    "position": "Position",
+    "organization": "Organisation",
+    "country": "Country"
+  },
+  "cta": "Become a member",
+  "join": {
+    "heading": "Join them",
+    "body": "Membership connects you with maritime professionals and institutions across the Gulf of Guinea, and gives you access to our research, events and training."
+  },
   "errors": {
     "loadFailed": "Could not load members.",
     "connectionFailed": "Unable to connect to the server. Please try again later."
@@ -17,5 +31,7 @@
     "noResults": "No members match your search."
   },
   "resultsCount_one": "{{count}} member",
-  "resultsCount_other": "{{count}} members"
+  "resultsCount_other": "{{count}} members",
+  "resultsShowing_one": "Showing {{shown}} of {{count}} member",
+  "resultsShowing_other": "Showing {{shown}} of {{count}} members"
 }

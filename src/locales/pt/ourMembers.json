@@ -5,9 +5,23 @@
     "subtitle": "Os associados do GoGMI abrangem o governo, as marinhas, o meio académico e o setor empresarial, na região e além."
   },
   "search": {
-    "placeholder": "Pesquisar por nome, organização ou país"
+    "label": "Pesquisar associados",
+    "placeholder": "Nome, cargo, organização ou país",
+    "clear": "Limpar pesquisa"
   },
-  "cta": "Junte-se a Eles",
+  "loading": "A carregar associados…",
+  "table": {
+    "caption": "Associados da GoGMI",
+    "name": "Nome",
+    "position": "Cargo",
+    "organization": "Organização",
+    "country": "País"
+  },
+  "cta": "Torne-se membro",
+  "join": {
+    "heading": "Junte-se a eles",
+    "body": "A adesão liga-o a profissionais e instituições marítimas de todo o Golfo da Guiné e dá-lhe acesso às nossas investigações, eventos e formações."
+  },
   "errors": {
     "loadFailed": "Não foi possível carregar os associados.",
     "connectionFailed": "Não foi possível ligar ao servidor. Tente novamente mais tarde."
@@ -17,5 +31,7 @@
     "noResults": "Nenhum associado corresponde à sua pesquisa."
   },
   "resultsCount_one": "{{count}} associado",
-  "resultsCount_other": "{{count}} associados"
+  "resultsCount_other": "{{count}} associados",
+  "resultsShowing_one": "A mostrar {{shown}} de {{count}} associado",
+  "resultsShowing_other": "A mostrar {{shown}} de {{count}} associados"
 }
