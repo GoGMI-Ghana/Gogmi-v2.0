@@ -1,192 +1,147 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, CheckCircle, Globe, Quote } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { Container, Button } from '../ui/Editorial';
 
-const FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+/*
+  Green Maritime Africa Coalition (GMAC) in the editorial style. The old
+  hero "photo" was the text-heavy meeting flyer under a navy overlay, so
+  the page opens with a plain header and key facts, and the flyer is shown
+  in full beside the overview. The focus areas sit on a navy band and the
+  launch highlights are set beside the guest's quote.
+*/
 
 const GMAC = () => {
   const { t } = useTranslation('gmac');
+  const h2 = 'heading-display text-[2rem] md:text-[2.5rem]';
+
+  const facts = t('facts', { returnObjects: true });
   const highlights = t('highlights', { returnObjects: true });
   const focusAreas = t('focusAreas', { returnObjects: true });
+
   return (
-    <div className="w-full min-h-screen" style={{ fontFamily: FONT, backgroundColor: '#F9FAFB' }}>
-
-      {/* HERO */}
-      <section className="relative py-24 md:py-40 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: 'url(/gmacpic.jpg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(19,37,82,0.95) 0%, rgba(19,37,82,0.80) 100%)' }} />
-
-        <div className="container mx-auto max-w-7xl px-6 relative z-10">
-          <Link
-            to="/secretariat"
-            className="inline-flex items-center gap-2 text-sm mb-10 opacity-70 hover:opacity-100 transition-opacity"
-            style={{ color: 'white' }}
-          >
-            <ArrowLeft className="w-4 h-4" />
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <Link to="/secretariat" className="link-editorial focus-ring inline-flex items-center gap-2 text-sm">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t('hero.backLink')}
           </Link>
+          <p className="mt-8 text-sm font-semibold text-rust">{t('hero.badge')}</p>
+          <h1 className="heading-display mt-3 max-w-4xl text-[2.5rem] md:text-[3.5rem]">{t('hero.title')}</h1>
+          <p className="prose-lead mt-6 max-w-3xl">{t('hero.theme')}</p>
+        </Container>
+      </header>
 
-          <div
-            className="inline-flex items-center gap-3 px-4 py-2 rounded-full border mb-6"
-            style={{ backgroundColor: 'rgba(142,52,0,0.2)', borderColor: 'rgba(142,52,0,0.4)' }}
-          >
-            <Globe className="w-4 h-4" style={{ color: '#8E3400' }} />
-            <span className="text-xs uppercase tracking-wider font-bold" style={{ color: '#8E3400' }}>
-              {t('hero.badge')}
-            </span>
-          </div>
+      {/* Key facts */}
+      <div className="border-b border-line">
+        <Container>
+          <dl className="grid sm:grid-cols-3">
+            {facts.map((f) => (
+              <div
+                key={f.label}
+                className="border-line py-5 max-sm:border-b max-sm:last:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0"
+              >
+                <dt className="text-sm text-muted">{f.label}</dt>
+                <dd className="mt-1 font-display font-bold text-ink">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6" style={{ letterSpacing: '-0.02em', lineHeight: 1.05 }}>
-            {t('hero.titleLine1')}<br />{t('hero.titleLine2')}
-          </h1>
-
-          <p className="text-lg md:text-xl font-semibold mb-4 uppercase tracking-wide" style={{ color: '#8E3400' }}>
-            {t('hero.theme')}
-          </p>
-
-          <div className="flex flex-wrap gap-4 mt-6">
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold" style={{ backgroundColor: 'rgba(255,255,255,0.12)', color: 'white' }}>
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#8E3400' }} />
-              {t('hero.date')}
-            </div>
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold" style={{ backgroundColor: 'rgba(255,255,255,0.12)', color: 'white' }}>
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#8E3400' }} />
-              {t('hero.stakeholders')}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* OVERVIEW */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-start">
-            <div>
-              <span className="text-xs uppercase tracking-widest font-bold block mb-4" style={{ color: '#8E3400' }}>
-                {t('overview.eyebrow')}
-              </span>
-              <h2 className="text-4xl md:text-5xl font-black mb-8" style={{ color: '#132552', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
-                {t('overview.heading')}
-              </h2>
-              <div className="space-y-5 text-lg leading-relaxed" style={{ color: '#4B5563' }}>
-                <p>
-                  {t('overview.para1')}
-                </p>
-                <p>
-                  {t('overview.para2')}
-                </p>
-                <p>
-                  {t('overview.para3')}
-                </p>
+      {/* Overview, with the meeting flyer */}
+      <section aria-labelledby="gmac-overview" className="py-16 md:py-24">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="text-sm font-semibold text-rust">{t('overview.eyebrow')}</p>
+              <h2 id="gmac-overview" className={`${h2} mt-2`}>{t('overview.heading')}</h2>
+              <div className="mt-6 space-y-5 text-lg leading-relaxed">
+                <p className="prose-lead">{t('overview.para1')}</p>
+                <p>{t('overview.para2')}</p>
+                <p>{t('overview.para3')}</p>
               </div>
             </div>
-
-            <div>
+            <figure className="lg:col-span-5">
               <img
                 src="/gmacpic.jpg"
                 alt={t('overview.imageAlt')}
-                className="w-full h-auto rounded-2xl shadow-lg object-cover"
+                loading="lazy"
+                className="w-full max-w-[440px] border border-line"
               />
-            </div>
+              <figcaption className="mt-2 text-sm text-muted">{t('overview.imageCaption')}</figcaption>
+            </figure>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* KEY HIGHLIGHTS */}
-      <section className="py-20 md:py-28" style={{ backgroundColor: '#132552' }}>
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="text-center mb-14">
-            <span className="text-xs uppercase tracking-widest font-bold block mb-3" style={{ color: '#8E3400' }}>
-              {t('highlightsSection.eyebrow')}
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-4" style={{ letterSpacing: '-0.01em' }}>
-              {t('highlightsSection.heading')}
-            </h2>
+      {/* Areas of strategic focus */}
+      <section aria-labelledby="gmac-focus" className="bg-ink py-16 text-white md:py-24">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold text-sand">{t('focusSection.eyebrow')}</p>
+            <h2 id="gmac-focus" className={`${h2} mt-2 !text-white`}>{t('focusSection.heading')}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-on-dark">{t('focusSection.subtitle')}</p>
           </div>
-
-          <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {highlights.map((item, i) => (
-              <div key={i} className="rounded-2xl p-8 flex gap-5 items-start" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}>
-                <CheckCircle className="w-6 h-6 flex-shrink-0 mt-0.5" style={{ color: '#8E3400' }} />
-                <p className="text-base leading-relaxed text-white">{item}</p>
+          <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {focusAreas.map((area) => (
+              <div key={area.label} className="border-t-2 border-white/40 pt-5">
+                <h3 className="font-display text-[1.25rem] font-bold text-white">{area.label}</h3>
+                <p className="mt-3 leading-relaxed text-on-dark">{area.desc}</p>
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* STRATEGIC FOCUS */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto max-w-7xl px-6">
-          <div className="text-center mb-14">
-            <span className="text-xs uppercase tracking-widest font-bold block mb-3" style={{ color: '#8E3400' }}>
-              {t('focusSection.eyebrow')}
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black mb-4" style={{ color: '#132552', letterSpacing: '-0.01em' }}>
-              {t('focusSection.heading')}
-            </h2>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-              {t('focusSection.subtitle')}
-            </p>
+      {/* The launch: highlights and a guest's words */}
+      <section aria-labelledby="gmac-launch" className="py-16 md:py-24">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="text-sm font-semibold text-rust">{t('highlightsSection.eyebrow')}</p>
+              <h2 id="gmac-launch" className={`${h2} mt-2`}>{t('highlightsSection.heading')}</h2>
+              <ul className="mt-8 border-t-2 border-ink">
+                {highlights.map((item) => (
+                  <li key={item} className="flex gap-3 border-b border-line py-4 text-lg leading-relaxed">
+                    <span className="mt-[0.7rem] h-2 w-2 flex-shrink-0 bg-rust" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure className="lg:col-span-7">
+              <blockquote className="border-l-4 border-rust pl-6">
+                <p className="font-display text-[1.25rem] leading-relaxed text-ink md:text-[1.4375rem]">
+                  “{t('testimonial.quote')}”
+                </p>
+              </blockquote>
+              <figcaption className="mt-6 pl-7">
+                <p className="font-semibold text-ink">{t('testimonial.name')}</p>
+                <p className="mt-1 leading-relaxed text-muted">{t('testimonial.title')}</p>
+              </figcaption>
+            </figure>
           </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {focusAreas.map((area, i) => (
-              <div key={i} className="rounded-2xl p-8 border border-gray-100 shadow-sm">
-                <div className="w-10 h-1 rounded-full mb-5" style={{ backgroundColor: '#8E3400' }} />
-                <h3 className="text-xl font-bold mb-3" style={{ color: '#132552' }}>{area.label}</h3>
-                <p className="text-base leading-relaxed" style={{ color: '#4B5563' }}>{area.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        </Container>
       </section>
 
-      {/* TESTIMONIAL */}
-      <section className="py-20 md:py-28" style={{ backgroundColor: '#F9FAFB' }}>
-        <div className="container mx-auto max-w-4xl px-6">
-          <div className="rounded-3xl p-12 md:p-16 text-center" style={{ backgroundColor: '#132552' }}>
-            <Quote className="w-12 h-12 mx-auto mb-8 opacity-40 text-white" />
-            <blockquote className="text-xl md:text-2xl font-medium leading-relaxed text-white mb-10" style={{ fontStyle: 'italic' }}>
-              "{t('testimonial.quote')}"
-            </blockquote>
-            <div>
-              <div className="text-base font-bold text-white">{t('testimonial.name')}</div>
-              <div className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                {t('testimonial.title')}
-              </div>
+      {/* Closing band */}
+      <section className="bg-ink py-16 text-white md:py-20">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <h2 className="heading-display !text-white text-[2rem] md:text-[2.75rem]">{t('cta.heading')}</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-on-dark">{t('cta.subtitle')}</p>
+            </div>
+            <div className="flex md:col-span-4 md:justify-end">
+              <Button to="/contact" variant="onDark">{t('cta.button')}</Button>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
-
-      {/* CTA */}
-      <section className="py-20 md:py-28" style={{ backgroundColor: '#132552' }}>
-        <div className="container mx-auto max-w-5xl px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6" style={{ letterSpacing: '-0.02em' }}>
-            {t('cta.headingLine1')}<br />{t('cta.headingLine2')}
-          </h2>
-          <p className="text-xl mb-10 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.75)' }}>
-            {t('cta.subtitle')}
-          </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-10 py-5 rounded-2xl text-lg font-bold transition-all hover:scale-105 shadow-xl"
-            style={{ backgroundColor: '#8E3400', color: 'white' }}
-          >
-            {t('cta.button')}
-          </Link>
-        </div>
-      </section>
-
     </div>
   );
 };
