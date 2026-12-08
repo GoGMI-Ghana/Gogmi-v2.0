@@ -1,34 +1,72 @@
 {
   "header": {
-    "badge": "Identidade da Marca",
-    "title": "A Nossa Marca",
-    "subtitle": "Logótipo, cores e tipografia que representam o Gulf of Guinea Maritime Institute."
+    "badge": "Identidade de marca",
+    "title": "A nossa marca",
+    "subtitle": "O logótipo, as cores e o tipo de letra do Instituto Marítimo do Golfo da Guiné, para parceiros, comunicação social e quem produza materiais connosco."
   },
   "logo": {
     "heading": "Logótipo",
-    "altLight": "Logótipo do GoGMI sobre fundo claro",
-    "altDark": "Logótipo do GoGMI sobre fundo escuro",
-    "downloadButton": "Descarregar Logótipo (PNG)"
+    "intro": "Utilize o logótipo a cores sobre fundos brancos ou claros, ou sobre o azul-marinho da marca. Deixe espaço livre à sua volta e não o deforme, recolora nem recorte.",
+    "altLight": "Logótipo da GoGMI sobre fundo branco",
+    "altDark": "Logótipo da GoGMI sobre fundo azul-marinho",
+    "onLight": "Sobre fundos brancos ou claros",
+    "onDark": "Sobre o azul-marinho da marca",
+    "downloadButton": "Descarregar o logótipo (PNG)"
   },
   "colors": {
     "heading": "Cores",
-    "subtitle": "Clique numa amostra para copiar o respetivo código hexadecimal.",
-    "copied": "Copiado!",
+    "subtitle": "As cores utilizadas no website e nas publicações da GoGMI.",
+    "copy": "Copiar",
+    "copied": "Copiado",
     "items": [
-      { "name": "Azul-Marinho Primário", "usage": "Cabeçalhos, navegação, texto principal" },
-      { "name": "Ferrugem de Destaque", "usage": "Botões, realces, chamadas para ação" },
-      { "name": "Branco-Sujo", "usage": "Fundos, superfícies claras" },
-      { "name": "Ardósia Escura", "usage": "Texto de corpo sobre fundos claros" }
+      {
+        "name": "Azul-marinho",
+        "usage": "Títulos, navegação, botões principais e secções escuras"
+      },
+      {
+        "name": "Ferrugem",
+        "usage": "Ligações, destaques e acentos"
+      },
+      {
+        "name": "Papel",
+        "usage": "Branco-sujo quente para cabeçalhos de página e secções claras"
+      },
+      {
+        "name": "Texto",
+        "usage": "Texto corrido sobre fundos claros"
+      },
+      {
+        "name": "Areia",
+        "usage": "Acento apenas sobre fundos azul-marinho"
+      }
     ]
   },
   "typography": {
-    "heading": "Tipografia",
-    "label": "Tipo de Letra Primário",
-    "description": "Utilizado em todo o site para títulos e texto de corpo, em pesos Bold (700) e Semibold (600) para títulos, e Regular (400) para texto de corpo."
+    "heading": "Tipo de letra",
+    "description": "A Public Sans é utilizada em todos os títulos e no texto. É gratuita e pode ser descarregada no Google Fonts.",
+    "link": "Public Sans no Google Fonts",
+    "newTab": "(abre num novo separador)",
+    "weights": [
+      {
+        "label": "Negrito",
+        "weight": "700",
+        "sample": "Títulos e cabeçalhos"
+      },
+      {
+        "label": "Seminegrito",
+        "weight": "600",
+        "sample": "Etiquetas, ligações e botões"
+      },
+      {
+        "label": "Normal",
+        "weight": "400",
+        "sample": "Texto corrido e descrições"
+      }
+    ]
   },
   "brandKit": {
-    "heading": "Kit de Marca Completo",
-    "description": "Descarregue as diretrizes de marca completas do GoGMI, incluindo variações do logótipo, paleta de cores e regras de utilização.",
-    "downloadButton": "Descarregar Kit de Marca"
+    "heading": "Precisa de outros formatos?",
+    "description": "Para logótipos vetoriais, variantes do logótipo ou ajuda para usar a marca numa publicação ou evento conjunto, contacte a nossa equipa de comunicação.",
+    "button": "Pedir recursos da marca"
   }
 }

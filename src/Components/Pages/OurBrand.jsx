@@ -1,165 +1,179 @@
 import React, { useState } from 'react';
-import { Palette, Download, Check, Copy, Type } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Download } from 'lucide-react';
+import { Container, Button } from '../ui/Editorial';
 
-const BRAND_COLOR_HEXES = ['#132552', '#8E3400', '#F5F7FA', '#1F2933'];
+/*
+  Our Brand in the editorial style, written as a short reference sheet:
+  the logo on light and dark grounds with the full-size file to download,
+  the colours the site actually uses (from the design tokens in
+  src/index.css) with copyable hex codes, and the typeface. The old
+  "Download Brand Kit" button pointed at a PDF that does not exist, so the
+  closing band now asks people to request other formats by email.
+*/
 
-const ColorSwatch = ({ color }) => {
-  const { t } = useTranslation('ourBrand');
+// Same values as the tokens in src/index.css, in the order of colors.items
+const COLOR_HEXES = ['#132552', '#8E3400', '#F6F4EF', '#1F2933', '#D7C39A'];
+
+const LOGO = { display: '/GoGMI-logo-480.png', file: '/GoGMI_PNG.png', size: '5812 × 5812 px, 2.8 MB' };
+
+const ColorRow = ({ color, t }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = async () => {
+  // The Clipboard API can be refused (older browsers, unfocused pages), so
+  // fall back to copying from a temporary text field.
+  const copy = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(color.hex);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      ok = true;
     } catch {
-      // clipboard unavailable — ignore
+      const field = document.createElement('textarea');
+      field.value = color.hex;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      field.remove();
+    }
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     }
   };
 
   return (
-    <button
-      onClick={handleCopy}
-      className="text-left bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all group"
-    >
-      <div className="h-24 w-full" style={{ backgroundColor: color.hex }} />
-      <div className="p-5">
-        <div className="flex items-center justify-between">
-          <h3 className="font-bold" style={{ color: '#132552' }}>{color.name}</h3>
-          {copied ? (
-            <Check className="w-4 h-4 text-emerald-600" />
-          ) : (
-            <Copy className="w-4 h-4 text-gray-300 group-hover:text-gray-500" />
-          )}
-        </div>
-        <p className="text-sm font-mono text-gray-500 mt-1">{copied ? t('colors.copied') : color.hex}</p>
-        <p className="text-sm text-gray-600 mt-2">{color.usage}</p>
+    <li className="grid grid-cols-[4rem_1fr] items-start gap-x-5 gap-y-1 border-b border-line py-5 md:grid-cols-12 md:items-center md:gap-8">
+      <span
+        className="row-span-3 h-16 w-16 border border-line md:col-span-1 md:row-span-1 md:h-14 md:w-full"
+        style={{ backgroundColor: color.hex }}
+        aria-hidden="true"
+      />
+      <p className="font-display text-[1.125rem] font-bold text-ink md:col-span-3">{color.name}</p>
+      <div className="flex items-center gap-3 md:col-span-3">
+        <code className="font-mono text-[0.9375rem] text-text">{color.hex}</code>
+        <button
+          type="button"
+          onClick={copy}
+          className="link-editorial focus-ring text-sm"
+        >
+          {t('colors.copy')}<span className="sr-only"> {color.hex}</span>
+        </button>
+        <span className="text-sm text-success" aria-live="polite">{copied ? t('colors.copied') : ''}</span>
       </div>
-    </button>
+      <p className="leading-relaxed text-muted md:col-span-5">{color.usage}</p>
+    </li>
   );
 };
 
 const OurBrand = () => {
   const { t } = useTranslation('ourBrand');
-  const BRAND_COLORS = t('colors.items', { returnObjects: true }).map((item, idx) => ({
-    ...item,
-    hex: BRAND_COLOR_HEXES[idx],
-  }));
-
-  const handleLogoDownload = () => {
-    const l = document.createElement('a');
-    l.href = '/GoGMI_PNG.png';
-    l.download = 'GoGMI-Logo.png';
-    l.target = '_blank';
-    document.body.appendChild(l);
-    l.click();
-    document.body.removeChild(l);
-  };
-
-  const handleBrandKitDownload = () => {
-    const l = document.createElement('a');
-    l.href = '/resources/pdfs/GoGMI-Brand-Kit.pdf';
-    l.download = 'GoGMI-Brand-Kit.pdf';
-    l.target = '_blank';
-    document.body.appendChild(l);
-    l.click();
-    document.body.removeChild(l);
-  };
+  const h2 = 'heading-display text-[2rem] md:text-[2.5rem]';
+  const colors = t('colors.items', { returnObjects: true }).map((c, i) => ({ ...c, hex: COLOR_HEXES[i] }));
+  const weights = t('typography.weights', { returnObjects: true });
 
   return (
-    <div className="min-h-screen bg-gray-50" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="w-full bg-white font-body text-text">
       {/* Header */}
-      <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #132552 0%, #0c1a3d 100%)' }}>
-        <div className="absolute inset-0 opacity-10" style={{
-          backgroundImage: 'radial-gradient(circle at 20% 20%, white 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-        }} />
-        <div className="relative max-w-6xl mx-auto px-6 pt-28 md:pt-36 pb-14 md:pb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/70 text-xs font-semibold uppercase tracking-wider mb-4">
-            <Palette className="w-3.5 h-3.5" />
-            {t('header.badge')}
-          </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white max-w-2xl" style={{ letterSpacing: '-0.02em' }}>
-            {t('header.title')}
-          </h1>
-          <p className="text-white/60 mt-4 max-w-xl text-base sm:text-lg">
-            {t('header.subtitle')}
-          </p>
-        </div>
-      </div>
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <p className="text-sm font-semibold text-rust">{t('header.badge')}</p>
+          <h1 className="heading-display mt-3 max-w-4xl text-[2.5rem] md:text-[3.5rem]">{t('header.title')}</h1>
+          <p className="prose-lead mt-6 max-w-3xl">{t('header.subtitle')}</p>
+        </Container>
+      </header>
 
-      <div className="max-w-6xl mx-auto px-6 pt-12 pb-20 space-y-16">
-        {/* Logo */}
-        <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: '#132552' }}>{t('logo.heading')}</h2>
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 flex items-center justify-center">
-              <img src="/GoGMI_PNG.png" alt={t('logo.altLight')} className="h-24 w-24 object-contain" />
-            </div>
-            <div className="rounded-2xl shadow-sm p-10 flex items-center justify-center" style={{ backgroundColor: '#132552' }}>
-              <img src="/GoGMI_PNG.png" alt={t('logo.altDark')} className="h-24 w-24 object-contain" />
-            </div>
+      {/* Logo */}
+      <section aria-labelledby="brand-logo" className="py-16 md:py-24">
+        <Container>
+          <h2 id="brand-logo" className={h2}>{t('logo.heading')}</h2>
+          <p className="prose-lead mt-4 max-w-3xl">{t('logo.intro')}</p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <figure>
+              <div className="flex aspect-[4/3] items-center justify-center border border-line bg-white">
+                <img src={LOGO.display} alt={t('logo.altLight')} className="h-1/2 w-auto" />
+              </div>
+              <figcaption className="mt-2 text-sm text-muted">{t('logo.onLight')}</figcaption>
+            </figure>
+            <figure>
+              <div className="flex aspect-[4/3] items-center justify-center bg-ink">
+                <img src={LOGO.display} alt={t('logo.altDark')} className="h-1/2 w-auto" />
+              </div>
+              <figcaption className="mt-2 text-sm text-muted">{t('logo.onDark')}</figcaption>
+            </figure>
           </div>
-          <button
-            onClick={handleLogoDownload}
-            className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-sm text-white transition-all hover:scale-105"
-            style={{ backgroundColor: '#8E3400' }}
+          <a
+            href={LOGO.file}
+            download="GoGMI-Logo.png"
+            className="focus-ring mt-8 inline-flex items-center gap-2 rounded-[2px] border-b-2 border-ink-deep bg-ink px-6 py-3 font-semibold text-white transition-colors hover:bg-rust"
           >
-            <Download className="w-4 h-4" />
+            <Download className="h-4 w-4" aria-hidden="true" />
             {t('logo.downloadButton')}
-          </button>
-        </section>
+            <span className="font-normal text-on-dark">({LOGO.size})</span>
+          </a>
+        </Container>
+      </section>
 
-        {/* Colors */}
-        <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: '#132552' }}>{t('colors.heading')}</h2>
-          <p className="text-gray-600 mb-6">{t('colors.subtitle')}</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {BRAND_COLORS.map((color) => (
-              <ColorSwatch key={color.hex} color={color} />
-            ))}
-          </div>
-        </section>
+      {/* Colours */}
+      <section aria-labelledby="brand-colours" className="border-t border-line py-16 md:py-24">
+        <Container>
+          <h2 id="brand-colours" className={h2}>{t('colors.heading')}</h2>
+          <p className="prose-lead mt-4 max-w-3xl">{t('colors.subtitle')}</p>
+          <ul className="mt-10 border-t-2 border-ink">
+            {colors.map((color) => <ColorRow key={color.hex} color={color} t={t} />)}
+          </ul>
+        </Container>
+      </section>
 
-        {/* Typography */}
-        <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: '#132552' }}>{t('typography.heading')}</h2>
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-            <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
-              <Type className="w-4 h-4" />
-              {t('typography.label')}
+      {/* Typography */}
+      <section aria-labelledby="brand-type" className="border-t border-line bg-paper py-16 md:py-24">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2 id="brand-type" className={h2}>{t('typography.heading')}</h2>
+              <p className="mt-4 text-lg leading-relaxed">{t('typography.description')}</p>
+              <a
+                href="https://fonts.google.com/specimen/Public+Sans"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-editorial focus-ring mt-5 inline-block"
+              >
+                {t('typography.link')}<span className="sr-only"> {t('typography.newTab')}</span>
+              </a>
             </div>
-            <p className="text-4xl font-black mb-2" style={{ color: '#132552', fontFamily: "'Inter', sans-serif" }}>
-              Inter
-            </p>
-            <p className="text-gray-600">
-              {t('typography.description')}
-            </p>
+            <div className="lg:col-span-7">
+              <p className="font-display text-[4rem] font-bold leading-none text-ink md:text-[5.5rem]">Public Sans</p>
+              <ul className="mt-8 border-t-2 border-ink">
+                {weights.map((w) => (
+                  <li key={w.weight} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[10rem_1fr] sm:items-baseline sm:gap-6">
+                    <p className="text-sm text-muted">{w.label} · {w.weight}</p>
+                    <p className="font-display text-[1.375rem] text-ink" style={{ fontWeight: Number(w.weight) }}>{w.sample}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </section>
+        </Container>
+      </section>
 
-        {/* Brand Kit */}
-        <section>
-          <div
-            className="rounded-2xl p-8 md:p-10 text-center"
-            style={{ background: 'linear-gradient(135deg, #132552 0%, #0c1a3d 100%)' }}
-          >
-            <h2 className="text-2xl font-bold text-white mb-2">{t('brandKit.heading')}</h2>
-            <p className="text-white/60 mb-6 max-w-lg mx-auto">
-              {t('brandKit.description')}
-            </p>
-            <button
-              onClick={handleBrandKitDownload}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg text-base font-bold transition-all hover:scale-105 shadow-xl border-2 border-white/30 hover:bg-white/10"
-              style={{ color: 'white' }}
-            >
-              <Download className="w-5 h-5" />
-              <span>{t('brandKit.downloadButton')}</span>
-            </button>
+      {/* Other formats */}
+      <section className="bg-ink py-16 text-white md:py-20">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <h2 className="heading-display !text-white text-[2rem] md:text-[2.75rem]">{t('brandKit.heading')}</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-on-dark">{t('brandKit.description')}</p>
+            </div>
+            <div className="flex md:col-span-4 md:justify-end">
+              <Button to={`mailto:info@gogmi.org.gh?subject=${encodeURIComponent('Brand assets request')}`} variant="onDark">
+                {t('brandKit.button')}
+              </Button>
+            </div>
           </div>
-        </section>
-      </div>
+        </Container>
+      </section>
     </div>
   );
 };

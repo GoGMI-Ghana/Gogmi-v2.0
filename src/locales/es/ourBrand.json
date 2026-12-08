@@ -2,33 +2,71 @@
   "header": {
     "badge": "Identidad de marca",
     "title": "Nuestra marca",
-    "subtitle": "Logotipo, colores y tipografía que representan al Instituto Marítimo del Golfo de Guinea."
+    "subtitle": "El logotipo, los colores y la tipografía del Instituto Marítimo del Golfo de Guinea, para socios, medios y cualquier persona que produzca material con nosotros."
   },
   "logo": {
     "heading": "Logotipo",
-    "altLight": "Logotipo de GoGMI sobre fondo claro",
-    "altDark": "Logotipo de GoGMI sobre fondo oscuro",
-    "downloadButton": "Descargar logotipo (PNG)"
+    "intro": "Utilice el logotipo a todo color sobre fondos blancos o claros, o sobre el azul marino de la marca. Deje espacio libre a su alrededor y no lo deforme, cambie de color ni recorte.",
+    "altLight": "Logotipo de GoGMI sobre fondo blanco",
+    "altDark": "Logotipo de GoGMI sobre fondo azul marino",
+    "onLight": "Sobre fondos blancos o claros",
+    "onDark": "Sobre el azul marino de la marca",
+    "downloadButton": "Descargar el logotipo (PNG)"
   },
   "colors": {
     "heading": "Colores",
-    "subtitle": "Haga clic en una muestra para copiar su código hexadecimal.",
-    "copied": "¡Copiado!",
+    "subtitle": "Los colores utilizados en el sitio web y las publicaciones de GoGMI.",
+    "copy": "Copiar",
+    "copied": "Copiado",
     "items": [
-      { "name": "Azul marino principal", "usage": "Encabezados, navegación, texto principal" },
-      { "name": "Óxido de acento", "usage": "Botones, destacados, llamadas a la acción" },
-      { "name": "Blanco roto", "usage": "Fondos, superficies claras" },
-      { "name": "Pizarra oscura", "usage": "Texto de cuerpo sobre fondos claros" }
+      {
+        "name": "Azul marino",
+        "usage": "Títulos, navegación, botones principales y secciones oscuras"
+      },
+      {
+        "name": "Óxido",
+        "usage": "Enlaces, resaltados y acentos"
+      },
+      {
+        "name": "Papel",
+        "usage": "Blanco roto cálido para encabezados de página y secciones claras"
+      },
+      {
+        "name": "Texto",
+        "usage": "Texto principal sobre fondos claros"
+      },
+      {
+        "name": "Arena",
+        "usage": "Acento solo sobre fondos azul marino"
+      }
     ]
   },
   "typography": {
     "heading": "Tipografía",
-    "label": "Tipografía principal",
-    "description": "Se utiliza en todo el sitio para títulos y texto de cuerpo, en los pesos Bold (700) y Semibold (600) para los títulos, y Regular (400) para el texto de cuerpo."
+    "description": "Public Sans se utiliza para todos los títulos y el texto. Es gratuita y se puede descargar en Google Fonts.",
+    "link": "Public Sans en Google Fonts",
+    "newTab": "(se abre en una pestaña nueva)",
+    "weights": [
+      {
+        "label": "Negrita",
+        "weight": "700",
+        "sample": "Títulos y encabezados"
+      },
+      {
+        "label": "Seminegrita",
+        "weight": "600",
+        "sample": "Etiquetas, enlaces y botones"
+      },
+      {
+        "label": "Regular",
+        "weight": "400",
+        "sample": "Texto principal y descripciones"
+      }
+    ]
   },
   "brandKit": {
-    "heading": "Kit de marca completo",
-    "description": "Descargue las directrices de marca completas de GoGMI, incluyendo variaciones del logotipo, paleta de colores y normas de uso.",
-    "downloadButton": "Descargar kit de marca"
+    "heading": "¿Necesita otros formatos?",
+    "description": "Para logotipos vectoriales, variantes del logotipo o ayuda para usar la marca en una publicación o un evento conjunto, contacte con nuestro equipo de comunicación.",
+    "button": "Solicitar recursos de marca"
   }
 }

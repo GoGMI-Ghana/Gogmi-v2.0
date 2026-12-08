@@ -1,34 +1,72 @@
 {
   "header": {
-    "badge": "Brand Identity",
+    "badge": "Brand identity",
     "title": "Our Brand",
-    "subtitle": "Logo, colors, and typography that represent the Gulf of Guinea Maritime Institute."
+    "subtitle": "The logo, colours and typeface of the Gulf of Guinea Maritime Institute, for partners, media and anyone producing material with us."
   },
   "logo": {
     "heading": "Logo",
-    "altLight": "GoGMI Logo on light background",
-    "altDark": "GoGMI Logo on dark background",
-    "downloadButton": "Download Logo (PNG)"
+    "intro": "Use the full-colour logo on white or light backgrounds, or on the brand navy. Keep clear space around it and do not stretch, recolour or crop it.",
+    "altLight": "GoGMI logo on a white background",
+    "altDark": "GoGMI logo on a navy background",
+    "onLight": "On white or light backgrounds",
+    "onDark": "On the brand navy",
+    "downloadButton": "Download the logo (PNG)"
   },
   "colors": {
-    "heading": "Colors",
-    "subtitle": "Click a swatch to copy its hex code.",
-    "copied": "Copied!",
+    "heading": "Colours",
+    "subtitle": "The colours used across the GoGMI website and publications.",
+    "copy": "Copy",
+    "copied": "Copied",
     "items": [
-      { "name": "Primary Navy", "usage": "Headers, navigation, primary text" },
-      { "name": "Accent Rust", "usage": "Buttons, highlights, calls to action" },
-      { "name": "Off-White", "usage": "Backgrounds, light surfaces" },
-      { "name": "Dark Slate", "usage": "Body copy on light backgrounds" }
+      {
+        "name": "Navy",
+        "usage": "Headings, navigation, primary buttons and dark sections"
+      },
+      {
+        "name": "Rust",
+        "usage": "Links, highlights and accents"
+      },
+      {
+        "name": "Paper",
+        "usage": "Warm off-white for page headers and light sections"
+      },
+      {
+        "name": "Text",
+        "usage": "Body copy on light backgrounds"
+      },
+      {
+        "name": "Sand",
+        "usage": "Accent on navy backgrounds only"
+      }
     ]
   },
   "typography": {
-    "heading": "Typography",
-    "label": "Primary Typeface",
-    "description": "Used across the site for headings and body copy, in Bold (700) and Semibold (600) weights for headings, Regular (400) for body text."
+    "heading": "Typeface",
+    "description": "Public Sans is used for all headings and body text. It is free to use and download from Google Fonts.",
+    "link": "Public Sans on Google Fonts",
+    "newTab": "(opens in a new tab)",
+    "weights": [
+      {
+        "label": "Bold",
+        "weight": "700",
+        "sample": "Headings and titles"
+      },
+      {
+        "label": "Semibold",
+        "weight": "600",
+        "sample": "Labels, links and buttons"
+      },
+      {
+        "label": "Regular",
+        "weight": "400",
+        "sample": "Body text and descriptions"
+      }
+    ]
   },
   "brandKit": {
-    "heading": "Full Brand Kit",
-    "description": "Download the complete GoGMI brand guidelines, including logo variations, color palette, and usage rules.",
-    "downloadButton": "Download Brand Kit"
+    "heading": "Need other formats?",
+    "description": "For vector logos, logo variations or help using the brand in a joint publication or event, contact our communications team.",
+    "button": "Request brand assets"
   }
 }

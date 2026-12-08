@@ -2,33 +2,71 @@
   "header": {
     "badge": "Identité de marque",
     "title": "Notre marque",
-    "subtitle": "Logo, couleurs et typographie représentant l'Institut Maritime du Golfe de Guinée."
+    "subtitle": "Le logo, les couleurs et la police de l’Institut maritime du golfe de Guinée, pour nos partenaires, les médias et toute personne produisant des supports avec nous."
   },
   "logo": {
     "heading": "Logo",
-    "altLight": "Logo GoGMI sur fond clair",
-    "altDark": "Logo GoGMI sur fond foncé",
+    "intro": "Utilisez le logo en couleurs sur fond blanc ou clair, ou sur le bleu marine de la marque. Laissez de l’espace autour et ne le déformez pas, ne le recolorez pas et ne le recadrez pas.",
+    "altLight": "Logo de GoGMI sur fond blanc",
+    "altDark": "Logo de GoGMI sur fond bleu marine",
+    "onLight": "Sur fond blanc ou clair",
+    "onDark": "Sur le bleu marine de la marque",
     "downloadButton": "Télécharger le logo (PNG)"
   },
   "colors": {
     "heading": "Couleurs",
-    "subtitle": "Cliquez sur une nuance pour copier son code hexadécimal.",
-    "copied": "Copié !",
+    "subtitle": "Les couleurs utilisées sur le site web et dans les publications de GoGMI.",
+    "copy": "Copier",
+    "copied": "Copié",
     "items": [
-      { "name": "Bleu marine principal", "usage": "En-têtes, navigation, texte principal" },
-      { "name": "Rouille accent", "usage": "Boutons, mises en valeur, appels à l'action" },
-      { "name": "Blanc cassé", "usage": "Arrière-plans, surfaces claires" },
-      { "name": "Ardoise foncée", "usage": "Texte courant sur fonds clairs" }
+      {
+        "name": "Bleu marine",
+        "usage": "Titres, navigation, boutons principaux et sections sombres"
+      },
+      {
+        "name": "Rouille",
+        "usage": "Liens, mises en évidence et accents"
+      },
+      {
+        "name": "Papier",
+        "usage": "Blanc cassé chaud pour les en-têtes de page et les sections claires"
+      },
+      {
+        "name": "Texte",
+        "usage": "Corps de texte sur fond clair"
+      },
+      {
+        "name": "Sable",
+        "usage": "Accent sur fond bleu marine uniquement"
+      }
     ]
   },
   "typography": {
-    "heading": "Typographie",
-    "label": "Police principale",
-    "description": "Utilisée sur l'ensemble du site pour les titres et le texte courant, en graisses Bold (700) et Semibold (600) pour les titres, Regular (400) pour le texte courant."
+    "heading": "Police",
+    "description": "Public Sans est utilisée pour tous les titres et le corps de texte. Elle est gratuite et téléchargeable sur Google Fonts.",
+    "link": "Public Sans sur Google Fonts",
+    "newTab": "(s’ouvre dans un nouvel onglet)",
+    "weights": [
+      {
+        "label": "Gras",
+        "weight": "700",
+        "sample": "Titres et intitulés"
+      },
+      {
+        "label": "Demi-gras",
+        "weight": "600",
+        "sample": "Libellés, liens et boutons"
+      },
+      {
+        "label": "Normal",
+        "weight": "400",
+        "sample": "Corps de texte et descriptions"
+      }
+    ]
   },
   "brandKit": {
-    "heading": "Kit de marque complet",
-    "description": "Téléchargez les directives de marque complètes de GoGMI, incluant les variantes du logo, la palette de couleurs et les règles d'utilisation.",
-    "downloadButton": "Télécharger le kit de marque"
+    "heading": "Besoin d’autres formats ?",
+    "description": "Pour des logos vectoriels, des variantes du logo ou de l’aide pour utiliser la marque dans une publication ou un événement commun, contactez notre équipe de communication.",
+    "button": "Demander les éléments de marque"
   }
 }
