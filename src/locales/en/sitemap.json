@@ -1,80 +1,60 @@
 {
   "hero": {
     "backToHome": "Back to Home",
-    "eyebrow": "Navigation",
+    "eyebrow": "Site navigation",
     "title": "Sitemap",
-    "subtitle": "A complete overview of all pages on the GoGMI website."
+    "subtitle": "Every page on the GoGMI website, grouped by section."
   },
-  "sections": [
-    {
-      "title": "Main Pages",
-      "links": [
-        { "label": "Home" },
-        { "label": "About Us" },
-        { "label": "Services" },
-        { "label": "Contact" },
-        { "label": "Blog" },
-        { "label": "Resources" },
-        { "label": "Media Gallery" },
-        { "label": "Testimonials" },
-        { "label": "Careers & Opportunities" }
-      ]
-    },
-    {
-      "title": "Services",
-      "links": [
-        { "label": "Advocacy" },
-        { "label": "Research" },
-        { "label": "Capacity Building" }
-      ]
-    },
-    {
-      "title": "Research",
-      "links": [
-        { "label": "Maritime Security Interventions Audit" }
-      ]
-    },
-    {
-      "title": "Capacity Building & Training",
-      "links": [
-        { "label": "Maritime Governance Course" },
-        { "label": "Marine Casualty Investigation Course" },
-        { "label": "Early Career Ocean Professionals (ECOP)" },
-        { "label": "WYTEC Blue Training" },
-        { "label": "Journalist Training" }
-      ]
-    },
-    {
-      "title": "Programmes & Initiatives",
-      "links": [
-        { "label": "IMSWG" },
-        { "label": "IMSWG Forum" },
-        { "label": "IMSWG Events" },
-        { "label": "IMSWG Sign Up" },
-        { "label": "Blue Career Expo" },
-        { "label": "Blue World Initiative" },
-        { "label": "Blue Business Directory" },
-        { "label": "SHADE" },
-        { "label": "Gulf Spectrum Podcast" }
-      ]
-    },
-    {
-      "title": "Organisation",
-      "links": [
-        { "label": "Executive Chairman" },
-        { "label": "Management" },
-        { "label": "Advisory Board" },
-        { "label": "Secretariat" },
-        { "label": "Partners" },
-        { "label": "Membership" }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        { "label": "Privacy Policy" },
-        { "label": "Terms of Service" }
-      ]
-    }
-  ]
+  "groups": {
+    "main": "Main pages",
+    "services": "Services",
+    "research": "Research",
+    "training": "Capacity building and training",
+    "programmes": "Programmes and initiatives",
+    "organisation": "Organisation",
+    "legal": "Legal"
+  },
+  "links": {
+    "home": "Home",
+    "about": "About us",
+    "services": "Services",
+    "contact": "Contact",
+    "blog": "Blog",
+    "resources": "Resources",
+    "mediaGallery": "Media gallery",
+    "testimonials": "Testimonials",
+    "careers": "Careers and opportunities",
+    "advocacy": "Advocacy",
+    "research": "Research",
+    "capacityBuilding": "Capacity building",
+    "securityAudit": "Maritime Security Interventions Audit",
+    "governanceCourse": "Maritime Governance Course",
+    "casualtyCourse": "Marine Casualty Investigation Course",
+    "ecop": "Early Career Ocean Professionals (ECOP)",
+    "wytec": "WYTEC Blue Training",
+    "journalistTraining": "Journalist training",
+    "imswg": "IMSWG",
+    "imswgForum": "IMSWG forum",
+    "imswgEvents": "IMSWG events",
+    "imswgSignup": "IMSWG sign-up",
+    "blueCareerExpo": "Blue Career Expo",
+    "blueWorld": "Blue World Initiative",
+    "blueBusiness": "Blue Business Directory",
+    "shade": "SHADE",
+    "podcast": "Gulf Spectrum Podcast",
+    "executiveChairman": "Executive Chairman",
+    "management": "Management",
+    "advisoryBoard": "Advisory board",
+    "secretariat": "Secretariat",
+    "partners": "Partners",
+    "membership": "Membership",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "donate": "Donate",
+    "massdi": "MaSSDI Training Course",
+    "blueMentorship": "Blue Mentorship Programme",
+    "gmac": "Green Maritime Africa Coalition (GMAC)",
+    "ourMembers": "Our Members",
+    "ourBrand": "Our Brand"
+  }
 }

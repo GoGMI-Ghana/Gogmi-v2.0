@@ -3,78 +3,58 @@
     "backToHome": "Volver al inicio",
     "eyebrow": "Navegación",
     "title": "Mapa del sitio",
-    "subtitle": "Una visión completa de todas las páginas del sitio web de GoGMI."
+    "subtitle": "Todas las páginas del sitio web de GoGMI, agrupadas por sección."
   },
-  "sections": [
-    {
-      "title": "Páginas principales",
-      "links": [
-        { "label": "Inicio" },
-        { "label": "Sobre nosotros" },
-        { "label": "Servicios" },
-        { "label": "Contacto" },
-        { "label": "Blog" },
-        { "label": "Recursos" },
-        { "label": "Galería multimedia" },
-        { "label": "Testimonios" },
-        { "label": "Empleo y oportunidades" }
-      ]
-    },
-    {
-      "title": "Servicios",
-      "links": [
-        { "label": "Incidencia" },
-        { "label": "Investigación" },
-        { "label": "Fortalecimiento de capacidades" }
-      ]
-    },
-    {
-      "title": "Investigación",
-      "links": [
-        { "label": "Auditoría de intervenciones de seguridad marítima" }
-      ]
-    },
-    {
-      "title": "Fortalecimiento de capacidades y formación",
-      "links": [
-        { "label": "Curso de gobernanza marítima" },
-        { "label": "Curso de investigación de siniestros marítimos" },
-        { "label": "Profesionales Oceánicos de Carrera Temprana (ECOP)" },
-        { "label": "Formación Azul WYTEC" },
-        { "label": "Formación de periodistas" }
-      ]
-    },
-    {
-      "title": "Programas e iniciativas",
-      "links": [
-        { "label": "IMSWG" },
-        { "label": "Foro IMSWG" },
-        { "label": "Eventos IMSWG" },
-        { "label": "Registro IMSWG" },
-        { "label": "Expo Blue Career" },
-        { "label": "Iniciativa Blue World" },
-        { "label": "Directorio Blue Business" },
-        { "label": "SHADE" },
-        { "label": "Podcast Gulf Spectrum" }
-      ]
-    },
-    {
-      "title": "Organización",
-      "links": [
-        { "label": "Presidente ejecutivo" },
-        { "label": "Gerencia" },
-        { "label": "Junta asesora" },
-        { "label": "Secretaría" },
-        { "label": "Socios" },
-        { "label": "Membresía" }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        { "label": "Política de privacidad" },
-        { "label": "Términos de servicio" }
-      ]
-    }
-  ]
+  "groups": {
+    "main": "Páginas principales",
+    "services": "Servicios",
+    "research": "Investigación",
+    "training": "Fortalecimiento de capacidades y formación",
+    "programmes": "Programas e iniciativas",
+    "organisation": "Organización",
+    "legal": "Legal"
+  },
+  "links": {
+    "home": "Inicio",
+    "about": "Sobre nosotros",
+    "services": "Servicios",
+    "contact": "Contacto",
+    "blog": "Blog",
+    "resources": "Recursos",
+    "mediaGallery": "Galería multimedia",
+    "testimonials": "Testimonios",
+    "careers": "Empleo y oportunidades",
+    "advocacy": "Incidencia",
+    "research": "Investigación",
+    "capacityBuilding": "Fortalecimiento de capacidades",
+    "securityAudit": "Auditoría de intervenciones de seguridad marítima",
+    "governanceCourse": "Curso de gobernanza marítima",
+    "casualtyCourse": "Curso de investigación de siniestros marítimos",
+    "ecop": "Profesionales Oceánicos de Carrera Temprana (ECOP)",
+    "wytec": "Formación Azul WYTEC",
+    "journalistTraining": "Formación de periodistas",
+    "imswg": "IMSWG",
+    "imswgForum": "Foro IMSWG",
+    "imswgEvents": "Eventos IMSWG",
+    "imswgSignup": "Registro IMSWG",
+    "blueCareerExpo": "Expo Blue Career",
+    "blueWorld": "Iniciativa Blue World",
+    "blueBusiness": "Directorio Blue Business",
+    "shade": "SHADE",
+    "podcast": "Podcast Gulf Spectrum",
+    "executiveChairman": "Presidente ejecutivo",
+    "management": "Gerencia",
+    "advisoryBoard": "Junta asesora",
+    "secretariat": "Secretaría",
+    "partners": "Socios",
+    "membership": "Membresía",
+    "privacy": "Política de privacidad",
+    "terms": "Términos de servicio",
+    "donate": "Donar",
+    "massdi": "Curso de formación MaSSDI",
+    "blueMentorship": "Programa de Mentoría Azul",
+    "gmac": "Green Maritime Africa Coalition (GMAC)",
+    "ourMembers": "Nuestros miembros",
+    "ourBrand": "Nuestra marca"
+  }
 }

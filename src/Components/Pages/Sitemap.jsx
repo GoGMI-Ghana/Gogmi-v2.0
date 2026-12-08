@@ -1,156 +1,139 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Map } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { ArrowLeft } from 'lucide-react';
+import { Container } from '../ui/Editorial';
 
-const FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+/*
+  Sitemap in the editorial style: an index of every public page, one row
+  per section with the section name on the left and its pages in columns
+  on the right. The old version used rounded white cards with grey dots
+  and inline hover handlers, and left out several pages added since
+  (MaSSDI, Blue Mentorship, GMAC, Our Members, Our Brand, Donate).
+*/
 
-const sections = [
+const GROUPS = [
   {
-    title: 'Main Pages',
+    id: 'main',
     links: [
-      { label: 'Home', path: '/' },
-      { label: 'About Us', path: '/about' },
-      { label: 'Services', path: '/services' },
-      { label: 'Contact', path: '/contact' },
-      { label: 'Blog', path: '/blog' },
-      { label: 'Resources', path: '/resources' },
-      { label: 'Media Gallery', path: '/mediagallery' },
-      { label: 'Testimonials', path: '/testimonials' },
-      { label: 'Careers & Opportunities', path: '/CareersOpportunities' },
+      { key: 'home', to: '/' },
+      { key: 'about', to: '/about' },
+      { key: 'services', to: '/services' },
+      { key: 'blog', to: '/blog' },
+      { key: 'resources', to: '/resources' },
+      { key: 'mediaGallery', to: '/mediagallery' },
+      { key: 'testimonials', to: '/testimonials' },
+      { key: 'careers', to: '/CareersOpportunities' },
+      { key: 'donate', to: '/donate' },
+      { key: 'contact', to: '/contact' },
     ],
   },
   {
-    title: 'Services',
+    id: 'services',
     links: [
-      { label: 'Advocacy', path: '/services/advocacy' },
-      { label: 'Research', path: '/services/research' },
-      { label: 'Capacity Building', path: '/services/capacitybuilding' },
+      { key: 'advocacy', to: '/services/advocacy' },
+      { key: 'research', to: '/services/research' },
+      { key: 'capacityBuilding', to: '/services/capacitybuilding' },
     ],
   },
   {
-    title: 'Research',
+    id: 'research',
+    links: [{ key: 'securityAudit', to: '/research/maritime-security-audit' }],
+  },
+  {
+    id: 'training',
     links: [
-      { label: 'Maritime Security Interventions Audit', path: '/research/maritime-security-audit' },
+      { key: 'governanceCourse', to: '/maritime-governance-course' },
+      { key: 'casualtyCourse', to: '/marine-casualty-course' },
+      { key: 'massdi', to: '/massdi' },
+      { key: 'ecop', to: '/ecop' },
+      { key: 'wytec', to: '/wytec' },
+      { key: 'journalistTraining', to: '/journalist-training' },
     ],
   },
   {
-    title: 'Capacity Building & Training',
+    id: 'programmes',
     links: [
-      { label: 'Maritime Governance Course', path: '/maritime-governance-course' },
-      { label: 'Marine Casualty Investigation Course', path: '/marine-casualty-course' },
-      { label: 'Early Career Ocean Professionals (ECOP)', path: '/ecop' },
-      { label: 'WYTEC Blue Training', path: '/wytec' },
-      { label: 'Journalist Training', path: '/journalist-training' },
+      { key: 'imswg', to: '/imswg' },
+      { key: 'imswgForum', to: '/imswg-forum' },
+      { key: 'imswgEvents', to: '/imswg-events' },
+      { key: 'imswgSignup', to: '/imswg-signup' },
+      { key: 'gmac', to: '/gmac' },
+      { key: 'shade', to: '/shade' },
+      { key: 'blueMentorship', to: '/blue-mentorship' },
+      { key: 'blueCareerExpo', to: '/bluecareerexpo' },
+      { key: 'blueWorld', to: '/blue-world-initiative' },
+      { key: 'blueBusiness', to: '/blue-business-directory' },
+      { key: 'podcast', to: '/gulf-spectrum-podcast' },
     ],
   },
   {
-    title: 'Programmes & Initiatives',
+    id: 'organisation',
     links: [
-      { label: 'IMSWG', path: '/imswg' },
-      { label: 'IMSWG Forum', path: '/imswg-forum' },
-      { label: 'IMSWG Events', path: '/imswg-events' },
-      { label: 'IMSWG Sign Up', path: '/imswg-signup' },
-      { label: 'Blue Career Expo', path: '/bluecareerexpo' },
-      { label: 'Blue World Initiative', path: '/blue-world-initiative' },
-      { label: 'Blue Business Directory', path: '/blue-business-directory' },
-      { label: 'SHADE', path: '/shade' },
-      { label: 'Gulf Spectrum Podcast', path: '/gulf-spectrum-podcast' },
+      { key: 'executiveChairman', to: '/ExecutiveChairman' },
+      { key: 'management', to: '/management' },
+      { key: 'advisoryBoard', to: '/advisoryboard' },
+      { key: 'secretariat', to: '/secretariat' },
+      { key: 'partners', to: '/Partners' },
+      { key: 'membership', to: '/membership' },
+      { key: 'ourMembers', to: '/our-members' },
+      { key: 'ourBrand', to: '/our-brand' },
     ],
   },
   {
-    title: 'Organisation',
+    id: 'legal',
     links: [
-      { label: 'Executive Chairman', path: '/ExecutiveChairman' },
-      { label: 'Management', path: '/management' },
-      { label: 'Advisory Board', path: '/advisoryboard' },
-      { label: 'Secretariat', path: '/secretariat' },
-      { label: 'Partners', path: '/Partners' },
-      { label: 'Membership', path: '/membership' },
-    ],
-  },
-  {
-    title: 'Legal',
-    links: [
-      { label: 'Privacy Policy', path: '/privacy' },
-      { label: 'Terms of Service', path: '/terms' },
+      { key: 'privacy', to: '/privacy' },
+      { key: 'terms', to: '/terms' },
     ],
   },
 ];
 
 const Sitemap = () => {
   const { t } = useTranslation('sitemap');
-  const translatedSections = t('sections', { returnObjects: true });
-  return (
-    <div className="w-full min-h-screen" style={{ fontFamily: FONT, backgroundColor: '#F9FAFB' }}>
 
-      {/* ═══ HERO ═══ */}
-      <section className="relative py-20 md:py-28" style={{ backgroundColor: '#132552' }}>
-        <div className="container mx-auto max-w-6xl px-6 relative z-10">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm mb-8 opacity-70 hover:opacity-100 transition-opacity"
-            style={{ color: 'white' }}
-          >
-            <ArrowLeft className="w-4 h-4" />
+  return (
+    <div className="w-full bg-white font-body text-text">
+      {/* Header */}
+      <header className="bg-paper">
+        <Container className="pb-12 pt-[120px] md:pb-16 md:pt-[150px]">
+          <Link to="/" className="link-editorial focus-ring inline-flex items-center gap-2 text-sm">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t('hero.backToHome')}
           </Link>
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'rgba(142,52,0,0.25)' }}>
-              <Map className="w-6 h-6" style={{ color: '#8E3400' }} />
-            </div>
-            <span className="text-xs uppercase tracking-widest font-bold" style={{ color: '#8E3400' }}>{t('hero.eyebrow')}</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-4" style={{ letterSpacing: '-0.02em' }}>
-            {t('hero.title')}
-          </h1>
-          <p className="text-base" style={{ color: 'rgba(255,255,255,0.7)' }}>
-            {t('hero.subtitle')}
-          </p>
-        </div>
-      </section>
+          <p className="mt-8 text-sm font-semibold text-rust">{t('hero.eyebrow')}</p>
+          <h1 className="heading-display mt-3 text-[2.5rem] md:text-[3.5rem]">{t('hero.title')}</h1>
+          <p className="prose-lead mt-6 max-w-3xl">{t('hero.subtitle')}</p>
+        </Container>
+      </header>
 
-      {/* ═══ CONTENT ═══ */}
-      <section className="py-16">
-        <div className="container mx-auto max-w-6xl px-6">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {sections.map((section, sIdx) => (
-              <div
-                key={section.title}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100"
+      {/* Index */}
+      <section className="py-14 md:py-20">
+        <Container>
+          <div className="border-t-2 border-ink">
+            {GROUPS.map((group) => (
+              <section
+                key={group.id}
+                aria-labelledby={`sitemap-${group.id}`}
+                className="grid gap-4 border-b border-line py-8 md:grid-cols-12 md:gap-10"
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-1 h-6 rounded-full flex-shrink-0" style={{ backgroundColor: '#8E3400' }} />
-                  <h2 className="text-lg font-bold" style={{ color: '#132552' }}>{translatedSections[sIdx]?.title}</h2>
-                </div>
-                <ul className="space-y-3">
-                  {section.links.map((link, lIdx) => (
-                    <li key={link.path}>
-                      <Link
-                        to={link.path}
-                        className="flex items-center gap-2 text-sm group transition-colors"
-                        style={{ color: '#4B5563' }}
-                      >
-                        <span
-                          className="w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors"
-                          style={{ backgroundColor: '#D1D5DB' }}
-                        />
-                        <span className="group-hover:underline" style={{ color: '#4B5563' }}
-                          onMouseEnter={e => e.target.style.color = '#8E3400'}
-                          onMouseLeave={e => e.target.style.color = '#4B5563'}
-                        >
-                          {translatedSections[sIdx]?.links[lIdx]?.label}
-                        </span>
+                <h2 id={`sitemap-${group.id}`} className="font-display text-[1.25rem] font-bold leading-snug text-ink md:col-span-4">
+                  {t(`groups.${group.id}`)}
+                </h2>
+                <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 md:col-span-8">
+                  {group.links.map((link) => (
+                    <li key={link.key}>
+                      <Link to={link.to} className="link-editorial focus-ring">
+                        {t(`links.${link.key}`)}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </section>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
-
     </div>
   );
 };
