@@ -1,43 +1,27 @@
 {
   "hero": {
     "badge": "Rejoignez notre équipe",
-    "title": "Carrières chez GOGMI",
+    "title": "Carrières chez GoGMI",
     "subtitle": "Faites partie d'une équipe qui transforme l'avenir du domaine maritime du golfe de Guinée"
   },
   "positions": {
-    "eyebrow": "Opportunités",
     "heading": "Postes à pourvoir",
-    "subtitle": "Trouvez le poste qui vous correspond au sein de notre équipe"
+    "none": "Aucun poste n’est ouvert pour le moment.",
+    "noneHint": "Les nouveaux postes sont annoncés ici et sur notre page LinkedIn. Vous pouvez aussi nous envoyer votre CV à tout moment.",
+    "closedHeading": "Récemment clôturés"
   },
-  "filters": {
-    "searchPlaceholder": "Rechercher un poste...",
-    "showingPrefix": "Affichage de",
-    "positionCount_one": "poste",
-    "positionCount_other": "postes"
-  },
-  "categories": {
-    "all": "Tous",
-    "research": "Recherche",
-    "policyAdvocacy": "Politiques et plaidoyer",
-    "operations": "Opérations",
-    "communications": "Communications",
-    "finance": "Finances",
-    "it": "Informatique"
+  "job": {
+    "applyBy": "Candidatures jusqu’au {{date}}",
+    "closedOn": "Clôturé le {{date}}",
+    "apply": "Postuler par e-mail",
+    "responsibilities": "Responsabilités",
+    "requirements": "Profil recherché"
   },
   "types": {
-    "all": "Tous",
     "fullTime": "Temps plein",
     "partTime": "Temps partiel",
     "internship": "Stage",
     "volunteer": "Bénévolat"
-  },
-  "empty": {
-    "message": "Aucun poste ne correspond à vos critères",
-    "clearFilters": "Réinitialiser les filtres"
-  },
-  "job": {
-    "applyBy": "Date limite de candidature : {{date}}",
-    "closed": "Clôturé"
   },
   "jobs": {
     "1": {
@@ -59,5 +43,30 @@
         "Diriger des campagnes de plaidoyer"
       ]
     }
+  },
+  "other": {
+    "heading": "Autres façons de travailler avec nous",
+    "items": {
+      "membership": {
+        "title": "Devenir membre",
+        "desc": "Rejoignez un réseau de professionnels et d’institutions du secteur maritime et participez à nos recherches, événements et formations.",
+        "link": "Adhésion"
+      },
+      "ecop": {
+        "title": "Jeunes professionnels",
+        "desc": "Notre programme pour les jeunes professionnels de l’océan (ECOP) accompagne celles et ceux qui débutent dans les secteurs océanique et maritime.",
+        "link": "Programme ECOP"
+      },
+      "linkedin": {
+        "title": "Suivre nos annonces",
+        "desc": "Les offres d’emploi, de stage et les appels à candidatures sont d’abord publiés sur notre page LinkedIn.",
+        "link": "GoGMI sur LinkedIn"
+      }
+    }
+  },
+  "cta": {
+    "heading": "Envoyez-nous votre CV",
+    "body": "Si vous souhaitez travailler avec GoGMI, envoyez votre CV avec une courte note sur le type de poste qui vous intéresse. Nous le conservons pour de futures ouvertures.",
+    "button": "Envoyer votre CV"
   }
 }
