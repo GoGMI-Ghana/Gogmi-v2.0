@@ -67,11 +67,6 @@ export const pageSEO = {
     description: 'Comprehensive maritime services including security solutions, blue economy development, research, and capacity building.',
     keywords: 'maritime services, security, training, research, blue economy, capacity building'
   },
-  projects: {
-    title: 'Our Projects - Maritime Initiatives | GOGMI',
-    description: 'Explore GOGMI\'s transformative maritime projects across West Africa driving sustainable development.',
-    keywords: 'maritime projects, West Africa projects, blue economy projects, sustainability'
-  },
   contact: {
     title: 'Contact Us - Get In Touch | GOGMI',
     description: 'Contact GOGMI for maritime expertise, partnerships, and collaboration opportunities.',
