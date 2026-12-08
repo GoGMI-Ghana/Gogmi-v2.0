@@ -1,15 +1,43 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { UserRound } from 'lucide-react';
 import { Container, TextLink } from '../ui/Editorial';
 
 /*
-  Management in the editorial style. There are no staff photos, so instead of
-  rows of empty silhouette frames the team is a plain staff table: the
-  Executive Director post (vacant) first, then the staff with their roles.
+  Management in the editorial style: a portrait grid with the Executive
+  Director post (vacant) first, then the staff. Each person has an image
+  field; until a photo is added the frame shows a quiet placeholder.
+
+  To add a photo, put a portrait (3:4, about 600 x 800 px) in /public and
+  set `image` below, e.g. image: '/staff-rhodalyn-owusu.jpg'.
 */
 
-const CORE = ['Rhodalyn Owusu', 'Enoch Dzane Nikoi', 'Caleb Acquah-Harrison', 'Ellise Grant Boamah'];
-const EXTENDED = ['Jonas Aryeh', 'Juliet Afrah Obeng'];
+const CORE = [
+  { name: 'Rhodalyn Owusu', image: null },
+  { name: 'Enoch Dzane Nikoi', image: null },
+  { name: 'Caleb Acquah-Harrison', image: null },
+  { name: 'Ellise Grant Boamah', image: null },
+];
+const EXTENDED = [
+  { name: 'Jonas Aryeh', image: null },
+  { name: 'Juliet Afrah Obeng', image: null },
+];
+
+const Portrait = ({ image, name, vacant }) => (
+  <div
+    className={`relative aspect-[3/4] overflow-hidden bg-paper ${
+      vacant ? 'border-2 border-dashed border-line' : 'border border-line'
+    }`}
+  >
+    {image ? (
+      <img src={image} alt={name} loading="lazy" className="h-full w-full object-cover" />
+    ) : (
+      <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
+        <UserRound className="h-16 w-16 text-line" strokeWidth={1.25} />
+      </div>
+    )}
+  </div>
+);
 
 const Management = () => {
   const { t } = useTranslation('management');
@@ -17,11 +45,9 @@ const Management = () => {
   const extendedTitles = t('extendedTeam.titles', { returnObjects: true });
 
   const staff = [
-    ...CORE.map((name, i) => ({ name, role: coreTitles[i] })),
-    ...EXTENDED.map((name, i) => ({ name, role: extendedTitles[i] })),
+    ...CORE.map((p, i) => ({ ...p, role: coreTitles[i] })),
+    ...EXTENDED.map((p, i) => ({ ...p, role: extendedTitles[i] })),
   ];
-
-  const cell = 'border-b border-line py-4 align-top';
 
   return (
     <div className="w-full bg-white font-body text-text">
@@ -38,26 +64,20 @@ const Management = () => {
       <section aria-labelledby="staff" className="py-16 md:py-24">
         <Container>
           <h2 id="staff" className="heading-display text-[2rem] md:text-[2.5rem]">{t('section.heading')}</h2>
-          <table className="mt-8 w-full max-w-4xl border-collapse text-left">
-            <thead>
-              <tr className="border-b-2 border-ink">
-                <th scope="col" className="w-1/2 py-3 pr-6 text-sm font-semibold text-ink">{t('section.name')}</th>
-                <th scope="col" className="py-3 text-sm font-semibold text-ink">{t('section.role')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className={`${cell} pr-6 text-muted`}>{t('executiveDirector.vacant')}</td>
-                <th scope="row" className={`${cell} font-display font-bold text-ink`}>{t('executiveDirector.title')}</th>
-              </tr>
-              {staff.map((s) => (
-                <tr key={s.name}>
-                  <th scope="row" className={`${cell} pr-6 font-display text-[1.0625rem] font-bold text-ink`}>{s.name}</th>
-                  <td className={`${cell} leading-relaxed`}>{s.role}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
+            <li>
+              <Portrait vacant />
+              <p className="mt-4 font-display text-[1.0625rem] font-bold text-ink">{t('executiveDirector.title')}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{t('executiveDirector.vacant')}</p>
+            </li>
+            {staff.map((s) => (
+              <li key={s.name}>
+                <Portrait image={s.image} name={s.name} />
+                <p className="mt-4 font-display text-[1.0625rem] font-bold text-ink">{s.name}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{s.role}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
