@@ -14,7 +14,7 @@ import { Container, TextLink } from '../ui/Editorial';
 
 const CORE = [
   { name: 'Rhodalyn Owusu', image: null },
-  { name: 'Enoch Dzane Nikoi', image: null },
+  { name: 'Enoch Dzane Nikoi', image: '/enoch-profile.jpg' },
   { name: 'Caleb Acquah-Harrison', image: '/caleb-profile.jpeg' },
   { name: 'Ellise Grant Boamah', image: null },
 ];
