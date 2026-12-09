@@ -15,7 +15,7 @@ import { Container, TextLink } from '../ui/Editorial';
 const CORE = [
   { name: 'Rhodalyn Owusu', image: null },
   { name: 'Enoch Dzane Nikoi', image: null },
-  { name: 'Caleb Acquah-Harrison', image: null },
+  { name: 'Caleb Acquah-Harrison', image: '/caleb-profile.jpeg' },
   { name: 'Ellise Grant Boamah', image: null },
 ];
 const EXTENDED = [
@@ -30,7 +30,7 @@ const Portrait = ({ image, name, vacant }) => (
     }`}
   >
     {image ? (
-      <img src={image} alt={name} loading="lazy" className="h-full w-full object-cover" />
+      <img src={image} alt={name} loading="lazy" className="h-full w-full object-cover object-top" />
     ) : (
       <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
         <UserRound className="h-16 w-16 text-line" strokeWidth={1.25} />
