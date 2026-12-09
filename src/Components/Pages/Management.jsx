@@ -17,6 +17,7 @@ const CORE = [
   { name: 'Enoch Dzane Nikoi', image: '/enoch-profile.jpg' },
   { name: 'Caleb Acquah-Harrison', image: '/caleb-profile.jpeg' },
   { name: 'Ellise Grant Boamah', image: null },
+  { name: 'Fati Mohammed Yakubu', image: null },
 ];
 const EXTENDED = [
   { name: 'Jonas Aryeh', image: null },
