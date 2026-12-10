@@ -343,7 +343,7 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #8E3400;
 }
-/* Partner logo strip on the home page: two copies of the list slide right
+/* Scrolling card strips on the home page (ui/Marquee.jsx): two copies slide right
    to left in a loop. Pauses on hover, keyboard focus or the pause button;
    with reduced motion it stops and becomes a plain scrollable row. */
 @keyframes marquee {
@@ -352,7 +352,7 @@ html {
 }
 .marquee-track {
   width: max-content;
-  animation: marquee 70s linear infinite;
+  animation: marquee var(--marquee-duration, 70s) linear infinite;
 }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track,

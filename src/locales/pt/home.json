@@ -89,7 +89,10 @@
         "date": "7 – 18 de setembro de 2026"
       }
     ],
-    "viewAll": "Todas as notícias e blogues"
+    "viewAll": "Todas as notícias e blogues",
+    "pause": "Pausar o deslizamento das publicações",
+    "play": "Retomar o deslizamento das publicações",
+    "loading": "A carregar as publicações mais recentes…"
   },
   "events": {
     "heading": "Eventos em Destaque",

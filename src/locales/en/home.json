@@ -89,7 +89,10 @@
         "date": "September 7 – 18, 2026"
       }
     ],
-    "viewAll": "All news and blogs"
+    "viewAll": "All news and blogs",
+    "pause": "Pause latest posts",
+    "play": "Play latest posts",
+    "loading": "Loading the latest posts…"
   },
   "events": {
     "heading": "Featured Events",

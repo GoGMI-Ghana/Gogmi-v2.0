@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, Pause, Play } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Container, SectionHeader, Button, TextLink, SmartLink } from '../ui/Editorial';
+import Marquee from '../ui/Marquee';
+import { splitTitle } from '../../utils/hubspot';
 
 // The hero video is hosted with the site: a 720p file for phones and tablets, 1080p for larger screens.
 const HERO_VIDEO_SMALL = '/videos/hero-720.mp4';
@@ -15,6 +17,10 @@ const COUNTRIES = [
   'Gabon', 'Congo', 'DR Congo', 'Angola', 'Cape Verde'
 ];
 
+const BLOG_API = 'https://api.gogmi.org.gh/api/courses/hubspot-blog.php';
+const NEWS_COUNT = 10;
+
+// Fallback stories (images and links for news.items in the locale files)
 const NEWS_EXTRAS = [
   { image: '/admiral-gafcscs.jpeg', link: 'https://www.gogmi.org.gh/blog/gogmi-blog/gogmi-contributes-to-gafcscs-landmark-republic-day-lecture' },
   { image: '/thumbnail.jpeg', link: 'https://www.gogmiconsult.com/post/why-the-ghana-togo-maritime-boundary-delimitation-must-go-for-international-arbitration' },
@@ -62,7 +68,7 @@ const festiveOverlays = [
 ];
 
 const Home = () => {
-  const { t } = useTranslation('home');
+  const { t, i18n } = useTranslation('home');
   const heroVideoRef = useRef(null);
   const [videoReady, setVideoReady] = useState(false);
   const [reduceMotion] = useState(
@@ -84,7 +90,6 @@ const Home = () => {
   // ============================================================
   const [showFestiveOverlay, setShowFestiveOverlay] = useState(false);
   const [activeFestiveImage, setActiveFestiveImage] = useState(null);
-  const [partnersPaused, setPartnersPaused] = useState(false);
   const closeButtonRef = useRef(null);
 
   useEffect(() => {
@@ -138,8 +143,38 @@ const Home = () => {
   }, [showFestiveOverlay]);
 
   const services = t('services.items', { returnObjects: true });
-  const news = t('news.items', { returnObjects: true }).map((item, idx) => ({ ...item, ...NEWS_EXTRAS[idx] }));
-  const [featured, ...moreNews] = news;
+  // Latest news: the newest blog posts from HubSpot. If the API cannot be
+  // reached, fall back to the hand-picked stories in the locale file.
+  const [posts, setPosts] = useState(null);
+  const [postsFailed, setPostsFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${BLOG_API}?action=list&limit=${NEWS_COUNT}&offset=0`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data.success && data.data?.posts?.length) setPosts(data.data.posts);
+        else setPostsFailed(true);
+      })
+      .catch(() => { if (!cancelled) setPostsFailed(true); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const formatDate = (d) =>
+    d ? new Date(d).toLocaleDateString(i18n.language || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+  const latestPosts = posts
+    ? posts.map((p) => {
+        const { type, title } = splitTitle(p.title);
+        return { key: p.id, href: `/blog/${p.slug || p.id}`, image: p.featuredImage, type, title, date: formatDate(p.publishDate) };
+      })
+    : postsFailed
+      ? t('news.items', { returnObjects: true }).map((item, idx) => ({
+          key: item.title, href: NEWS_EXTRAS[idx]?.link, image: NEWS_EXTRAS[idx]?.image,
+          type: item.category, title: item.title, date: item.date,
+        }))
+      : [];
 
   return (
     <div className="w-full overflow-x-hidden font-body text-text">
@@ -273,7 +308,7 @@ const Home = () => {
         </Container>
       </section>
 
-      {/* LATEST NEWS: one featured story and two shorter ones */}
+      {/* LATEST NEWS: the newest posts from the blog in a scrolling strip */}
       <section className="bg-white py-20 md:py-28" aria-labelledby="home-news">
         <Container>
           <SectionHeader
@@ -283,51 +318,46 @@ const Home = () => {
             action={<TextLink to="/blog">{t('news.viewAll')}</TextLink>}
           />
 
-          <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
-            {featured && (
-              <article className="group relative lg:col-span-7">
-                <img
-                  src={featured.image}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[16/10] w-full rounded-[2px] object-cover"
-                />
-                <p className="mt-6 text-sm text-muted">
-                  <span className="font-semibold text-rust">{featured.category}</span>
-                  <span aria-hidden="true"> · </span>
-                  {featured.date}
-                </p>
-                <h3 className="heading-display mt-3 text-[1.75rem] md:text-[2rem]">
-                  <SmartLink to={featured.link} className="focus-ring after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                    {featured.title}
-                  </SmartLink>
-                </h3>
-                <p className="mt-4 text-lg leading-relaxed text-muted">{featured.excerpt}</p>
-              </article>
-            )}
-
-            <div className="lg:col-span-5">
-              {moreNews.map((item) => (
-                <article key={item.title} className="group relative grid grid-cols-[1fr_7.5rem] gap-5 border-t border-line py-7 first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-7">
-                  <div>
-                    <p className="text-sm text-muted">
-                      <span className="font-semibold text-rust">{item.category}</span>
-                      <span aria-hidden="true"> · </span>
-                      {item.date}
-                    </p>
-                    <h3 className="mt-2 font-display text-[1.3125rem] font-semibold leading-snug text-ink">
-                      <SmartLink to={item.link} className="focus-ring after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                        {item.title}
-                      </SmartLink>
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-muted">{item.excerpt}</p>
-                  </div>
-                  <img src={item.image} alt="" loading="lazy" className="aspect-square w-full rounded-[2px] object-cover" />
-                </article>
-              ))}
-            </div>
-          </div>
         </Container>
+        {latestPosts.length === 0 ? (
+          <Container>
+            <p className="mt-14 text-muted" role="status">{t('news.loading')}</p>
+          </Container>
+        ) : (
+          <Marquee
+            className="mt-14"
+            items={latestPosts}
+            getKey={(p) => p.key}
+            itemWidth={344}
+            speed={38}
+            itemClassName="mr-6 w-[280px] md:w-[320px]"
+            pauseLabel={t('news.pause')}
+            playLabel={t('news.play')}
+            renderItem={(post, { hidden }) => (
+              <SmartLink
+                to={post.href}
+                tabIndex={hidden ? -1 : undefined}
+                className="focus-ring group flex h-full flex-col border border-line bg-white"
+              >
+                {post.image ? (
+                  <img src={post.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                ) : (
+                  <div className="aspect-[16/9] w-full bg-paper" aria-hidden="true" />
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-sm text-muted">
+                    {post.type && <span className="font-semibold text-rust">{post.type}</span>}
+                    {post.type && post.date && <span aria-hidden="true"> · </span>}
+                    {post.date && <time>{post.date}</time>}
+                  </p>
+                  <h3 className="mt-2 line-clamp-3 font-display text-[1.125rem] font-semibold leading-snug text-ink group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                    {post.title}
+                  </h3>
+                </div>
+              </SmartLink>
+            )}
+          />
+        )}
       </section>
 
       {/* THE REGION: map as a framed figure beside the text and two key figures */}
@@ -378,7 +408,7 @@ const Home = () => {
         </Container>
       </section>
 
-      {/* PARTNERS: a ruled logo grid */}
+      {/* PARTNERS: logos in a slowly scrolling strip */}
       <section className="bg-paper py-20 md:py-28" aria-labelledby="home-partners">
         <Container>
           <SectionHeader
@@ -388,58 +418,30 @@ const Home = () => {
             action={<TextLink to="/partners">{t('partners.viewAll')}</TextLink>}
           />
         </Container>
-        <div className="marquee mt-14" data-paused={partnersPaused}>
-          <div className="marquee-viewport overflow-hidden">
-            <div className="marquee-track flex">
-              {[false, true].map((clone) => (
-                <ul
-                  key={clone ? 'clone' : 'main'}
-                  className={`flex flex-shrink-0 ${clone ? 'marquee-clone' : ''}`}
-                  aria-hidden={clone || undefined}
-                >
-                  {/* Each half holds the logos twice so it is wider than the
-                      widest screens and the loop never shows a gap. */}
-                  {[...PARTNERS, ...PARTNERS].map((partner, i) => {
-                    const repeat = clone || i >= PARTNERS.length;
-                    return (
-                    <li
-                      key={`${partner.name}-${i}`}
-                      aria-hidden={(!clone && repeat) || undefined}
-                      className={`mr-4 w-[200px] flex-shrink-0 border border-line bg-white md:mr-6 md:w-[220px] ${!clone && repeat ? 'marquee-clone' : ''}`}
-                    >
-                      <a
-                        href={partner.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={repeat ? -1 : undefined}
-                        className="focus-ring group flex h-full flex-col items-center justify-center gap-4 px-5 py-8"
-                      >
-                        <img src={partner.logo} alt="" loading="lazy" className="h-16 w-full object-contain" />
-                        <span className="text-center text-xs font-semibold text-muted group-hover:text-ink group-hover:underline">
-                          {partner.name}
-                        </span>
-                      </a>
-                    </li>
-                    );
-                  })}
-                </ul>
-              ))}
-            </div>
-          </div>
-          <Container className="mt-5">
-            <button
-              type="button"
-              onClick={() => setPartnersPaused((p) => !p)}
-              aria-pressed={partnersPaused}
-              className="marquee-toggle focus-ring inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-rust"
+        <Marquee
+          className="mt-14"
+          items={PARTNERS}
+          getKey={(p) => p.name}
+          itemWidth={244}
+          speed={42}
+          itemClassName="mr-4 w-[200px] border border-line bg-white md:mr-6 md:w-[220px]"
+          pauseLabel={t('partners.pause')}
+          playLabel={t('partners.play')}
+          renderItem={(partner, { hidden }) => (
+            <a
+              href={partner.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={hidden ? -1 : undefined}
+              className="focus-ring group flex h-full flex-col items-center justify-center gap-4 px-5 py-8"
             >
-              {partnersPaused
-                ? <Play className="h-4 w-4" aria-hidden="true" />
-                : <Pause className="h-4 w-4" aria-hidden="true" />}
-              {partnersPaused ? t('partners.play') : t('partners.pause')}
-            </button>
-          </Container>
-        </div>
+              <img src={partner.logo} alt="" loading="lazy" className="h-16 w-full object-contain" />
+              <span className="text-center text-xs font-semibold text-muted group-hover:text-ink group-hover:underline">
+                {partner.name}
+              </span>
+            </a>
+          )}
+        />
       </section>
     </div>
   );
