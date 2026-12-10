@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X } from 'lucide-react';
+import { X, Pause, Play } from 'lucide-react';
 import { Container, SectionHeader, Button, TextLink, SmartLink } from '../ui/Editorial';
 
 // The hero video is hosted with the site: a 720p file for phones and tablets, 1080p for larger screens.
@@ -84,6 +84,7 @@ const Home = () => {
   // ============================================================
   const [showFestiveOverlay, setShowFestiveOverlay] = useState(false);
   const [activeFestiveImage, setActiveFestiveImage] = useState(null);
+  const [partnersPaused, setPartnersPaused] = useState(false);
   const closeButtonRef = useRef(null);
 
   useEffect(() => {
@@ -386,24 +387,59 @@ const Home = () => {
             intro={t('partners.subtitle')}
             action={<TextLink to="/partners">{t('partners.viewAll')}</TextLink>}
           />
-          <ul className="mt-14 grid grid-cols-2 border-l border-t border-line md:grid-cols-3 lg:grid-cols-6">
-            {PARTNERS.map((partner) => (
-              <li key={partner.name} className="border-b border-r border-line bg-white">
-                <a
-                  href={partner.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring group flex h-full flex-col items-center justify-center gap-4 px-5 py-8"
-                >
-                  <img src={partner.logo} alt="" loading="lazy" className="h-16 w-full object-contain" />
-                  <span className="text-center text-xs font-semibold text-muted group-hover:text-ink group-hover:underline">
-                    {partner.name}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </Container>
+        <div className="marquee mt-14" data-paused={partnersPaused}>
+          <div className="marquee-viewport overflow-hidden">
+            <div className="marquee-track flex">
+              {[false, true].map((clone) => (
+                <ul
+                  key={clone ? 'clone' : 'main'}
+                  className={`flex flex-shrink-0 ${clone ? 'marquee-clone' : ''}`}
+                  aria-hidden={clone || undefined}
+                >
+                  {/* Each half holds the logos twice so it is wider than the
+                      widest screens and the loop never shows a gap. */}
+                  {[...PARTNERS, ...PARTNERS].map((partner, i) => {
+                    const repeat = clone || i >= PARTNERS.length;
+                    return (
+                    <li
+                      key={`${partner.name}-${i}`}
+                      aria-hidden={(!clone && repeat) || undefined}
+                      className={`mr-4 w-[200px] flex-shrink-0 border border-line bg-white md:mr-6 md:w-[220px] ${!clone && repeat ? 'marquee-clone' : ''}`}
+                    >
+                      <a
+                        href={partner.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={repeat ? -1 : undefined}
+                        className="focus-ring group flex h-full flex-col items-center justify-center gap-4 px-5 py-8"
+                      >
+                        <img src={partner.logo} alt="" loading="lazy" className="h-16 w-full object-contain" />
+                        <span className="text-center text-xs font-semibold text-muted group-hover:text-ink group-hover:underline">
+                          {partner.name}
+                        </span>
+                      </a>
+                    </li>
+                    );
+                  })}
+                </ul>
+              ))}
+            </div>
+          </div>
+          <Container className="mt-5">
+            <button
+              type="button"
+              onClick={() => setPartnersPaused((p) => !p)}
+              aria-pressed={partnersPaused}
+              className="marquee-toggle focus-ring inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-rust"
+            >
+              {partnersPaused
+                ? <Play className="h-4 w-4" aria-hidden="true" />
+                : <Pause className="h-4 w-4" aria-hidden="true" />}
+              {partnersPaused ? t('partners.play') : t('partners.pause')}
+            </button>
+          </Container>
+        </div>
       </section>
     </div>
   );

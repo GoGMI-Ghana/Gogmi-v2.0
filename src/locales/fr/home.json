@@ -60,7 +60,9 @@
     "eyebrow": "Ils nous font confiance",
     "heading": "Nos partenaires stratégiques",
     "subtitle": "Travailler aux côtés d'organisations de premier plan pour faire progresser l'excellence maritime dans toute la région du Golfe de Guinée",
-    "viewAll": "Voir tous les partenaires"
+    "viewAll": "Voir tous les partenaires",
+    "pause": "Mettre en pause le défilement des logos",
+    "play": "Relancer le défilement des logos"
   },
   "news": {
     "eyebrow": "Restez informé",

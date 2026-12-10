@@ -343,3 +343,28 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #8E3400;
 }
+/* Partner logo strip on the home page: two copies of the list slide right
+   to left in a loop. Pauses on hover, keyboard focus or the pause button;
+   with reduced motion it stops and becomes a plain scrollable row. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  width: max-content;
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused='true'] .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+  .marquee-clone, .marquee-toggle { display: none; }
+  .marquee-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}

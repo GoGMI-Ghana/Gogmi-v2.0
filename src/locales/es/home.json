@@ -60,7 +60,9 @@
     "eyebrow": "Confían en nosotros",
     "heading": "Nuestros socios estratégicos",
     "subtitle": "Trabajando junto a organizaciones líderes para impulsar la excelencia marítima en toda la región del Golfo de Guinea",
-    "viewAll": "Ver todos los socios"
+    "viewAll": "Ver todos los socios",
+    "pause": "Pausar el desplazamiento de logotipos",
+    "play": "Reanudar el desplazamiento de logotipos"
   },
   "news": {
     "eyebrow": "Mantente informado",
