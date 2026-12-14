@@ -11,7 +11,8 @@ return [
     'discount_percent' => 50,
     'duration_hours'   => 120, // 5 days
     // Previous run: 2026-10-12 13:13:16 to 2026-10-15 13:13:16 UTC.
-    'starts_at'        => null,
+    // Current run: 14 to 18 December 2026 (closes 19 Dec 00:00 UTC).
+    'starts_at'        => '2026-12-14 00:00:00',
     'expires_at'       => null,
     // Plans the code applies to.
     'plans'            => ['student', 'associate', 'professional', 'institution', 'corporate'],
