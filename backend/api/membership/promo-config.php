@@ -9,8 +9,9 @@
 return [
     'code'             => 'GOGMI50-MZRK7',
     'discount_percent' => 50,
-    'duration_hours'   => 72,
-    'starts_at'        => '2026-10-12 13:13:16',
+    'duration_hours'   => 120, // 5 days
+    // Previous run: 2026-10-12 13:13:16 to 2026-10-15 13:13:16 UTC.
+    'starts_at'        => null,
     'expires_at'       => null,
     // Plans the code applies to.
     'plans'            => ['student', 'associate', 'professional', 'institution', 'corporate'],
