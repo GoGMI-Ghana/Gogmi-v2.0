@@ -27,3 +27,5 @@ dist-ssr
 .env
 .env.local
 .env.production
+# Server-only secrets (upload directly to the API server, never commit)
+backend/api/membership/paystack-config.php
